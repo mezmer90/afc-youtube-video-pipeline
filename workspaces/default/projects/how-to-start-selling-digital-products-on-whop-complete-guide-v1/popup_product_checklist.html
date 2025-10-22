@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Creation Checklist</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 750px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Product Creation Checklist</h1><div class='container'><div class='column'><div class='dos'><h2>✅ Essential Setup</h2><ul><li>Choose appropriate product type:<br>- Membership (recurring subscriptions)<br>- Course (educational content)<br>- Digital Download (one-time purchases)<br>- Community Access (Discord/Telegram)</li><li>Create compelling product name that highlights benefits</li><li>Set strategic pricing and trial period</li><li>Write transformation-focused description</li><li>Upload professional cover image</li></ul></div></div><div class='column'><div class='dos'><h2>✅ Landing Page Elements</h2><ul><li>Customize landing page layout</li><li>Add compelling FAQ section</li><li>Include customer testimonials (if available)</li><li>Test mobile and desktop views</li><li>Verify product URL format:<br>whop.com/yourname/product-name</li></ul></div></div></div><div class='container'><div class='column'><div class='donts'><h2>❌ Common Mistakes</h2><ul><li>Using vague product names</li><li>Listing features without benefits</li><li>Skipping FAQ section</li><li>Using low-quality cover images</li><li>Not testing mobile responsiveness</li></ul></div></div><div class='column'><div class='dos'><h2>💡 Pro Tips</h2><ul><li>Focus on transformation, not just features</li><li>Start with 3-7 day free trial</li><li>Use Canva for professional cover images</li><li>Include social proof when possible</li><li>Share product link across all channels</li></ul></div></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

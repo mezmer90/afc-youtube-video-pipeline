@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Page Optimization Tips</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Discover Page Optimization Tips</h1><div class='container'><div class='column dos'><h2>💡 Key Optimization Steps</h2><ul><li><strong>Choose Category Wisely</strong><br>Select the most relevant category, not just the most popular one</li><li><strong>Add Strategic Tags</strong><br>Use tags your target customers actually search for (e.g., 'content creation', 'coaching')</li><li><strong>Craft Compelling Description</strong><br>Write an engaging 160-character description that converts</li><li><strong>Use High-Quality Visuals</strong><br>Upload clear preview images showing your product's value</li></ul></div><div class='column dos'><h2>⚡ Pro Tips</h2><ul><li><strong>Algorithm Success</strong><br>Focus on getting positive reviews and good conversion rates early</li><li><strong>Launch Strategy</strong><br>Promote to existing audience first to build initial sales and reviews</li><li><strong>Visual Content</strong><br>Include screenshots, templates, or content previews</li><li><strong>Monitor Performance</strong><br>Track which optimizations improve your visibility</li></ul></div></div><div class='container'><div class='column'><h2>🎯 Best Practices</h2><ul><li>Update preview images regularly to keep content fresh</li><li>Respond to customer reviews to build credibility</li><li>Test different descriptions to optimize conversion</li><li>Align tags with current market trends</li></ul></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

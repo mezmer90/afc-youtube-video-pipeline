@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Action Items</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 750px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Action Items</h1><ol><li><strong>Start with Available Tools</strong><br>Begin using Runway or Pika for AI video generation immediately. Don't wait for Sora to launch. These tools are ready and proven.</li><li><strong>Evaluate Objectively</strong><br>When Sora launches, compare it carefully against your existing tools. Make decisions based on actual performance, not hype.</li><li><strong>Consider Cost Impact</strong><br>Budget for estimated pricing ($20-$200/month). Evaluate ROI compared to current solutions before committing.</li><li><strong>Build Core Skills Now</strong><br>Learn AI video fundamentals, prompting techniques, and workflow optimization using current tools. These skills will transfer to future platforms.</li><li><strong>Maintain Healthy Skepticism</strong><br>Remember the gap between marketing demos and real-world performance. Always seek authentic user feedback before making decisions.</li></ol><div class="container"><div class="column"><h2>Key Takeaway</h2><p>The most valuable AI video tool is the one you can actually use today, not the one with the best marketing promises. Focus on practical implementation over future potential.</p></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

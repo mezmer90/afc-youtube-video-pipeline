@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Technical Requirements</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 900px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>SEO Technical Requirements</h1><table><thead><tr><th>Specification</th><th>Requirement</th></tr></thead><tbody><tr><td>Title Length</td><td>First 50 characters must contain primary keyword<br>Maximum 60 characters total</td></tr><tr><td>Title Structure</td><td>Format: Primary Keyword + Benefit + (Optional Modifier)<br>Example: 'How to Get 1000 YouTube Subscribers Fast (5 SEO Tricks That Work)'</td></tr><tr><td>Description Opening</td><td>First 100 characters are crucial (visible before 'show more')<br>Must include main keyword and clear value proposition</td></tr><tr><td>Tags Strategy</td><td>Mix of broad and specific keywords<br>Examples:<br>• Broad: 'YouTube growth'<br>• Specific: 'YouTube SEO 2025'<br>• Long-tail: 'how to get YouTube subscribers fast'</td></tr><tr><td>Keyword Research</td><td>✅ Use YouTube autocomplete for search volume insights<br>✅ Utilize TubeBuddy for keyword analysis ($7.50/month)<br>✅ Focus on relevance over quantity</td></tr><tr><td>Thumbnail Requirements</td><td>• High contrast design<br>• Minimal text<br>• Clear emotional cues<br>• A/B testing recommended<br>• Design before content creation</td></tr><tr><td>SEO Tools</td><td>• TubeBuddy (keyword research)<br>• ThumbnailTest (A/B testing)<br>• YouTube autocomplete (search volume)</td></tr></tbody></table>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

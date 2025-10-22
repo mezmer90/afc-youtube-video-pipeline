@@ -1,0 +1,19 @@
+<header class="main-header">
+    <div style="display: flex; align-items: center; gap: 16px;">
+        <h1 style="font-size: 20px; font-weight: 600; margin: 0;">
+            {% block page_title %}YouTube Video Pipeline{% endblock %}
+        </h1>
+        {% block breadcrumbs %}{% endblock %}
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px;">
+        <!-- Workspace Switcher -->
+        <div id="workspace-switcher-container"></div>
+
+        <!-- User Info -->
+        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 165, 0, 0.15)); border: 1px solid rgba(255, 215, 0, 0.3); border-radius: 6px;">
+            <span style="font-size: 14px;">👑</span>
+            <span style="font-size: 13px; color: var(--text-primary); font-weight: 600;">Lifetime Access</span>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First-Time User Tips</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 850px;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>First-Time User Tips</h1><div class='container'><div class='column dos'><h2>💡 Getting Started</h2><ul><li>Wait for your OpenAI invite email and click the activation link</li><li>Expect 15-20 test videos before getting client-ready results</li><li>Plan for 2-3 hours of learning curve for effective prompting</li><li>Budget 3-5 generation attempts per final video</li></ul></div><div class='column dos'><h2>⚡ Best Practices</h2><ul><li>Start with simple prompts (e.g. 'A golden retriever playing in a park on a sunny day')</li><li>Download and save all attempts to track improvement</li><li>Each generation takes 3-5 minutes - be patient</li><li>Experiment with different aspect ratios and style presets</li></ul></div></div><h2>⚠️ Current Limitations</h2><ul><li>Hand rendering still needs improvement</li><li>Text rendering isn't perfect yet</li><li>Cannot control exact camera movements</li><li>First generations may be lower quality</li></ul><div class='container'><div class='column'><h2>🎯 Expected Timeline</h2><table><thead><tr><th>Phase</th><th>Duration</th></tr></thead><tbody><tr><td>Initial Setup</td><td>15-20 minutes</td></tr><tr><td>Learning Curve</td><td>2-3 hours</td></tr><tr><td>Per Generation</td><td>3-5 minutes</td></tr><tr><td>To Proficiency</td><td>15-20 test videos</td></tr></tbody></table></div></div>
+  </div>
+  <script>
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

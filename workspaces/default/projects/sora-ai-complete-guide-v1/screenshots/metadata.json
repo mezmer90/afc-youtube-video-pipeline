@@ -1,0 +1,13 @@
+{
+  "screenshots": [
+    {
+      "filename": "manual_test_capture_2025-10-09_15-35-13.png",
+      "url": "https://example.com",
+      "description": "Test capture",
+      "captured_date": "2025-10-09T15:35:20.405658",
+      "auto_captured": false,
+      "viewport": "1920x1080",
+      "full_page": false
+    }
+  ]
+}

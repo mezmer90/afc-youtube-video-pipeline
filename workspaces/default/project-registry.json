@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "last_updated": "2025-10-21",
+  "projects": [
+    {
+      "id": "sora-ai-complete-guide-v1",
+      "title": "Sora AI Complete Guide",
+      "status": "prerequisites_complete",
+      "created_date": "2025-10-09",
+      "priority": "HIGH"
+    },
+    {
+      "id": "chatgpt-agent-mode-complete-tutorial-real-money-examples-v1",
+      "title": "ChatGPT Agent Mode: Complete Tutorial + Real Money Examples",
+      "status": "archived",
+      "created_date": "2025-10-09",
+      "priority": "HIGH"
+    },
+    {
+      "id": "how-to-get-sora-2-invite-code-in-2024-step-by-step-guide-v1",
+      "title": "How to Get Sora 2 Invite Code in 2024 (Step-by-Step Guide)",
+      "status": "research",
+      "created_date": "2025-10-09",
+      "priority": "HIGH"
+    },
+    {
+      "id": "10-chatgpt-prompts-that-will-change-how-you-work-forever-v1",
+      "title": "10 ChatGPT Prompts That Will Change How You Work Forever",
+      "status": "research",
+      "created_date": "2025-10-10",
+      "priority": "HIGH"
+    },
+    {
+      "id": "artists-leaked-sora-ai-what-openai-doesnt-want-you-to-know-v1",
+      "title": "Artists Leaked Sora AI: What OpenAI Doesn't Want You to Know",
+      "status": "ready",
+      "created_date": "2025-10-10",
+      "priority": "HIGH"
+    },
+    {
+      "id": "how-to-get-sora-2-invite-codes-free-openais-new-ai-video-tool-v1",
+      "title": "How to Get Sora 2 Invite Codes FREE (OpenAI's New AI Video Tool)",
+      "status": "html",
+      "created_date": "2025-10-10",
+      "priority": "HIGH"
+    },
+    {
+      "id": "how-to-start-selling-digital-products-on-whop-complete-guide-v1",
+      "title": "How to Start Selling Digital Products on Whop (Complete Guide)",
+      "status": "html",
+      "created_date": "2025-10-12",
+      "priority": "HIGH"
+    },
+    {
+      "id": "5-simple-seo-tricks-to-hit-1000-youtube-subscribers-in-30-days-v1",
+      "title": "5 Simple SEO Tricks to Hit 1000 YouTube Subscribers in 30 Days",
+      "status": "ready",
+      "created_date": "2025-10-17",
+      "priority": "HIGH"
+    },
+    {
+      "id": "5-advanced-prompts-that-make-chatgpt-write-like-a-human-in-2025-v1",
+      "title": "5 Advanced Prompts That Make ChatGPT Write Like a Human in 2025",
+      "status": "created",
+      "created_date": "2025-10-17",
+      "priority": "HIGH"
+    },
+    {
+      "id": "google-ai-search-mode-vs-chatgpt-which-ai-wins-in-2025-v1",
+      "title": "Google AI Search Mode vs ChatGPT: Which AI Wins in 2025?",
+      "status": "research",
+      "created_date": "2025-10-21",
+      "priority": "HIGH"
+    }
+  ]
+}

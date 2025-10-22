@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "channel": {
+    "name": "AI Freedom Club",
+    "tagline": "AI Tools, Productivity & Marketing for Business Owners",
+    "intro_template": "Hey everyone, welcome back to AI Freedom Club! Today we're diving into...",
+    "outro_template": "If you found this helpful, don't forget to like and subscribe for more AI tool reviews and tutorials! Drop a comment below if you have questions. See you in the next one!",
+    "social_links": {
+      "website": "",
+      "twitter": "",
+      "instagram": "",
+      "linkedin": "",
+      "whatsapp_community": "https://chat.whatsapp.com/EsgeRFtsqAJDpZ6jLBWrRx"
+    },
+    "affiliate_links": {
+      "monetise_2_0": "https://whop.com/monetise/?a=marketingwithp",
+      "mmo_notes": "https://whop.com/ai-freedom-club/ai-freedom-club"
+    },
+    "description_template": {
+      "structure": [
+        "affiliate_promo",
+        "community_links",
+        "video_intro",
+        "what_this_covers",
+        "timestamps",
+        "tool_links",
+        "social_links",
+        "tags"
+      ],
+      "affiliate_promo": "🛒 Get Monetise 2.0 (includes GhostwriterOS): {{monetise_link}}\n\n💬 Join FREE WhatsApp Support Group - Help with Funnels, Copywriting, AI Tools etc\n{{whatsapp_link}}\n\n📚 Get Complete MMO 2.0 Challenge Notes ($7 Value - FREE for Now):\n{{notes_link}}\n\n⚠️ These notes will be sold for $7 after the challenge ends, and the community will become paid. Grab access NOW while it's still free!\n\n---\n\n",
+      "what_this_covers_prefix": "🔍 What This Video Covers:\n",
+      "timestamps_prefix": "⏱️ TIMESTAMPS:\n",
+      "tool_links_prefix": "🔗 TOOL LINKS:\n",
+      "social_links_prefix": "📱 Connect with AI Freedom Club:\n"
+    },
+    "standard_tags": [
+      "AI tools",
+      "productivity",
+      "marketing",
+      "business automation",
+      "AI for business"
+    ]
+  }
+}

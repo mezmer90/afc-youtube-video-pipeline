@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "last_updated": "2025-10-09",
+  "projects": [
+    {
+      "id": "sora-ai-complete-guide-v1",
+      "title": "Sora AI Complete Guide",
+      "status": "prerequisites_complete",
+      "created_date": "2025-10-09",
+      "priority": "HIGH"
+    },
+    {
+      "id": "chatgpt-agent-mode-complete-tutorial-real-money-examples-v1",
+      "title": "ChatGPT Agent Mode: Complete Tutorial + Real Money Examples",
+      "status": "archived",
+      "created_date": "2025-10-09",
+      "priority": "HIGH"
+    }
+  ]
+}

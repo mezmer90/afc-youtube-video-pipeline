@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTA Placement Strategy</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 750px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>CTA Placement Strategy 💡</h1><div class='container'><div class='column'><h2>Timing & Placement</h2><ul><li>✅ Wait until after delivering value (avoid first 15 seconds)</li><li>✅ Place CTAs ~30 seconds before video end</li><li>✅ Use visual elements like subscribe buttons and countdown timers</li><li>✅ Position watermark consistently across videos</li></ul></div><div class='column'><h2>Conversion Tips</h2><ul><li>🎯 Use value-based CTA messaging:<br>"If this helped you understand [topic], subscribe for weekly tips"</li><li>🎬 Include best-performing video thumbnails in end screens</li><li>⚡ Replace channel watermark with 'Subscribe' watermark (70% boost)</li><li>📊 Optimize end screens for binge-watching</li></ul></div></div><table><thead><tr><th>Platform</th><th>Recommended CTA Approach</th></tr></thead><tbody><tr><td>Long-form Videos</td><td>"If this helped you understand [topic], subscribe for weekly [topic] tips that actually work"</td></tr><tr><td>Shorts</td><td>Keep it brief: "Follow for daily [topic] tips"</td></tr><tr><td>End Screens</td><td>Combine subscribe button with top-performing video thumbnails</td></tr></tbody></table><h2>Pro Setup Tip</h2><ul><li>📌 Access YouTube Studio > Settings > Channel > Branding</li><li>📌 Upload 150x150px subscribe watermark image</li><li>📌 Set consistent positioning across all videos</li></ul>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

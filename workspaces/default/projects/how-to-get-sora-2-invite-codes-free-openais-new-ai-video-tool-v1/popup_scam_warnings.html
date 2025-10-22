@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam Warning Signs</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>⚠️ Scam Warning Signs</h1><div class='container'><div class='column donts'><h2>Common Sora Access Scams</h2><ul><li>❌ Selling invite codes on eBay/Fiverr</li><li>❌ Fake 'Sora 2 Pro' apps in app stores</li><li>❌ Discord groups charging access fees</li><li>❌ Account sharing offers</li><li>❌ Suspicious 'code generators'</li></ul></div><div class='column dos'><h2>Official Access Methods</h2><ul><li>✅ Join official OpenAI waitlist</li><li>✅ Use openai.com/sora only</li><li>✅ Follow OpenAI's terms of service</li><li>✅ Wait for legitimate invite</li><li>✅ Use official channels only</li></ul></div></div><table><thead><tr><th>Warning Signs</th><th>Consequences</th></tr></thead><tbody><tr><td>Paid invite code offers</td><td>Financial loss + potential scam</td></tr><tr><td>Unofficial apps/downloads</td><td>Malware infection risk</td></tr><tr><td>Account sharing schemes</td><td>Account ban + TOS violation</td></tr><tr><td>Immediate access promises</td><td>Likely fraud attempt</td></tr></tbody></table><h2>Important Notice</h2><p>⚠️ OpenAI is currently managing server load and gathering feedback before public launch (expected Q1 2026). Reported waitlist times are 6-12 weeks. Any offers to bypass this process through unofficial means are likely fraudulent and may result in account termination or security risks.</p>
+  </div>
+  <script>
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

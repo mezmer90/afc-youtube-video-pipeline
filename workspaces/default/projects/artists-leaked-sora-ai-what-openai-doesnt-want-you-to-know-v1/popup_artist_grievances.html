@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Grievances</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Artist Grievances</h1><div class='container'><div class='column donts'><h2>Main Complaints</h2><ul><li>❌ <strong>No Compensation</strong><br>Artists were asked to spend significant time testing, creating content, and providing feedback without payment</li><li>❌ <strong>Art-Washing</strong><br>OpenAI allegedly used artists to appear artist-friendly while potentially training on uncredited work</li><li>❌ <strong>Lack of Transparency</strong><br>Pressure to create promotional content without disclosing tool limitations or failed attempts</li><li>❌ <strong>Technical Issues</strong><br>Tool described as 'buggy and unpredictable' with unreliable results and time-consuming iterations</li></ul></div><div class='column dos'><h2>Community Response</h2><ul><li>✅ <strong>Testing Perspective</strong><br>'This is how beta testing works - if you don't like it, don't participate'</li><li>✅ <strong>Artist Perspective</strong><br>'Artists deserve to be paid for creating promotional value, this isn't just bug testing'</li><li>✅ <strong>Key Context</strong><br>Controversy reveals important insights about both the tool's current state and broader AI video market challenges</li><li>✅ <strong>Impact</strong><br>Highlights ongoing tension between rapid AI development and fair artist compensation</li></ul></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

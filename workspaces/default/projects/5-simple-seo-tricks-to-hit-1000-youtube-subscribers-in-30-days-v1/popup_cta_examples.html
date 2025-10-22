@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTA Placement Examples</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>CTA Placement Examples</h1><div class='container'><div class='column'><h2>Optimal Timing Strategies</h2><ul><li><strong>15-Second Tease</strong><br>Early mention for high-intent viewers: 'If you want to see how this strategy got me 1,000 subscribers...'</li><li><strong>Mid-Video Value Point</strong><br>After proving expertise: 'If you're finding this helpful, hit subscribe for weekly YouTube growth strategies'</li><li><strong>30-Seconds Before End</strong><br>Highest conversion rate - make the ask after delivering full value</li></ul></div><div class='column'><h2>Key Statistics</h2><ul><li>✅ Strategic CTAs: 1 subscriber per 33 views</li><li>❌ No structured CTAs: 1 subscriber per 83 views</li><li>📈 Watermark trick: 70% subscription increase</li></ul><h2>Effective CTA Formula</h2><ul><li>Be specific about subscriber benefits</li><li>Replace channel watermark with subscribe button</li><li>Include clear value proposition</li><li>Time placement strategically</li></ul></div></div><table><thead><tr><th>❌ Weak CTAs</th><th>✅ Strong CTAs</th></tr></thead><tbody><tr><td>'Please subscribe'</td><td>'Subscribe for weekly YouTube SEO tutorials'</td></tr><tr><td>'Don't forget to subscribe'</td><td>'Hit subscribe for more growth case studies like this one'</td></tr><tr><td>Generic end-video reminder</td><td>Strategic multi-point placement with specific benefits</td></tr></tbody></table>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

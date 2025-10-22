@@ -1,0 +1,106 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+app_*.log
+api.log
+errors.log
+
+# Environment variables (SENSITIVE - DO NOT COMMIT)
+.env
+.env.local
+.env.*.local
+
+# Backups
+backups/
+_backups/
+backup_*/
+
+# Archived files
+_archived/
+
+# Claude Code
+.claude/
+
+# Temp files
+nul
+*.tmp
+*.temp
+
+# OS files
+Thumbs.db
+desktop.ini
+
+# Workspace data (optional - include if you want to share test data)
+# Uncomment to exclude:
+# workspaces/*/projects/
+# workspaces/*/research/
+# workspaces/*/generated/
+
+# Research cache (large, regeneratable)
+workspaces/*/research/scrape_*/
+
+# Documentation files (optional - comment out if you want to include them)
+BACKUP_AND_ORGANIZATION.md
+CLEANUP_COMPLETE.md
+COMPLETE_PROMPT_INVENTORY_V2.md
+DEAD_CODE_CLEANUP_PLAN.md
+FINAL_PROMPT_INVENTORY.md
+PROMPT_AUDIT_REPORT.md
+PROMPT_CLEANUP_AUDIT.md
+PROMPT_CLEANUP_SAFETY_GUIDE.md
+PROMPT_INVENTORY_COMPLETE.md
+PROMPTS_NEXT_STEPS.md
+SESSION_SUMMARY.md
+START_HERE_PART_2_AND_3_INTEGRATION.md
+TRENDS_REFACTOR_PLAN.md
+WORKSPACE_ISOLATION_AUDIT.md
+WORKSPACE_ISOLATION_FIX_COMPLETE.md
+WORKSPACE_ISOLATION_FIX_PLAN.md
+WORKSPACE_ISOLATION_TEST_GUIDE.md
+
+# Prompt refactoring package backup
+prompt-refactoring-package/
+prompt-refactoring-package-old-backup/
+prompts-review/
+
+# Other tools/scripts
+_create_production_backup.py
+_REFERENCE_SSE_PROGRESS_IMPLEMENTATION.md

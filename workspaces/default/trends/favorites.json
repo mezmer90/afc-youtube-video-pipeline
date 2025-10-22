@@ -1,0 +1,224 @@
+{
+  "videos": [
+    {
+      "caption": "false",
+      "category_id": "28",
+      "channel_id": "UCC-lyoTfSrcJzA1ab3APAgw",
+      "channel_title": "LangChain",
+      "comment_count": "28",
+      "composite_score": 21.13,
+      "definition": "hd",
+      "description": "Join us for a deep dive into context engineering \u2013 the critical practice that determines how well your AI agents perform in production. Lance Martin from LangChain and Manus co-founder Yichao \"Peak\" Ji share battle-tested strategies for managing context windows, optimizing performance, and building agents that scale. Peak was recently named one of MIT's Innovators Under 35 for his work on AI agents. Here, we cover Manus's context engineering approach. Strategies include: (1) **Context reduction** via dual-form tool results (full/compact) with policy-based compaction and schema-driven summarization; (2) **Context offloading** through layered action spaces (function calling \u2192 sandbox utils \u2192 packages/APIs) with filesystem-based state management and shell utilities instead of vectorstore indexing; (3) **Context isolation** using minimal sub-agents (planner, knowledge manager, executor) with agent-as-tool paradigm and constrained decoding for schema-based inter-agent communication.\n\n\ud83d\udcca Access the Presentations:\n\nLance Martin's slides (LangChain): https://docs.google.com/presentation/d/16aaXLu40GugY-kOpqDU4e-S0hD1FmHcNyF0rRRnb1OU/edit?slide=id.p#slide=id.p \n\nYichao \"Peak\" Ji's slides (Manus): https://drive.google.com/file/d/1QGJ-BrdiTGslS71sYH4OJoidsry3Ps9g/view?usp=sharing\n\nReady to start building reliable agents? \nSign up for LangSmith, our agent observability & evals platform: https://www.langchain.com/langsmith/?utm_medium=social&utm_source=youtube&utm_campaign=q4-2025_meetup-manus_co\n\nChapters\n0:01:00 Introduction to context engineering\n0:12:00 Why context engineering in Manus\n0:15:00 Context reduction in Manus\n0:19:20 Context isolation in Manus\n0:22:17 Context offloading in Manus\n0:29:00 Avoid context over-engineering\n0:31:00 Q&A: Explain sandbox utils in Manus\n0:31:55 Q&A: Indexing (vectorstore) vs just using files\n0:32:50 Q&A: Memory in Manus\n0:34:30 Q&A: Manus and The Bitter Lesson\n0:36:44 Q&A: Data format\n0:37:45 Q&A: Summarization tips\n0:40:00 Q&A: Sub-agents as tools\n0:43:57 Q&A: Model choice\n0:46:20 Q&A: Tool selection\n0:49:48 Q&A: Planning\n0:53:35 Q&A: Guardrails\n0:55:39 Q&A: Evals\n0:57:15 Q&A: Using RL",
+      "duration": "PT1H53S",
+      "engagement_rate": 0.0391,
+      "hours_since_publish": 132.2,
+      "like_count": "841",
+      "overperformance_score": 22.21,
+      "published_at": "2025-10-14T19:23:40Z",
+      "search_keyword": "manus ai 1.5",
+      "source": "keyword_search",
+      "source_region": "US",
+      "subscriber_count": "0",
+      "tags": [],
+      "thumbnails": {
+        "default": {
+          "height": 90,
+          "url": "https://i.ytimg.com/vi/6_BcCthVvb8/default.jpg",
+          "width": 120
+        },
+        "high": {
+          "height": 360,
+          "url": "https://i.ytimg.com/vi/6_BcCthVvb8/hqdefault.jpg",
+          "width": 480
+        },
+        "medium": {
+          "height": 180,
+          "url": "https://i.ytimg.com/vi/6_BcCthVvb8/mqdefault.jpg",
+          "width": 320
+        },
+        "standard": {
+          "height": 480,
+          "url": "https://i.ytimg.com/vi/6_BcCthVvb8/sddefault.jpg",
+          "width": 640
+        }
+      },
+      "title": "Context Engineering for AI Agents with LangChain and Manus",
+      "velocity_score": 168.07,
+      "video_id": "6_BcCthVvb8",
+      "view_count": "22211",
+      "added_at": "2025-10-20T13:48:44.687951"
+    },
+    {
+      "caption": "false",
+      "category_id": "24",
+      "channel_id": "UCmZr0NJBHfmwkA_OZXrYkDQ",
+      "channel_title": "Grinly",
+      "comment_count": "44",
+      "composite_score": 196.38,
+      "definition": "hd",
+      "description": "\ud83d\ude02 Get ready to laugh out loud! \ud83d\ude02\nHere\u2019s another meme to brighten your day! If this made you chuckle, you\u2019re not alone! Share with your friends and let the laughter spread! \ud83d\udca5\n\n\ud83d\udc49 Don\u2019t forget to hit that subscribe button if you want more daily laughs, fun, and viral content! Stay tuned for the best memes out there. \ud83d\ude0e\ud83d\udd14\n\n\n\u2696\ufe0f Fair Use Disclaimer: This content is used under fair use for entertainment and educational purposes. All rights to the original content belong to the respective owners. No copyright infringement is intended.\n\n#memes #chatgpt  #funny",
+      "duration": "PT5S",
+      "engagement_rate": 0.0001,
+      "hours_since_publish": 43.6,
+      "like_count": "0",
+      "overperformance_score": 418.79,
+      "published_at": "2025-10-19T08:38:45Z",
+      "search_keyword": "chatgpt",
+      "source": "keyword_search",
+      "source_region": "US",
+      "subscriber_count": "0",
+      "tags": [
+        "Memes",
+        "Funny",
+        "ChatGPT",
+        "Deepseek",
+        "Grok ai",
+        "Meta ai",
+        "Gemini ai",
+        "ai memes",
+        "Funny memes",
+        "Zdak",
+        "Gelnox",
+        "Grinly"
+      ],
+      "thumbnails": {
+        "default": {
+          "height": 90,
+          "url": "https://i.ytimg.com/vi/EaFUCm3lGUc/default.jpg",
+          "width": 120
+        },
+        "high": {
+          "height": 360,
+          "url": "https://i.ytimg.com/vi/EaFUCm3lGUc/hqdefault.jpg",
+          "width": 480
+        },
+        "maxres": {
+          "height": 720,
+          "url": "https://i.ytimg.com/vi/EaFUCm3lGUc/maxresdefault.jpg",
+          "width": 1280
+        },
+        "medium": {
+          "height": 180,
+          "url": "https://i.ytimg.com/vi/EaFUCm3lGUc/mqdefault.jpg",
+          "width": 320
+        },
+        "standard": {
+          "height": 480,
+          "url": "https://i.ytimg.com/vi/EaFUCm3lGUc/sddefault.jpg",
+          "width": 640
+        }
+      },
+      "title": "The Smartest Dumb Question Ever \ud83d\ude2d  (Part 83)",
+      "velocity_score": 9611.02,
+      "video_id": "EaFUCm3lGUc",
+      "view_count": "418787",
+      "added_at": "2025-10-21T09:45:10.122612"
+    },
+    {
+      "caption": "false",
+      "category_id": "24",
+      "channel_id": "UC6OrjFcEw9qjOGTTKUuPC3w",
+      "channel_title": "Wisdom-speek",
+      "comment_count": "350",
+      "composite_score": 2507.93,
+      "definition": "hd",
+      "description": "#chatgpt \n#ai \n#technologia \n#memes \n#memeshorts",
+      "duration": "PT6S",
+      "engagement_rate": 0.0001,
+      "hours_since_publish": 142.2,
+      "like_count": "0",
+      "overperformance_score": 5955.68,
+      "published_at": "2025-10-15T06:00:33Z",
+      "search_keyword": "chatgpt",
+      "source": "keyword_search",
+      "source_region": "US",
+      "subscriber_count": "0",
+      "tags": [],
+      "thumbnails": {
+        "default": {
+          "height": 90,
+          "url": "https://i.ytimg.com/vi/SPMY70Ialrw/default.jpg",
+          "width": 120
+        },
+        "high": {
+          "height": 360,
+          "url": "https://i.ytimg.com/vi/SPMY70Ialrw/hqdefault.jpg",
+          "width": 480
+        },
+        "maxres": {
+          "height": 720,
+          "url": "https://i.ytimg.com/vi/SPMY70Ialrw/maxresdefault.jpg",
+          "width": 1280
+        },
+        "medium": {
+          "height": 180,
+          "url": "https://i.ytimg.com/vi/SPMY70Ialrw/mqdefault.jpg",
+          "width": 320
+        },
+        "standard": {
+          "height": 480,
+          "url": "https://i.ytimg.com/vi/SPMY70Ialrw/sddefault.jpg",
+          "width": 640
+        }
+      },
+      "title": "ChefGPT\ud83e\uddd1\u200d\ud83c\udf73#relatable #peace #anime#shortsfeed",
+      "velocity_score": 41879.39,
+      "video_id": "SPMY70Ialrw",
+      "view_count": "5955680",
+      "added_at": "2025-10-21T10:54:18.607459"
+    },
+    {
+      "caption": "false",
+      "category_id": "22",
+      "channel_id": "UCQgFQdqiFQ_LfFBGP6z9dqQ",
+      "channel_title": "Manus AI",
+      "comment_count": "32",
+      "composite_score": 15.34,
+      "definition": "hd",
+      "description": "We released Manus 1.5: faster, higher quality, unlimited context, and an upgraded builder to create full apps in one prompt with backend, login, databases, AI features, notifications, and analytics. \n\nLearn more: https://manus.im/blog/manus-1.5-release.",
+      "duration": "PT25S",
+      "engagement_rate": 0.0385,
+      "hours_since_publish": 111,
+      "like_count": "310",
+      "overperformance_score": 8.89,
+      "published_at": "2025-10-16T15:20:54Z",
+      "search_keyword": "manus 1.5 ai",
+      "source": "keyword_search",
+      "source_region": "US",
+      "subscriber_count": "0",
+      "tags": [],
+      "thumbnails": {
+        "default": {
+          "height": 90,
+          "url": "https://i.ytimg.com/vi/6wY7xEjW71g/default.jpg",
+          "width": 120
+        },
+        "high": {
+          "height": 360,
+          "url": "https://i.ytimg.com/vi/6wY7xEjW71g/hqdefault.jpg",
+          "width": 480
+        },
+        "maxres": {
+          "height": 720,
+          "url": "https://i.ytimg.com/vi/6wY7xEjW71g/maxresdefault.jpg",
+          "width": 1280
+        },
+        "medium": {
+          "height": 180,
+          "url": "https://i.ytimg.com/vi/6wY7xEjW71g/mqdefault.jpg",
+          "width": 320
+        },
+        "standard": {
+          "height": 480,
+          "url": "https://i.ytimg.com/vi/6wY7xEjW71g/sddefault.jpg",
+          "width": 640
+        }
+      },
+      "title": "Introducing Manus 1.5",
+      "velocity_score": 80.12,
+      "video_id": "6wY7xEjW71g",
+      "view_count": "8892",
+      "added_at": "2025-10-21T11:50:23.962743"
+    }
+  ]
+}

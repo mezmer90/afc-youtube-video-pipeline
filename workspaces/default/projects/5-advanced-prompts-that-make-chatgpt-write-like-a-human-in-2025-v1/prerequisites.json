@@ -1,0 +1,95 @@
+{
+  "prerequisites": [
+    {
+      "category": "Tools/Accounts",
+      "title": "ChatGPT account (Plus recommended)",
+      "description": "Active ChatGPT account to demonstrate all prompts and techniques throughout the video",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Tools/Accounts",
+      "title": "AI detection tool account",
+      "description": "Access to AI detection software to demonstrate flagging of robotic content",
+      "linked_section": "THE PROBLEM WITH STANDARD CHATGPT PROMPTS",
+      "timestamp": "[01:00]",
+      "required": true
+    },
+    {
+      "category": "URLs",
+      "title": "ChatGPT homepage",
+      "description": "ChatGPT interface ready to open for intro demonstration",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "URLs",
+      "title": "ChatGPT Custom Instructions page",
+      "description": "Settings > Custom Instructions page to demonstrate setup",
+      "linked_section": "BONUS TIPS & BEST PRACTICES",
+      "timestamp": "[17:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Example robotic vs human-like text samples",
+      "description": "Pre-written text examples showing difference between AI and human writing",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "5 advanced prompt templates",
+      "description": "Pre-written prompt examples for each technique to demonstrate",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Basic prompt example and output",
+      "description": "Pre-generated example of generic AI output for comparison",
+      "linked_section": "THE PROBLEM WITH STANDARD CHATGPT PROMPTS",
+      "timestamp": "[01:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Prompt library document template",
+      "description": "Example document showing organized prompt templates for demonstration",
+      "linked_section": "BONUS TIPS & BEST PRACTICES",
+      "timestamp": "[17:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Complete prompt library download",
+      "description": "Finished prompt library with all 5 techniques plus bonus variations for video description",
+      "linked_section": "OUTRO",
+      "timestamp": "[18:30]",
+      "required": true
+    },
+    {
+      "category": "Settings",
+      "title": "Multiple browser tabs prepared",
+      "description": "Separate tabs for each prompt demonstration and AI detection tool",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Settings",
+      "title": "Screen recording setup",
+      "description": "Screen capture configured to clearly show ChatGPT interface and typing",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    }
+  ],
+  "extracted_at": "2025-10-17T22:49:42.858415",
+  "project_id": "5-advanced-prompts-that-make-chatgpt-write-like-a-human-in-2025-v1",
+  "project_title": "5 Advanced Prompts That Make ChatGPT Write Like a Human in 2025"
+}

@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sora AI Complete Guide - Recording Guide</title>
+  <link rel="stylesheet" href="../templates/main-style.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .sidebar-container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .sidebar-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-primary);
+      padding: 1rem;
+      margin: -1rem -1rem 1rem -1rem;
+      border-bottom: 2px solid var(--accent-cyan);
+      box-shadow: var(--shadow-md);
+    }
+
+    .sidebar-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-meta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-icon {
+      font-size: 1.2rem;
+    }
+
+    .quick-actions {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-tracker {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-percentage {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .progress-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .script-section {
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .script-section:hover {
+      border-left-color: var(--accent-purple);
+      background: var(--bg-tertiary);
+    }
+
+    .section-timestamp {
+      display: inline-block;
+      background: var(--accent-cyan);
+      color: var(--bg-primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .on-screen {
+      background: rgba(123, 47, 247, 0.1);
+      border-left: 2px solid var(--accent-purple);
+      padding: 0.5rem;
+      margin: 0.5rem 0;
+      font-size: 0.875rem;
+      color: var(--accent-purple);
+      border-radius: var(--radius-sm);
+    }
+
+    .script-text {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin: 0.75rem 0;
+    }
+
+    .action-items {
+      margin-top: 0.75rem;
+    }
+
+    .action-items h4 {
+      font-size: 0.875rem;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .action-items ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .action-items li {
+      padding: 0.25rem 0;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    .tools-section {
+      background: var(--glass-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tool-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tool-links li {
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+      transition: all 0.3s ease;
+    }
+
+    .tool-links li:hover {
+      background: rgba(0, 212, 255, 0.1);
+      border-left: 3px solid var(--accent-cyan);
+    }
+
+    .tool-links a {
+      color: var(--accent-cyan);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Prerequisites Checklist */
+    .prereq-category {
+      margin-bottom: 1rem;
+    }
+
+    .prereq-category-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .prereq-item {
+      display: flex;
+      align-items: start;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-sm);
+      transition: all 0.3s ease;
+    }
+
+    .prereq-item:hover {
+      background: rgba(0, 212, 255, 0.05);
+      border-left: 3px solid var(--accent-cyan);
+    }
+
+    .prereq-item.checked {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+
+    .prereq-checkbox {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 0.2rem;
+      cursor: pointer;
+    }
+
+    .prereq-content {
+      flex: 1;
+    }
+
+    .prereq-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .prereq-required {
+      color: var(--accent-cyan);
+      margin-right: 0.5rem;
+    }
+
+    .prereq-description {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .prereq-link {
+      font-size: 0.75rem;
+      color: var(--accent-purple);
+    }
+
+    .pros-cons-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .pros-list, .cons-list {
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .pros-list {
+      background: rgba(0, 255, 136, 0.05);
+      border: 1px solid var(--success);
+    }
+
+    .cons-list {
+      background: rgba(255, 51, 102, 0.05);
+      border: 1px solid var(--error);
+    }
+
+    .pros-list h4 {
+      color: var(--success);
+      margin-bottom: 0.5rem;
+    }
+
+    .cons-list h4 {
+      color: var(--error);
+      margin-bottom: 0.5rem;
+    }
+
+    .pros-list ul, .cons-list ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .pros-list li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+      margin-right: 0.5rem;
+    }
+
+    .cons-list li::before {
+      content: "✗ ";
+      color: var(--error);
+      font-weight: 700;
+      margin-right: 0.5rem;
+    }
+
+    .popup-trigger {
+      margin-top: 1rem;
+    }
+
+    /* Pop-up Overlay */
+    #popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    #popup-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-content {
+      background: var(--bg-secondary);
+      border: 2px solid var(--accent-cyan);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      max-width: 800px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg), var(--glow-cyan);
+      transform: scale(0.9);
+      transition: all 0.3s ease;
+    }
+
+    #popup-overlay.active .popup-content {
+      transform: scale(1);
+    }
+
+    .close-popup {
+      float: right;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .close-popup:hover {
+      color: var(--error);
+      transform: rotate(90deg);
+    }
+
+    .popup-pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .pros-cons-grid,
+      .popup-pros-cons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-container">
+    <!-- Header -->
+    <header class="sidebar-header">
+      <h1 class="sidebar-title">Sora AI Complete Guide</h1>
+      <div class="sidebar-meta">
+        <span class="meta-item">
+          <span class="meta-icon">⏱️</span>
+          <span>19 minutes 45 seconds</span>
+        </span>
+        <span class="meta-item">
+          <span class="meta-icon">🎬</span>
+          <span>Tutorial</span>
+        </span>
+        <span class="badge badge-high">HIGH</span>
+      </div>
+      <div class="quick-actions">
+        <button class="btn btn-small btn-primary" id="open-all-links">🔗 Open All Tools</button>
+        <button class="btn btn-small btn-secondary" id="reset-progress">↻ Reset Progress</button>
+      </div>
+    </header>
+
+    <!-- Progress Tracker -->
+    <section class="progress-tracker">
+      <div class="progress-header">
+        <h3>Recording Progress</h3>
+        <span class="progress-percentage">0%</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="main-progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="progress-items" id="progress-checklist">
+        
+        <label class="checkbox-label">
+          <input type="checkbox" />
+          <span>00:00 - INTRO (45 seconds)</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" />
+          <span>00:45 - WHAT IS SORA AI? (3 minutes)</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" />
+          <span>03:45 - HOW TO ACCESS SORA (CURRENT STATUS) (2 minutes)</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" />
+          <span>05:45 - SORA VS COMPETITORS (4 minutes)</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" />
+          <span>09:45 - KEY FEATURES DEEP DIVE (4 minutes)</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" />
+          <span>13:45 - BUSINESS USE CASES & APPLICATIONS (3 minutes)</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" />
+          <span>16:45 - PREPARING FOR SORA'S RELEASE (2 minutes)</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" />
+          <span>18:45 - OUTRO (75 seconds)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Prerequisites Checklist -->
+    <section class="tools-section">
+      <h3>✅ Prerequisites</h3>
+      <div id="prerequisites-checklist">
+        
+        <div class="prereq-category">
+          <div class="prereq-category-title">Tools/Accounts</div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Screen recording software (OBS Studio)</div>
+              <div class="prereq-description">Required to record the tutorial walkthrough</div>
+              <div class="prereq-link">📍 INTRO [00:00]</div>
+            </div>
+          </div>
+        </div>
+        <div class="prereq-category">
+          <div class="prereq-category-title">URLs</div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>OpenAI Sora homepage (openai.com/sora)</div>
+              <div class="prereq-description">Main Sora AI page to show in background and navigate through during intro and access sections</div>
+              <div class="prereq-link">📍 INTRO [00:00]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Runway ML website</div>
+              <div class="prereq-description">Competitor website to have open in separate tab for comparison section</div>
+              <div class="prereq-link">📍 SORA VS COMPETITORS [05:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Pika Labs website</div>
+              <div class="prereq-description">Competitor website to have open in separate tab for comparison section</div>
+              <div class="prereq-link">📍 SORA VS COMPETITORS [05:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Luma AI website</div>
+              <div class="prereq-description">Competitor website to have open in separate tab for comparison section</div>
+              <div class="prereq-link">📍 SORA VS COMPETITORS [05:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">○</span>ChatGPT Plus pricing page</div>
+              <div class="prereq-description">Reference for pricing model comparison when discussing Sora's expected pricing</div>
+              <div class="prereq-link">📍 HOW TO ACCESS SORA (CURRENT STATUS) [03:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">○</span>OpenAI announcements page</div>
+              <div class="prereq-description">Official OpenAI page for latest Sora updates and release timeline</div>
+              <div class="prereq-link">📍 PREPARING FOR SORA'S RELEASE [16:45]</div>
+            </div>
+          </div>
+        </div>
+        <div class="prereq-category">
+          <div class="prereq-category-title">Files</div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Official Sora example videos collection</div>
+              <div class="prereq-description">Multiple high-quality Sora-generated video examples to demonstrate capabilities throughout the video</div>
+              <div class="prereq-link">📍 INTRO [00:00]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Channel intro animation</div>
+              <div class="prereq-description">Standard channel intro animation for the opening sequence</div>
+              <div class="prereq-link">📍 INTRO [00:00]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Competitor AI video examples (Runway ML Gen-2)</div>
+              <div class="prereq-description">Sample videos from Runway ML for quality comparison demonstrations</div>
+              <div class="prereq-link">📍 SORA VS COMPETITORS [05:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Competitor AI video examples (Pika Labs)</div>
+              <div class="prereq-description">Sample videos from Pika Labs for quality comparison demonstrations</div>
+              <div class="prereq-link">📍 SORA VS COMPETITORS [05:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Competitor AI video examples (Luma AI Dream Machine)</div>
+              <div class="prereq-description">Sample videos from Luma AI for quality comparison demonstrations</div>
+              <div class="prereq-link">📍 SORA VS COMPETITORS [05:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Feature comparison chart</div>
+              <div class="prereq-description">Visual chart comparing Sora features against competitors</div>
+              <div class="prereq-link">📍 SORA VS COMPETITORS [05:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Sora physics simulation examples (water)</div>
+              <div class="prereq-description">Specific Sora videos demonstrating realistic water physics for deep dive section</div>
+              <div class="prereq-link">📍 KEY FEATURES DEEP DIVE [09:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Sora physics simulation examples (fire)</div>
+              <div class="prereq-description">Specific Sora videos demonstrating realistic fire physics for deep dive section</div>
+              <div class="prereq-link">📍 KEY FEATURES DEEP DIVE [09:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Sora aspect ratio examples</div>
+              <div class="prereq-description">Videos showing different aspect ratios (16:9, 9:16, 1:1) generated by Sora</div>
+              <div class="prereq-link">📍 KEY FEATURES DEEP DIVE [09:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Sora video extension examples</div>
+              <div class="prereq-description">Before/after examples showing Sora's video extension capabilities</div>
+              <div class="prereq-link">📍 KEY FEATURES DEEP DIVE [09:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Business scenario mockup examples</div>
+              <div class="prereq-description">Visual mockups showing how Sora could be used for different business applications</div>
+              <div class="prereq-link">📍 BUSINESS USE CASES & APPLICATIONS [13:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Video production cost comparison data</div>
+              <div class="prereq-description">Data and examples showing traditional video production pricing vs expected AI costs</div>
+              <div class="prereq-link">📍 BUSINESS USE CASES & APPLICATIONS [13:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Planning templates</div>
+              <div class="prereq-description">Templates for organizing video ideas and content strategy for Sora preparation</div>
+              <div class="prereq-link">📍 PREPARING FOR SORA'S RELEASE [16:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Prompt writing examples</div>
+              <div class="prereq-description">Examples of well-structured prompts for AI video generation</div>
+              <div class="prereq-link">📍 PREPARING FOR SORA'S RELEASE [16:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>End screen graphics with subscribe button</div>
+              <div class="prereq-description">Channel end screen template with animated subscribe button</div>
+              <div class="prereq-link">📍 OUTRO [18:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Related AI video tool thumbnails (3 videos)</div>
+              <div class="prereq-description">Thumbnail images for 3 related videos about AI video tools for end screen</div>
+              <div class="prereq-link">📍 OUTRO [18:45]</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <input type="checkbox" class="prereq-checkbox" />
+            <div class="prereq-content">
+              <div class="prereq-title"><span class="prereq-required">⭐</span>Free prompt writing guide</div>
+              <div class="prereq-description">PDF or document to reference in video description links</div>
+              <div class="prereq-link">📍 OUTRO [18:45]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Script Sections -->
+    <section id="script-sections">
+      
+    <article class="script-section">
+      <div class="section-timestamp">00:00</div>
+      <h3 class="section-title">INTRO (45 seconds)</h3>
+      <div class="on-screen"><strong>On-Screen:</strong> Channel intro animation, then desktop with Sora AI homepage open</div>
+      <div class="script-text">What if I told you that you could create Hollywood-quality videos just by typing a sentence? No cameras, no actors, no editing skills required?
+
+Hey everyone, welcome back to AI Freedom Club! I'm about to show you OpenAI's Sora - the AI tool that's completely revolutionizing video creation. We're talking 60-second cinematic videos generated from simple text prompts that look so realistic, you won't believe they're AI-generated.
+
+In the next 18 minutes, I'll walk you through everything - what Sora actually is, how it compares to other AI video tools, the current access situation, and most importantly, how you can prepare to use this game-changing technology for your business or content creation.</div>
+      <div class="action-items"><h4>Action Items:</h4><ul><li>☐ Record intro with Sora homepage visible in background</li><li>☐ Have example Sora videos ready to show</li><li>☐ Prepare smooth transition to main content</li></ul></div>
+    </article>
+    <article class="script-section">
+      <div class="section-timestamp">00:45</div>
+      <h3 class="section-title">WHAT IS SORA AI? (3 minutes)</h3>
+      <div class="on-screen"><strong>On-Screen:</strong> Navigate through openai.com/sora, showing official examples and key features</div>
+      <div class="script-text">Alright, let's start with the basics. Sora is OpenAI's text-to-video AI model - and when I say text-to-video, I don't mean those basic animations you might have seen from other tools.
+
+Look at this example here - this entire 60-second video was generated from a single text prompt. Notice the realistic physics, the consistent characters, the professional camera movements. This isn't just impressive for AI - this is impressive period.
+
+Here's what makes Sora different from everything else out there. First, it generates videos up to 60 seconds long. Most AI video tools max out at 3-4 seconds. Second, it understands complex scenes with multiple characters and objects. And third - and this is the big one - it maintains visual consistency throughout the entire video.
+
+Watch this water simulation... see how the physics actually make sense? Or look at this character walking through different scenes - same person, same lighting, same style throughout. This is something that even expensive video production teams struggle with.
+
+The key thing to understand is that Sora isn't just creating moving pictures - it's understanding physics, spatial relationships, and cinematic principles. It knows that when someone walks behind a tree, they should reappear on the other side. It understands that reflections should match the scene, that smoke behaves differently than water.</div>
+      <div class="action-items"><h4>Action Items:</h4><ul><li>☐ Have multiple Sora example videos ready to play</li><li>☐ Navigate to official features list</li><li>☐ Prepare comparison examples from competitors</li></ul></div>
+    </article>
+    <article class="script-section">
+      <div class="section-timestamp">03:45</div>
+      <h3 class="section-title">HOW TO ACCESS SORA (CURRENT STATUS) (2 minutes)</h3>
+      <div class="on-screen"><strong>On-Screen:</strong> Show Sora homepage, waitlist signup process, current access limitations</div>
+      <div class="script-text">Now, before you get too excited, let me give you the reality check. As of right now, Sora is in what OpenAI calls a 'limited research preview.' That means it's not available to the general public yet.
+
+Here's what the current access process looks like. You go to openai.com/sora, you can join the waitlist, and then... you wait. There's no timeline for when general access will be available, and honestly, most people who signed up are still waiting.
+
+OpenAI is being very cautious with this rollout, and I understand why. The technology is so powerful that they want to work out safety guidelines, content policies, and technical infrastructure before opening the floodgates.
+
+But here's the thing - this limited access situation won't last forever. Based on OpenAI's pattern with other tools like ChatGPT and DALL-E, we can expect a public release eventually, probably with a subscription model similar to ChatGPT Plus.
+
+So while we can't use Sora today, we can absolutely prepare for when it becomes available. And that's exactly what I'm going to help you do in this video.</div>
+      <div class="action-items"><h4>Action Items:</h4><ul><li>☐ Show actual waitlist signup process</li><li>☐ Display current status message from OpenAI</li><li>☐ Have ChatGPT Plus pricing page ready for comparison</li></ul></div>
+    </article>
+    <article class="script-section">
+      <div class="section-timestamp">05:45</div>
+      <h3 class="section-title">SORA VS COMPETITORS (4 minutes)</h3>
+      <div class="on-screen"><strong>On-Screen:</strong> Split screen comparisons showing Sora videos alongside Runway, Pika Labs, and other competitors</div>
+      <div class="script-text">Let me show you exactly why everyone's talking about Sora by comparing it to what's actually available right now.
+
+First up, Runway ML Gen-2. This is probably the most popular AI video tool currently available. Let's look at a typical Runway output... now compare that to this Sora example. See the difference in quality, detail, and coherence? Runway gives you about 4 seconds maximum, while Sora goes up to 60 seconds.
+
+Next, Pika Labs. Pika is more accessible and easier to use, but look at this output - we're talking 3 seconds maximum, and the quality is... well, you can see for yourself. It's good for what it is, but it's not in the same league as Sora.
+
+Then there's Luma AI Dream Machine, which is actually pretty impressive and currently available. But again, look at the physics simulation, the character consistency - Sora is just operating at a different level.
+
+Here's what I find most impressive about Sora - it's not just the quality, it's the understanding. Watch this example where a character walks through a complex environment. Other tools would struggle to maintain the same character appearance, but Sora keeps everything consistent.
+
+The camera work is another game-changer. Look at these professional pans, zooms, and transitions. This isn't just generating moving images - this is understanding cinematography.
+
+Now, I'm not saying the other tools are bad. Runway, Pika, and Luma all have their place, especially since you can actually use them right now. But when Sora becomes available, it's going to change everything.</div>
+      <div class="action-items"><h4>Action Items:</h4><ul><li>☐ Prepare example videos from each competitor</li><li>☐ Create simple comparison chart</li><li>☐ Have competitor websites open in separate tabs</li></ul></div>
+    </article>
+    <article class="script-section">
+      <div class="section-timestamp">09:45</div>
+      <h3 class="section-title">KEY FEATURES DEEP DIVE (4 minutes)</h3>
+      <div class="on-screen"><strong>On-Screen:</strong> Demonstrate each feature with specific examples from Sora's official demos</div>
+      <div class="script-text">Let me break down the specific features that make Sora so powerful, and more importantly, how you'll actually use these in real scenarios.
+
+Feature number one: Extended video length. 60 seconds might not sound like a lot, but in the social media world, that's huge. Most TikToks, Instagram Reels, and YouTube Shorts are under 60 seconds. You could literally create an entire piece of content with a single Sora generation.
+
+Feature two: Complex scene understanding. Look at this example with multiple characters interacting. Each person maintains their appearance, their clothing stays consistent, and their interactions make physical sense. Try doing this with current tools - you'd need multiple generations and a lot of editing.
+
+Feature three: Physics simulation. This is where Sora really shines. Watch this water example... see how it flows naturally, reflects light correctly, and interacts with objects realistically. Or look at this fire simulation - the way it moves, the way it illuminates the scene. This isn't just animation, this is physics.
+
+Feature four: Camera control. You can specify camera movements in your prompts. 'Drone shot pulling back from a mountain,' 'Close-up that slowly zooms out,' 'Tracking shot following a character.' The AI understands these cinematography terms and executes them professionally.
+
+Feature five: Multiple aspect ratios. You can generate in 16:9 for YouTube, 9:16 for TikTok and Instagram Stories, or 1:1 for Instagram posts. No more cropping or reformatting - just specify what you need.
+
+And here's a really cool feature - video extension. You can take an existing video and ask Sora to extend it, or fill in missing frames. Imagine the editing possibilities when this becomes available.</div>
+      <div class="action-items"><h4>Action Items:</h4><ul><li>☐ Prepare specific examples for each feature</li><li>☐ Have aspect ratio examples ready</li><li>☐ Show before/after examples of video extension</li></ul></div>
+    </article>
+    <article class="script-section">
+      <div class="section-timestamp">13:45</div>
+      <h3 class="section-title">BUSINESS USE CASES & APPLICATIONS (3 minutes)</h3>
+      <div class="on-screen"><strong>On-Screen:</strong> Show mockup examples of how Sora could be used for different business scenarios</div>
+      <div class="script-text">Now let's talk about the real-world applications, because this is where Sora gets really exciting for businesses and content creators.
+
+Social media marketing is the obvious one. Instead of hiring a videographer, renting equipment, and spending days on production, you could generate multiple video variations in minutes. Test different concepts, different styles, different messages - all from text prompts.
+
+Product demonstrations are huge. Imagine typing 'Show our new smartphone in a modern coffee shop, with someone taking photos of their breakfast' and getting a professional product demo video. No models, no location fees, no reshoots.
+
+Explainer videos for complex concepts. Instead of hiring an animation studio, you could generate visual metaphors and scenarios that make your business concepts easy to understand. 'Show data flowing like a river through different company departments' - boom, you've got your explainer video.
+
+Training content is another massive opportunity. Generate scenarios for employee training, safety demonstrations, or process explanations. 'Show the correct way to handle customer complaints in a retail environment' - much more engaging than PowerPoint slides.
+
+And here's where it gets really interesting for agencies and freelancers - rapid prototyping. You could generate multiple creative concepts for client approval before investing in full production. Show clients exactly what their vision would look like before spending thousands on traditional video production.
+
+The cost savings alone are staggering. Traditional video production can cost anywhere from $1,000 to $10,000 per finished minute. If Sora follows OpenAI's pricing model, we're talking about reducing video production costs by 80-90%.</div>
+      <div class="action-items"><h4>Action Items:</h4><ul><li>☐ Prepare business scenario examples</li><li>☐ Have cost comparison data ready</li><li>☐ Show examples of current video production pricing</li></ul></div>
+    </article>
+    <article class="script-section">
+      <div class="section-timestamp">16:45</div>
+      <h3 class="section-title">PREPARING FOR SORA'S RELEASE (2 minutes)</h3>
+      <div class="on-screen"><strong>On-Screen:</strong> Show planning templates, prompt writing examples, content strategy frameworks</div>
+      <div class="script-text">Since we can't use Sora yet, let's talk about how to prepare for when it becomes available.
+
+First, start collecting and organizing your video ideas now. Create a document with all the video concepts you've wanted to create but couldn't afford or didn't have the skills for. When Sora launches, you'll have a ready-made content pipeline.
+
+Second, practice prompt writing with current AI tools. The skills you develop writing prompts for ChatGPT, DALL-E, or Midjourney will transfer directly to Sora. Learn to be specific about lighting, camera angles, mood, and style.
+
+Third, study the examples OpenAI has released. Pay attention to how they structure their prompts, what details they include, and how they achieve different visual styles. This is your free masterclass in Sora prompt engineering.
+
+Fourth, plan your content strategy around AI video. Think about how 60-second AI-generated videos could fit into your marketing funnel, your social media strategy, or your client services.
+
+And finally, stay updated on the release timeline. Follow OpenAI's announcements, join the waitlist if you haven't already, and be ready to jump in when access becomes available. The early adopters are going to have a massive advantage.</div>
+      <div class="action-items"><h4>Action Items:</h4><ul><li>☐ Show example planning templates</li><li>☐ Display prompt writing best practices</li><li>☐ Have OpenAI announcement page ready</li></ul></div>
+    </article>
+    <article class="script-section">
+      <div class="section-timestamp">18:45</div>
+      <h3 class="section-title">OUTRO (75 seconds)</h3>
+      <div class="on-screen"><strong>On-Screen:</strong> Channel end screen with subscribe button, related AI tool videos</div>
+      <div class="script-text">And that's everything you need to know about Sora AI right now! Look, I know it's frustrating that we can't actually use this incredible tool yet, but this is exactly the right time to be learning about it and preparing for its release.
+
+The businesses and creators who understand Sora's capabilities and have their strategies ready are going to dominate when this becomes available. Don't wait until everyone else is scrambling to figure it out.
+
+If you found this breakdown helpful, smash that like button - it really helps the channel reach more people who need to know about these game-changing AI tools.
+
+And definitely subscribe if you haven't already, because I'm constantly testing and reviewing the latest AI tools as they become available. I'll be covering Sora's public release the moment it happens, with full tutorials and prompt guides.
+
+Drop a comment below and let me know - what's the first video you'd create with Sora? I'm genuinely curious about your ideas, and I read every single comment.
+
+Check the description for links to everything I mentioned today, including my free prompt writing guide and the latest updates on Sora's availability.
+
+Next week, I'm diving deep into the AI tools you CAN use right now to create professional videos, so make sure you're subscribed for that.
+
+Thanks for watching, and I'll see you in the next one!</div>
+      <div class="action-items"><h4>Action Items:</h4><ul><li>☐ Show end screen with subscribe animation</li><li>☐ Include 3 related video thumbnails about AI video tools</li><li>☐ Display description links overlay</li><li>☐ Include teaser for next week's video</li></ul></div>
+    </article>
+    </section>
+
+    <!-- Tool Links -->
+    <section class="tools-section">
+      <h3>🔗 Tool Links</h3>
+      <ul class="tool-links" id="tool-links-list">
+        <li><a href="https://openai.com/sora" target="_blank">Openai</a></li>
+        
+      </ul>
+    </section>
+
+    <!-- Pros & Cons -->
+    <section class="pros-cons-section">
+      <h3>📊 Pros & Cons <button class="btn btn-small btn-secondary popup-trigger" onclick="showPopup()">Show Full Screen</button></h3>
+      <div class="pros-cons-grid">
+        <div class="pros-list">
+          <h4>✅ Pros</h4>
+          <ul>
+            <li>Unmatched video quality in AI generation space</li>
+            <li>60-second video length capability</li>
+            <li>Handles complex, multi-element scenes</li>
+            <li>No technical expertise required</li>
+            <li>Potential for massive cost savings on video production</li>
+            <li>Consistent character and scene quality</li>
+            <li>Professional cinematic output</li>
+            
+          </ul>
+        </div>
+        <div class="cons-list">
+          <h4>❌ Cons</h4>
+          <ul>
+            <li>Currently not available to general public</li>
+            <li>No announced release timeline</li>
+            <li>Limited control over specific video elements</li>
+            <li>Cannot generate videos longer than 60 seconds</li>
+            <li>Potential copyright/ethical concerns with generated content</li>
+            
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pop-up Overlay -->
+  <div id="popup-overlay">
+    <div class="popup-content">
+      <button class="close-popup" onclick="closePopup()">×</button>
+      <h2>Sora AI Complete Guide - Pros & Cons</h2>
+      <div class="popup-pros-cons">
+        <div class="pros-list">
+          <h4>✅ Pros</h4>
+          <ul>
+            <li>Unmatched video quality in AI generation space</li>
+            <li>60-second video length capability</li>
+            <li>Handles complex, multi-element scenes</li>
+            <li>No technical expertise required</li>
+            <li>Potential for massive cost savings on video production</li>
+            <li>Consistent character and scene quality</li>
+            <li>Professional cinematic output</li>
+            
+          </ul>
+        </div>
+        <div class="cons-list">
+          <h4>❌ Cons</h4>
+          <ul>
+            <li>Currently not available to general public</li>
+            <li>No announced release timeline</li>
+            <li>Limited control over specific video elements</li>
+            <li>Cannot generate videos longer than 60 seconds</li>
+            <li>Potential copyright/ethical concerns with generated content</li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Progress tracking
+    const checkboxes = document.querySelectorAll('.progress-items input[type="checkbox"]');
+    const progressBar = document.getElementById('main-progress-bar');
+    const progressPercentage = document.querySelector('.progress-percentage');
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = document.querySelectorAll('.progress-items input[type="checkbox"]:checked').length;
+      const percentage = total > 0 ? Math.round((checked / total) * 100) : 0;
+
+      progressBar.style.width = percentage + '%';
+      progressPercentage.textContent = percentage + '%';
+
+      // Save progress to localStorage
+      const progressData = {};
+      checkboxes.forEach((cb, idx) => {
+        progressData[idx] = cb.checked;
+      });
+      localStorage.setItem('sora-ai-complete-guide-v1_progress', JSON.stringify(progressData));
+    }
+
+    // Load saved progress
+    function loadProgress() {
+      const savedProgress = localStorage.getItem('sora-ai-complete-guide-v1_progress');
+      if (savedProgress) {
+        const progressData = JSON.parse(savedProgress);
+        checkboxes.forEach((cb, idx) => {
+          if (progressData[idx]) {
+            cb.checked = true;
+          }
+        });
+        updateProgress();
+      }
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', updateProgress);
+    });
+
+    // Prerequisites tracking
+    const prereqCheckboxes = document.querySelectorAll('#prerequisites-checklist input[type="checkbox"]');
+
+    function updatePrerequisites() {
+      // Save prerequisites state to localStorage
+      const prereqData = {};
+      prereqCheckboxes.forEach((cb, idx) => {
+        prereqData[idx] = cb.checked;
+
+        // Update visual state
+        const prereqItem = cb.closest('.prereq-item');
+        if (prereqItem) {
+          if (cb.checked) {
+            prereqItem.classList.add('checked');
+          } else {
+            prereqItem.classList.remove('checked');
+          }
+        }
+      });
+      localStorage.setItem('sora-ai-complete-guide-v1_prerequisites', JSON.stringify(prereqData));
+    }
+
+    function loadPrerequisites() {
+      const savedPrereqs = localStorage.getItem('sora-ai-complete-guide-v1_prerequisites');
+      if (savedPrereqs) {
+        const prereqData = JSON.parse(savedPrereqs);
+        prereqCheckboxes.forEach((cb, idx) => {
+          if (prereqData[idx]) {
+            cb.checked = true;
+            const prereqItem = cb.closest('.prereq-item');
+            if (prereqItem) {
+              prereqItem.classList.add('checked');
+            }
+          }
+        });
+      }
+    }
+
+    prereqCheckboxes.forEach(cb => {
+      cb.addEventListener('change', updatePrerequisites);
+    });
+
+    // Reset progress
+    document.getElementById('reset-progress').addEventListener('click', () => {
+      if (confirm('Reset all progress and prerequisites? This cannot be undone.')) {
+        checkboxes.forEach(cb => cb.checked = false);
+        updateProgress();
+
+        prereqCheckboxes.forEach(cb => {
+          cb.checked = false;
+          const prereqItem = cb.closest('.prereq-item');
+          if (prereqItem) {
+            prereqItem.classList.remove('checked');
+          }
+        });
+        updatePrerequisites();
+      }
+    });
+
+    // Open all tool links
+    document.getElementById('open-all-links').addEventListener('click', () => {
+      const links = document.querySelectorAll('#tool-links-list a');
+      links.forEach(link => {
+        window.open(link.href, '_blank');
+      });
+    });
+
+    // Pop-up controls
+    function showPopup() {
+      document.getElementById('popup-overlay').classList.add('active');
+    }
+
+    function closePopup() {
+      document.getElementById('popup-overlay').classList.remove('active');
+    }
+
+    // Close on overlay click
+    document.getElementById('popup-overlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('popup-overlay')) {
+        closePopup();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePopup();
+      }
+    });
+
+    // Load progress on page load
+    loadProgress();
+    loadPrerequisites();
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "id": "5-advanced-prompts-that-make-chatgpt-write-like-a-human-in-2025-v1",
+  "slug": "5-advanced-prompts-that-make-chatgpt-write-like-a-human-in-2025",
+  "title": "5 Advanced Prompts That Make ChatGPT Write Like a Human in 2025",
+  "cluster_name": "Humanizing AI Text",
+  "status": "created",
+  "stage": "html_complete",
+  "created_date": "2025-10-17",
+  "last_modified": "2025-10-17",
+  "estimated_duration": "19 minutes 30 seconds",
+  "video_type": "tutorial",
+  "priority": "HIGH",
+  "requires_presentation": true,
+  "version": 1,
+  "keywords": [
+    "humanize ai text prompts",
+    "human-like writing prompts chatgpt",
+    "ai content humanizer prompts",
+    "paraphrasing prompts anti detection",
+    "humanize ai text prompts",
+    "human-like writing prompts chatgpt",
+    "ai content humanizer prompts",
+    "paraphrasing prompts anti detection"
+  ],
+  "files": {
+    "research": "E:\\claude-code\\ai-freedom-club-youtube\\workspaces\\default\\projects\\5-advanced-prompts-that-make-chatgpt-write-like-a-human-in-2025-v1\\research.md",
+    "script": "E:\\claude-code\\ai-freedom-club-youtube\\workspaces\\default\\projects\\5-advanced-prompts-that-make-chatgpt-write-like-a-human-in-2025-v1\\script.md",
+    "sidebar_html": "E:\\claude-code\\ai-freedom-club-youtube\\workspaces\\default\\projects\\5-advanced-prompts-that-make-chatgpt-write-like-a-human-in-2025-v1\\sidebar.html",
+    "presentation_html": null,
+    "metadata": null
+  },
+  "dependencies": {
+    "research_hash": null,
+    "script_outdated": false,
+    "html_outdated": false
+  }
+}

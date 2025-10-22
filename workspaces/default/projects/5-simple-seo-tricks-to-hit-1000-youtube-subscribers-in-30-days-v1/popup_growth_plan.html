@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30-Day Growth Plan</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 900px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>30-Day Growth Plan</h1><div class='container'><div class='column'><h2>Week 1-2: Foundation 🎯</h2><ul><li>Batch produce 14-21 Shorts (50-60 seconds each)</li><li>Create 3-5 longer authority-building videos</li><li>Begin daily engagement strategy</li></ul></div><div class='column'><h2>Week 3-4: Acceleration 🚀</h2><ul><li>Post 2-3 Shorts daily</li><li>Maintain long-form content schedule</li><li>Analyze top-performing topics</li></ul></div></div><h2>Throughout All 30 Days ⏳</h2><ul><li>✅ Respond to all comments within 24 hours</li><li>✅ Post during audience peak times</li><li>✅ Weekly analytics review</li><li>✅ Double down on successful content types</li></ul><div class='container'><div class='column dos'><h2>Key Success Factors 💫</h2><ul><li>Consistent posting schedule</li><li>Strategic content planning</li><li>Active community engagement</li><li>Data-driven adjustments</li></ul></div><div class='column'><h2>Remember 💡</h2><p>Focus on consistent, strategic growth rather than viral hits. The algorithm rewards steady, engaging content that provides value to your audience.</p></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

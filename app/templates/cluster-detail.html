@@ -1,0 +1,871 @@
+{%- extends "base.html" -%}
+
+{%- block title -%}Cluster Detail{%- endblock -%}
+
+{%- block page_title -%}Keyword Clusters{%- endblock -%}
+
+{%- block breadcrumbs -%}
+<nav class="breadcrumb">
+    <a href="/clusters">Clusters</a> / <span id="clusterName">Loading...</span>
+</nav>
+{%- endblock -%}
+
+{%- block extra_css -%}
+<style>
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .breadcrumb {
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+    }
+
+    .breadcrumb a {
+        color: var(--accent-cyan);
+        text-decoration: none;
+    }
+
+    .cluster-header {
+        background: rgba(19, 19, 26, 0.7);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .cluster-meta {
+        display: flex;
+        gap: 1rem;
+        margin: 1rem 0;
+    }
+
+    .keywords-section {
+        margin-top: 1.5rem;
+    }
+
+    .keywords-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .keyword-tag {
+        background: rgba(0, 212, 255, 0.1);
+        color: var(--accent-cyan);
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.875rem;
+        border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .topics-section {
+        background: rgba(19, 19, 26, 0.7);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .topic-list {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .topic-card {
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .topic-card:hover {
+        border-color: var(--accent-cyan);
+    }
+
+    .topic-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 1rem;
+    }
+
+    .topic-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .topic-description {
+        color: var(--text-secondary);
+        margin: 1rem 0;
+        line-height: 1.6;
+    }
+
+    .topic-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .loading-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .loading-content {
+        text-align: center;
+    }
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(0, 212, 255, 0.2);
+        border-top-color: var(--accent-cyan);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-muted);
+    }
+
+    .topic-source {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+    }
+</style>
+{%- endblock -%}
+
+{%- block content -%}
+<div class="container">
+    <!-- Cluster Header -->
+    <div class="cluster-header" id="clusterHeader">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+            <h1 id="clusterTitle">Loading...</h1>
+            <button class="btn btn-error btn-small" onclick="showDeleteClusterModal()" style="background: rgba(255, 50, 100, 0.1); border-color: #ff3264; color: #ff3264;">
+                🗑️ Delete Cluster
+            </button>
+        </div>
+        <div class="cluster-meta" id="clusterMeta">
+            <!-- Meta will be inserted here -->
+        </div>
+        <p id="clusterTopic" style="color: var(--text-secondary); margin-top: 1rem;"></p>
+
+        <!-- Keywords Section -->
+        <div class="keywords-section">
+            <h3>Keywords (<span id="keywordCount">0</span>)</h3>
+            <div class="keywords-list" id="keywordsList">
+                <!-- Keywords will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Topics Section -->
+    <div class="topics-section">
+        <div class="section-header">
+            <div>
+                <h2>Video Topics</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">
+                    Generate or add topic ideas for this cluster
+                </p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-secondary btn-small" onclick="showAddTopicModal()">
+                    ✏️ Add Topic
+                </button>
+                <button class="btn btn-primary btn-small" onclick="generateTopics()">
+                    🤖 Generate Topics (AI)
+                </button>
+            </div>
+        </div>
+
+        <div class="topic-list" id="topicList">
+            <div class="empty-state">No topics yet. Generate or add topics to get started.</div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+        <div class="spinner"></div>
+        <div id="loadingText" style="color: var(--text-secondary);">Loading...</div>
+    </div>
+</div>
+
+<!-- Generate Topics Modal -->
+<div class="modal-overlay" id="generateTopicsModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Generate Topics with AI</h2>
+            <button class="modal-close" onclick="closeGenerateTopicsModal()">&times;</button>
+        </div>
+        <div>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                AI will generate 5 video topic ideas based on this cluster's keywords and theme.
+            </p>
+
+            <div class="mb-md">
+                <label for="topicCount" style="display: block; color: var(--text-primary); font-weight: 600; margin-bottom: 0.5rem;">
+                    Number of Topics
+                </label>
+                <input
+                    type="number"
+                    id="topicCount"
+                    value="5"
+                    min="1"
+                    max="20"
+                    style="width: 120px; padding: 0.75rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 1rem;">
+                <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 0.5rem;">
+                    💡 Generate 1-20 topic ideas
+                </p>
+            </div>
+
+            <div class="mb-md">
+                <label for="topicCustomInstructions" style="display: block; color: var(--text-primary); font-weight: 600; margin-bottom: 0.5rem;">
+                    Custom Instructions (Optional)
+                </label>
+                <textarea
+                    id="topicCustomInstructions"
+                    rows="4"
+                    placeholder="Example:&#10;Focus on beginner-friendly content&#10;Avoid advanced technical topics&#10;Target audience: small business owners&#10;Include practical, actionable tips"
+                    style="width: 100%; padding: 0.75rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-family: inherit; font-size: 0.9rem; resize: vertical;"></textarea>
+                <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 0.5rem;">
+                    💡 Guide the AI to generate topics that match your content style and audience
+                </p>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1.5rem;">
+                <button type="button" class="btn btn-secondary" onclick="closeGenerateTopicsModal()">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="confirmGenerateTopics()">🤖 Generate Topics</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Topic Modal -->
+<div class="modal-overlay" id="addTopicModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add Topic</h2>
+            <button class="modal-close" onclick="closeAddTopicModal()">&times;</button>
+        </div>
+        <form onsubmit="addTopic(event)">
+            <div class="mb-md">
+                <label for="topicTitle">Topic Title *</label>
+                <input type="text" id="topicTitle" required maxlength="100">
+            </div>
+            <div class="mb-md">
+                <label for="topicDescription">Description</label>
+                <textarea id="topicDescription" rows="4"></textarea>
+            </div>
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" onclick="closeAddTopicModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Add Topic</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Approve Topic Modal -->
+<div class="modal-overlay" id="approveTopicModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 style="color: var(--accent-cyan);">✅ Approve Topic & Create Project</h2>
+            <button class="modal-close" onclick="closeApproveTopicModal()">&times;</button>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+            <div style="background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1rem;">
+                <p style="color: var(--text-primary); margin-bottom: 0.5rem;">
+                    <strong>Topic:</strong> <span id="approveTopicTitle"></span>
+                </p>
+                <p style="color: var(--text-secondary); margin: 0; font-size: 0.875rem;" id="approveTopicDescription"></p>
+            </div>
+            <p style="color: var(--text-secondary); line-height: 1.6;">
+                Approving this topic will:
+            </p>
+            <ul style="margin: 0.5rem 0 1rem 1.5rem; color: var(--text-secondary); line-height: 1.8;">
+                <li>Create a new video project from this topic</li>
+                <li>Mark the topic as "Approved"</li>
+                <li>Link the topic to the new project</li>
+                <li>Redirect you to the project page to start working</li>
+            </ul>
+            <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 1rem;">
+                💡 You can then generate research, script, and other content for this project.
+            </p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+            <button type="button" class="btn btn-secondary" onclick="closeApproveTopicModal()">Cancel</button>
+            <button type="button" class="btn btn-success" onclick="confirmApproveTopic()" style="background: linear-gradient(135deg, #10b981, #059669); border-color: #10b981;">
+                ✅ Approve & Create Project
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Cluster Confirmation Modal -->
+<div class="modal-overlay" id="deleteClusterModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 style="color: #ff3264;">⚠️ Delete Cluster</h2>
+            <button class="modal-close" onclick="closeDeleteClusterModal()">&times;</button>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+            <div style="background: rgba(255, 50, 100, 0.1); border: 1px solid rgba(255, 50, 100, 0.3); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1rem;">
+                <strong style="color: #ff3264;">⚠️ WARNING: This action cannot be undone!</strong>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary); line-height: 1.6;">
+                    Deleting this cluster will permanently remove:
+                </p>
+                <ul style="margin: 0.5rem 0; padding-left: 1.5rem; color: var(--text-secondary); line-height: 1.8;">
+                    <li>The cluster and all its keywords</li>
+                    <li>All video topics associated with this cluster</li>
+                    <li>All projects created from these topics</li>
+                    <li>All research, scripts, and files for those projects</li>
+                </ul>
+                <p style="margin-top: 0.5rem; color: var(--text-secondary);">
+                    There is <strong>no way to recover</strong> this data after deletion.
+                </p>
+            </div>
+            <div class="mb-md">
+                <label for="deleteConfirmation" style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.5rem; display: block;">
+                    Type <code style="background: var(--bg-tertiary); padding: 0.25rem 0.5rem; border-radius: 3px; color: #ff3264;">DELETE</code> to confirm:
+                </label>
+                <input
+                    type="text"
+                    id="deleteConfirmation"
+                    placeholder="Type DELETE here"
+                    autocomplete="off"
+                    style="width: 100%; padding: 0.75rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-family: monospace; font-size: 1rem;">
+            </div>
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteClusterModal()">Cancel</button>
+                <button
+                    type="button"
+                    id="confirmDeleteBtn"
+                    class="btn"
+                    onclick="deleteCluster()"
+                    disabled
+                    style="background: rgba(255, 50, 100, 0.1); border-color: #ff3264; color: #ff3264; opacity: 0.5; cursor: not-allowed;">
+                    🗑️ Delete Permanently
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{%- endblock -%}
+
+{%- block extra_js -%}
+<script>
+    let clusterId = '';
+    let cluster = null;
+    let topics = [];
+
+    // Get cluster ID from URL
+    const pathParts = window.location.pathname.split('/');
+    clusterId = pathParts[pathParts.length - 1];
+
+    // Load cluster on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        loadCluster();
+    });
+
+    async function loadCluster() {
+        console.log('[Cluster Detail] Starting to load cluster...');
+        console.log('[Cluster Detail] Cluster ID from URL:', clusterId);
+        console.log('[Cluster Detail] Full URL:', window.location.href);
+        console.log('[Cluster Detail] Pathname:', window.location.pathname);
+
+        try {
+            const apiUrl = `/api/clusters/${clusterId}`;
+            console.log('[Cluster Detail] Fetching from API:', apiUrl);
+
+            const response = await fetch(apiUrl);
+            console.log('[Cluster Detail] Response status:', response.status);
+            console.log('[Cluster Detail] Response OK:', response.ok);
+
+            const data = await response.json();
+            console.log('[Cluster Detail] Response data:', data);
+
+            if (data.success) {
+                console.log('[Cluster Detail] SUCCESS - Cluster loaded:', data.cluster.cluster_name);
+                console.log('[Cluster Detail] Full cluster data:', data.cluster);
+                console.log('[Cluster Detail] Cluster fields:', Object.keys(data.cluster));
+                console.log('[Cluster Detail] Number of topics:', data.topics.length);
+
+                cluster = data.cluster;
+                topics = data.topics;
+
+                console.log('[Cluster Detail] About to call renderCluster()...');
+                renderCluster();
+                console.log('[Cluster Detail] About to call renderTopics()...');
+                renderTopics();
+                console.log('[Cluster Detail] Both render functions completed');
+            } else {
+                console.error('[Cluster Detail] ERROR - API returned error:', data.error);
+                showError('Failed to load cluster: ' + (data.error || 'Unknown error') + ' (ID: ' + clusterId + ')');
+            }
+        } catch (error) {
+            console.error('[Cluster Detail] EXCEPTION - Failed to load cluster:', error);
+            console.error('[Cluster Detail] Error stack:', error.stack);
+            showError('Error loading cluster: ' + error.message + ' (ID: ' + clusterId + ')');
+        }
+    }
+
+    function renderCluster() {
+        console.log('[Cluster Detail] renderCluster() called with cluster:', cluster);
+
+        console.log('[Cluster Detail] Looking for element: clusterName');
+        const clusterName = document.getElementById('clusterName');
+        console.log('[Cluster Detail] clusterName element:', clusterName);
+        if (clusterName) clusterName.textContent = cluster.cluster_name;
+        else console.error('[Cluster Detail] ERROR: clusterName element is NULL');
+
+        console.log('[Cluster Detail] Looking for element: clusterTitle');
+        const clusterTitle = document.getElementById('clusterTitle');
+        console.log('[Cluster Detail] clusterTitle element:', clusterTitle);
+        if (clusterTitle) clusterTitle.textContent = cluster.cluster_name;
+        else console.error('[Cluster Detail] ERROR: clusterTitle element is NULL');
+
+        console.log('[Cluster Detail] Looking for element: clusterTopic');
+        const clusterTopic = document.getElementById('clusterTopic');
+        console.log('[Cluster Detail] clusterTopic element:', clusterTopic);
+        if (clusterTopic) clusterTopic.textContent = cluster.video_topic;
+        else console.error('[Cluster Detail] ERROR: clusterTopic element is NULL');
+
+        console.log('[Cluster Detail] Looking for element: keywordCount');
+        const keywordCount = document.getElementById('keywordCount');
+        console.log('[Cluster Detail] keywordCount element:', keywordCount);
+        if (keywordCount) keywordCount.textContent = cluster.keyword_count;
+        else console.error('[Cluster Detail] ERROR: keywordCount element is NULL');
+
+        // Meta
+        console.log('[Cluster Detail] Looking for element: clusterMeta');
+        const clusterMeta = document.getElementById('clusterMeta');
+        console.log('[Cluster Detail] clusterMeta element:', clusterMeta);
+        if (clusterMeta) {
+            clusterMeta.innerHTML = `
+                <span class="badge badge-${cluster.priority.toLowerCase()}">${cluster.priority}</span>
+                <span class="badge badge-status">${cluster.video_type}</span>
+                <span class="badge badge-status">${cluster.estimated_videos} estimated videos</span>
+            `;
+        } else {
+            console.error('[Cluster Detail] ERROR: clusterMeta element is NULL');
+        }
+
+        // Keywords
+        console.log('[Cluster Detail] Looking for element: keywordsList');
+        const keywordsList = document.getElementById('keywordsList');
+        console.log('[Cluster Detail] keywordsList element:', keywordsList);
+        if (keywordsList) {
+            keywordsList.innerHTML = cluster.keywords.map(kw =>
+                `<span class="keyword-tag">${kw}</span>`
+            ).join('');
+        } else {
+            console.error('[Cluster Detail] ERROR: keywordsList element is NULL');
+        }
+
+        console.log('[Cluster Detail] renderCluster() completed successfully');
+    }
+
+    function renderTopics() {
+        const topicList = document.getElementById('topicList');
+
+        if (topics.length === 0) {
+            topicList.innerHTML = '<div class="empty-state">No topics yet. Generate or add topics to get started.</div>';
+            return;
+        }
+
+        topicList.innerHTML = topics.map(topic => `
+            <div class="topic-card">
+                <div class="topic-header">
+                    <div>
+                        <div class="topic-title">${topic.title}</div>
+                        <div class="topic-source">
+                            ${topic.source === 'ai_generated' ? '🤖 AI Generated' : '✏️ Manual'}
+                            • Created ${new Date(topic.created_at).toLocaleDateString()}
+                        </div>
+                    </div>
+                    <span class="badge badge-${getStatusClass(topic.status)}">${topic.status.toUpperCase()}</span>
+                </div>
+
+                ${topic.description ? `<div class="topic-description">${topic.description}</div>` : ''}
+
+                <div class="topic-actions">
+                    ${topic.status === 'pending' ? `
+                        <button class="btn btn-success btn-small" onclick="approveTopic('${topic.id}')">
+                            ✅ Approve & Create Project
+                        </button>
+                        <button class="btn btn-warning btn-small" onclick="archiveTopic('${topic.id}')">
+                            📦 Archive
+                        </button>
+                    ` : ''}
+                    ${topic.status === 'approved' && topic.project_id ? `
+                        <button class="btn btn-primary btn-small" onclick="openProject('${topic.project_id}')">
+                            🎬 Open Project
+                        </button>
+                    ` : ''}
+                    ${topic.status === 'archived' ? `
+                        <button class="btn btn-error btn-small" onclick="deleteTopic('${topic.id}')">
+                            🗑️ Delete Permanently
+                        </button>
+                    ` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function getStatusClass(status) {
+        switch(status) {
+            case 'pending': return 'medium';
+            case 'approved': return 'low';
+            case 'archived': return 'high';
+            default: return 'status';
+        }
+    }
+
+    function generateTopics() {
+        // Show the modal instead of directly generating
+        document.getElementById('generateTopicsModal').classList.add('active');
+    }
+
+    function closeGenerateTopicsModal() {
+        document.getElementById('generateTopicsModal').classList.remove('active');
+        document.getElementById('topicCount').value = '5';
+        document.getElementById('topicCustomInstructions').value = '';
+    }
+
+    async function confirmGenerateTopics() {
+        const count = parseInt(document.getElementById('topicCount').value) || 5;
+        const customInstructions = document.getElementById('topicCustomInstructions').value.trim();
+
+        closeGenerateTopicsModal();
+        showLoading('Generating topic ideas with AI...');
+
+        try {
+            const response = await fetch(`/api/clusters/${clusterId}/topics`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    generate_ai: true,
+                    count: count,
+                    custom_instructions: customInstructions || null
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast(`Generated ${data.topics.length} topics!`, 'success');
+                await loadCluster(); // Reload
+            } else {
+                showToast('Failed to generate topics', 'error');
+            }
+        } catch (error) {
+            console.error('Error generating topics:', error);
+            showToast('Error generating topics', 'error');
+        } finally {
+            hideLoading();
+        }
+    }
+
+    function showAddTopicModal() {
+        document.getElementById('addTopicModal').classList.add('active');
+    }
+
+    function closeAddTopicModal() {
+        document.getElementById('addTopicModal').classList.remove('active');
+        document.getElementById('topicTitle').value = '';
+        document.getElementById('topicDescription').value = '';
+    }
+
+    async function addTopic(event) {
+        event.preventDefault();
+
+        const title = document.getElementById('topicTitle').value;
+        const description = document.getElementById('topicDescription').value;
+
+        try {
+            const response = await fetch(`/api/clusters/${clusterId}/topics`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    generate_ai: false,
+                    title,
+                    description
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast('Topic added!', 'success');
+                closeAddTopicModal();
+                await loadCluster(); // Reload
+            } else {
+                showToast('Failed to add topic', 'error');
+            }
+        } catch (error) {
+            console.error('Error adding topic:', error);
+            showToast('Error adding topic', 'error');
+        }
+    }
+
+    let currentTopicIdForApproval = null;
+
+    function approveTopic(topicId) {
+        // Find the topic to show its details in the modal
+        const topic = topics.find(t => t.id === topicId);
+        if (!topic) {
+            showToast('Topic not found', 'error');
+            return;
+        }
+
+        // Store the topic ID for later use
+        currentTopicIdForApproval = topicId;
+
+        // Populate modal with topic details
+        document.getElementById('approveTopicTitle').textContent = topic.title;
+        document.getElementById('approveTopicDescription').textContent = topic.description || 'No description provided';
+
+        // Show the modal
+        document.getElementById('approveTopicModal').classList.add('active');
+    }
+
+    function closeApproveTopicModal() {
+        document.getElementById('approveTopicModal').classList.remove('active');
+        currentTopicIdForApproval = null;
+    }
+
+    async function confirmApproveTopic() {
+        if (!currentTopicIdForApproval) {
+            console.error('[ERROR] No topic ID set for approval');
+            showToast('Error: No topic selected', 'error');
+            return;
+        }
+
+        // Capture the topic ID before closing modal (which sets it to null)
+        const topicId = currentTopicIdForApproval;
+
+        closeApproveTopicModal();
+        showLoading('Creating project from topic...');
+
+        try {
+            const response = await fetch(`/api/topics/${topicId}/approve`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast('Project created!', 'success');
+                // Redirect to project
+                setTimeout(() => {
+                    window.location.href = `/project/${data.project_id}`;
+                }, 1000);
+            } else {
+                const errorMsg = data.error || 'Unknown error';
+                showToast('Failed to approve topic: ' + errorMsg, 'error');
+                hideLoading();
+            }
+        } catch (error) {
+            console.error('Error approving topic:', error);
+            showToast('Error approving topic: ' + error.message, 'error');
+            hideLoading();
+        }
+    }
+
+    async function archiveTopic(topicId) {
+        if (!confirm('Archive this topic?')) return;
+
+        try {
+            const response = await fetch(`/api/topics/${topicId}/archive`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast('Topic archived', 'success');
+                await loadCluster(); // Reload
+            } else {
+                showToast('Failed to archive topic', 'error');
+            }
+        } catch (error) {
+            console.error('Error archiving topic:', error);
+            showToast('Error archiving topic', 'error');
+        }
+    }
+
+    async function deleteTopic(topicId) {
+        if (!confirm('Permanently delete this topic? This cannot be undone.')) return;
+
+        try {
+            const response = await fetch(`/api/topics/${topicId}`, {
+                method: 'DELETE'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast('Topic deleted', 'success');
+                await loadCluster(); // Reload
+            } else {
+                showToast('Failed to delete topic', 'error');
+            }
+        } catch (error) {
+            console.error('Error deleting topic:', error);
+            showToast('Error deleting topic', 'error');
+        }
+    }
+
+    function openProject(projectId) {
+        window.location.href = `/project/${projectId}`;
+    }
+
+    function showLoading(message) {
+        document.getElementById('loadingText').textContent = message;
+        document.getElementById('loadingOverlay').classList.add('active');
+    }
+
+    function hideLoading() {
+        document.getElementById('loadingOverlay').classList.remove('active');
+    }
+
+    function showToast(message, type = 'success') {
+        // Simple toast notification
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: ${type === 'success' ? 'var(--success)' : 'var(--error)'};
+            color: var(--bg-primary);
+            border-radius: var(--radius-sm);
+            z-index: 10000;
+            animation: slideInUp 0.3s ease;
+        `;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+    function showError(message) {
+        document.getElementById('clusterHeader').innerHTML = `
+            <div style="text-align: center; padding: 2rem; color: var(--error);">${message}</div>
+        `;
+    }
+
+    // Delete cluster functions
+    function showDeleteClusterModal() {
+        document.getElementById('deleteClusterModal').classList.add('active');
+        document.getElementById('deleteConfirmation').value = '';
+        updateDeleteButton();
+    }
+
+    function closeDeleteClusterModal() {
+        document.getElementById('deleteClusterModal').classList.remove('active');
+        document.getElementById('deleteConfirmation').value = '';
+        updateDeleteButton();
+    }
+
+    // Enable/disable delete button based on confirmation input
+    document.addEventListener('DOMContentLoaded', () => {
+        const confirmInput = document.getElementById('deleteConfirmation');
+        if (confirmInput) {
+            confirmInput.addEventListener('input', updateDeleteButton);
+        }
+    });
+
+    function updateDeleteButton() {
+        const confirmInput = document.getElementById('deleteConfirmation');
+        const deleteBtn = document.getElementById('confirmDeleteBtn');
+
+        if (!confirmInput || !deleteBtn) return;
+
+        const isConfirmed = confirmInput.value === 'DELETE';
+
+        deleteBtn.disabled = !isConfirmed;
+        if (isConfirmed) {
+            deleteBtn.style.opacity = '1';
+            deleteBtn.style.cursor = 'pointer';
+        } else {
+            deleteBtn.style.opacity = '0.5';
+            deleteBtn.style.cursor = 'not-allowed';
+        }
+    }
+
+    async function deleteCluster() {
+        const confirmInput = document.getElementById('deleteConfirmation');
+
+        if (confirmInput.value !== 'DELETE') {
+            showToast('Please type DELETE to confirm', 'error');
+            return;
+        }
+
+        closeDeleteClusterModal();
+        showLoading('Deleting cluster and all associated data...');
+
+        try {
+            const response = await fetch(`/api/clusters/${clusterId}`, {
+                method: 'DELETE'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast('Cluster deleted successfully', 'success');
+                // Redirect to clusters page after short delay
+                setTimeout(() => {
+                    window.location.href = '/clusters';
+                }, 1500);
+            } else {
+                hideLoading();
+                showToast('Failed to delete cluster: ' + (data.error || 'Unknown error'), 'error');
+            }
+        } catch (error) {
+            hideLoading();
+            console.error('Error deleting cluster:', error);
+            showToast('Error deleting cluster: ' + error.message, 'error');
+        }
+    }
+</script>
+{%- endblock -%}

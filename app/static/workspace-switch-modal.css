@@ -1,0 +1,112 @@
+/**
+ * Workspace Switch Confirmation Modal Styles
+ */
+
+.workspace-switch-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workspace-switch-modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.workspace-switch-modal-content {
+  position: relative;
+  background: var(--bg-secondary, #1a1a24);
+  border: 1px solid var(--border-color, #2a2a3a);
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.workspace-switch-modal-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-color, #2a2a3a);
+}
+
+.workspace-switch-modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--text-primary, #ffffff);
+  font-weight: 600;
+}
+
+.workspace-switch-modal-body {
+  padding: 2rem;
+  color: var(--text-secondary, #a0a0b0);
+  line-height: 1.6;
+}
+
+.workspace-switch-modal-body p {
+  margin: 0 0 1rem 0;
+}
+
+.workspace-switch-modal-body p:last-child {
+  margin-bottom: 0;
+}
+
+.workspace-switch-modal-footer {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--border-color, #2a2a3a);
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.workspace-switch-modal-footer .btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-size: 0.95rem;
+}
+
+.workspace-switch-modal-footer .btn-secondary {
+  background: var(--bg-tertiary, #2a2a3a);
+  color: var(--text-primary, #ffffff);
+  border: 1px solid var(--border-color, #2a2a3a);
+}
+
+.workspace-switch-modal-footer .btn-secondary:hover {
+  background: var(--bg-hover, #353545);
+  border-color: var(--accent-cyan, #00d4ff);
+}
+
+.workspace-switch-modal-footer .btn-danger {
+  background: linear-gradient(135deg, #ff3b30, #ff6b60);
+  color: white;
+}
+
+.workspace-switch-modal-footer .btn-danger:hover {
+  background: linear-gradient(135deg, #ff6b60, #ff3b30);
+  box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}

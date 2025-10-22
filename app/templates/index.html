@@ -1,0 +1,782 @@
+{%- extends "base.html" -%}
+
+{%- block title -%}Dashboard{%- endblock -%}
+
+{%- block page_title -%}YouTube Video Pipeline{%- endblock -%}
+
+{%- block extra_css -%}
+<style>
+  .dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* Header */
+  .dashboard-header {
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  .dashboard-title {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  .dashboard-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+  }
+
+  /* Action Bar */
+  .action-bar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 1rem;
+  }
+
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: var(--glow-cyan);
+  }
+
+  .filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 400;
+  }
+
+  .filter-btn.active {
+    background: var(--accent-cyan);
+    color: var(--bg-primary);
+    border-color: var(--accent-cyan);
+    box-shadow: var(--glow-cyan);
+    font-weight: 700;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent-cyan);
+  }
+
+  /* Projects Grid */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .project-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-2px);
+  }
+
+  .project-card:hover::before {
+    opacity: 1;
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .priority-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .priority-badge.high {
+    background: rgba(255, 50, 100, 0.2);
+    color: #ff3264;
+    border: 1px solid #ff3264;
+  }
+
+  .priority-badge.medium {
+    background: rgba(255, 200, 50, 0.2);
+    color: #ffc832;
+    border: 1px solid #ffc832;
+  }
+
+  .priority-badge.low {
+    background: rgba(100, 200, 255, 0.2);
+    color: #64c8ff;
+    border: 1px solid #64c8ff;
+  }
+
+  .project-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .project-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .project-progress {
+    margin-top: 1rem;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    transition: width 0.3s ease;
+  }
+
+  .progress-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Loading State */
+  .loading {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .spinner {
+    border: 3px solid var(--bg-tertiary);
+    border-top: 3px solid var(--accent-cyan);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Error State */
+  .error-state {
+    text-align: center;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .error-icon {
+    font-size: 3rem;
+    opacity: 0.3;
+  }
+
+  .error-message {
+    color: #ff6b6b;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .error-details {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-secondary);
+  }
+
+  .empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+
+  /* Pagination */
+  .pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .pagination-info {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .pagination-controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .pagination-btn {
+    padding: 0.5rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.875rem;
+  }
+
+  .pagination-btn:hover:not(:disabled) {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+  }
+
+  .pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .pagination-btn.active {
+    background: var(--accent-cyan);
+    color: var(--bg-primary);
+    border-color: var(--accent-cyan);
+  }
+</style>
+{%- endblock -%}
+
+{%- block content -%}
+<div class="dashboard-container">
+  <!-- Workflow Guidance Banner -->
+  <div style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(123, 47, 247, 0.1)); border: 1px solid var(--accent-cyan); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1.5rem;">
+    <div style="font-size: 2rem;">📊</div>
+    <div style="flex: 1;">
+      <div style="font-weight: 700; color: var(--accent-cyan); margin-bottom: 0.5rem;">Data-Driven Workflow: Clusters → Topics → Projects</div>
+      <div style="color: var(--text-secondary); font-size: 0.875rem;">
+        All projects must be created through the workflow to ensure data-driven video production:
+        <strong style="color: var(--text-primary);">Browse keyword clusters</strong> →
+        <strong style="color: var(--text-primary);">Generate topic ideas with AI</strong> →
+        <strong style="color: var(--text-primary);">Approve topics to create projects</strong>.
+        Manual project creation is disabled to maintain quality and SEO optimization.
+      </div>
+    </div>
+    <a href="/clusters" class="btn btn-primary" style="white-space: nowrap;">Start Workflow →</a>
+  </div>
+
+  <!-- Action Bar -->
+  <div class="action-bar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Search projects...">
+    </div>
+
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="research">Research</button>
+      <button class="filter-btn" data-filter="script">Script</button>
+      <button class="filter-btn" data-filter="ready">Ready</button>
+    </div>
+  </div>
+
+  <!-- Projects Grid -->
+  <div id="projectsGrid" class="projects-grid">
+    <div class="loading">
+      <div class="spinner"></div>
+      <div>Loading projects...</div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div id="paginationContainer" class="pagination-container" style="display: none;">
+    <div class="pagination-info" id="paginationInfo">
+      Showing 1-20 of 100 projects
+    </div>
+    <div class="pagination-controls" id="paginationControls">
+      <!-- Pagination buttons will be inserted here -->
+    </div>
+  </div>
+</div>
+{%- endblock -%}
+
+{%- block extra_js -%}
+<script>
+  // State
+  let projects = [];
+  let allProjects = [];
+  let currentFilter = 'all';
+  let searchQuery = '';
+  let currentPage = 1;
+  let paginationData = null;
+  let filteredProjects = [];
+  let filteredPage = 1;
+  const ITEMS_PER_PAGE = 20;
+  let allProjectsLoaded = false;
+
+  // Load projects on page load
+  window.addEventListener('DOMContentLoaded', loadProjects);
+
+  // Search functionality
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value.toLowerCase();
+    filterProjects();
+  });
+
+  // Filter functionality
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      filterProjects();
+    });
+  });
+
+  // API Functions
+  async function loadProjects(page = 1) {
+    const grid = document.getElementById('projectsGrid');
+    grid.innerHTML = `
+      <div class="loading">
+        <div class="spinner"></div>
+        <div>Loading projects...</div>
+      </div>
+    `;
+
+    try {
+      // Create timeout promise
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Request timed out')), 30000)
+      );
+
+      // Race between fetch and timeout
+      const fetchPromise = fetch(`/api/projects?page=${page}&per_page=20`);
+      const response = await Promise.race([fetchPromise, timeoutPromise]);
+      const data = await response.json();
+
+      if (data.success) {
+        projects = data.projects;
+        paginationData = data.pagination;
+        currentPage = page;
+        renderProjects(projects);
+        renderPagination();
+      } else {
+        showError('Failed to load projects', data.error || 'Unknown error', page);
+      }
+    } catch (error) {
+      if (error.message === 'Request timed out') {
+        showError('Request timed out', 'The server took too long to respond. Please try again.', page);
+      } else {
+        showError('Connection error', 'Could not connect to the server. Please check your internet connection and try again.', page);
+      }
+    }
+  }
+
+  async function loadAllProjects() {
+    if (allProjectsLoaded) {
+      filterProjects();
+      return;
+    }
+
+    const grid = document.getElementById('projectsGrid');
+    grid.innerHTML = `
+      <div class="loading">
+        <div class="spinner"></div>
+        <div>Loading all projects for filtering...</div>
+      </div>
+    `;
+
+    try {
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Request timed out')), 30000)
+      );
+
+      const fetchPromise = fetch(`/api/projects?page=1&per_page=10000`);
+      const response = await Promise.race([fetchPromise, timeoutPromise]);
+      const data = await response.json();
+
+      if (data.success) {
+        projects = data.projects;
+        allProjectsLoaded = true;
+        filterProjects();
+      } else {
+        showError('Failed to load projects', data.error || 'Unknown error');
+      }
+    } catch (error) {
+      console.error('Error loading projects:', error);
+      if (error.message === 'Request timed out') {
+        showError('Request timed out', 'The server took too long to respond. Please try again.');
+      } else {
+        showError('Connection error', 'Could not connect to the server. Please check your internet connection and try again.');
+      }
+    }
+  }
+
+  function filterProjects() {
+    // Check if any filters are active
+    const filtersActive = searchQuery || currentFilter !== 'all';
+
+    // If filters are active but we don't have all projects, load them first
+    if (filtersActive && !allProjectsLoaded) {
+      loadAllProjects();
+      return;
+    }
+
+    let filtered = projects;
+
+    // Apply search filter
+    if (searchQuery) {
+      filtered = filtered.filter(p =>
+        p.title.toLowerCase().includes(searchQuery) ||
+        p.id.toLowerCase().includes(searchQuery)
+      );
+    }
+
+    // Apply status filter
+    if (currentFilter !== 'all') {
+      // Map filter buttons to actual status values
+      const statusMap = {
+        'research': ['research', 'research_complete'],
+        'script': ['script', 'script_complete'],
+        'ready': ['prerequisites_complete', 'html_complete', 'ready_to_film']
+      };
+
+      const allowedStatuses = statusMap[currentFilter] || [currentFilter];
+      filtered = filtered.filter(p => allowedStatuses.includes(p.status));
+    }
+
+    // Store filtered results
+    filteredProjects = filtered;
+
+    if (filtersActive) {
+      // Show filtered results with client-side pagination
+      filteredPage = 1;
+      renderFilteredProjects();
+    } else {
+      // No filters active, use server pagination
+      renderProjects(filtered);
+      renderPagination();
+    }
+  }
+
+  function renderFilteredProjects() {
+    const start = (filteredPage - 1) * ITEMS_PER_PAGE;
+    const end = start + ITEMS_PER_PAGE;
+    const paginatedProjects = filteredProjects.slice(start, end);
+
+    renderProjects(paginatedProjects);
+    renderFilteredPagination();
+  }
+
+  function renderFilteredPagination() {
+    const container = document.getElementById('paginationContainer');
+    const info = document.getElementById('paginationInfo');
+    const controls = document.getElementById('paginationControls');
+
+    if (filteredProjects.length === 0) {
+      container.style.display = 'none';
+      return;
+    }
+
+    // If all results fit on one page, hide pagination
+    if (filteredProjects.length <= ITEMS_PER_PAGE) {
+      container.style.display = 'none';
+      return;
+    }
+
+    container.style.display = 'flex';
+
+    // Update info text for filtered results
+    const start = ((filteredPage - 1) * ITEMS_PER_PAGE) + 1;
+    const end = Math.min(filteredPage * ITEMS_PER_PAGE, filteredProjects.length);
+    info.textContent = `Showing ${start}-${end} of ${filteredProjects.length} filtered projects`;
+
+    // Generate pagination controls
+    const totalPages = Math.ceil(filteredProjects.length / ITEMS_PER_PAGE);
+    let buttonsHTML = '';
+
+    // Previous button
+    buttonsHTML += `
+      <button class="pagination-btn" onclick="goToFilteredPage(${filteredPage - 1})"
+              ${filteredPage === 1 ? 'disabled' : ''}>
+        ← Previous
+      </button>
+    `;
+
+    // Page numbers - simplified for filtered results
+    if (totalPages <= 7) {
+      // Show all pages if 7 or fewer
+      for (let i = 1; i <= totalPages; i++) {
+        buttonsHTML += `
+          <button class="pagination-btn ${i === filteredPage ? 'active' : ''}"
+                  onclick="goToFilteredPage(${i})">
+            ${i}
+          </button>
+        `;
+      }
+    } else {
+      // Show abbreviated pagination for many pages
+      if (filteredPage > 3) {
+        buttonsHTML += `<button class="pagination-btn" onclick="goToFilteredPage(1)">1</button>`;
+        if (filteredPage > 4) {
+          buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+        }
+      }
+
+      for (let i = Math.max(1, filteredPage - 2); i <= Math.min(totalPages, filteredPage + 2); i++) {
+        buttonsHTML += `
+          <button class="pagination-btn ${i === filteredPage ? 'active' : ''}"
+                  onclick="goToFilteredPage(${i})">
+            ${i}
+          </button>
+        `;
+      }
+
+      if (filteredPage < totalPages - 2) {
+        if (filteredPage < totalPages - 3) {
+          buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+        }
+        buttonsHTML += `<button class="pagination-btn" onclick="goToFilteredPage(${totalPages})">${totalPages}</button>`;
+      }
+    }
+
+    // Next button
+    buttonsHTML += `
+      <button class="pagination-btn" onclick="goToFilteredPage(${filteredPage + 1})"
+              ${filteredPage === totalPages ? 'disabled' : ''}>
+        Next →
+      </button>
+    `;
+
+    controls.innerHTML = buttonsHTML;
+  }
+
+  function goToFilteredPage(page) {
+    filteredPage = page;
+    renderFilteredProjects();
+  }
+
+  function renderProjects(projectList) {
+    const grid = document.getElementById('projectsGrid');
+
+    if (projectList.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <div class="empty-state-icon">📹</div>
+          <h3>No projects yet</h3>
+          <p>Start by browsing <a href="/clusters" style="color: var(--accent-cyan); text-decoration: none;">keyword clusters</a> to generate topic ideas and create data-driven video projects.</p>
+          <a href="/clusters" class="btn btn-primary" style="margin-top: 1rem;">Browse Clusters →</a>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = projectList.map(project => `
+      <div class="project-card" onclick="openProject('${project.id}')">
+        <div class="project-header">
+          <div>
+            <h3 class="project-title">${project.title}</h3>
+          </div>
+          <span class="priority-badge ${project.priority.toLowerCase()}">${project.priority}</span>
+        </div>
+
+        <div class="project-meta">
+          <span>📅 ${project.created_date}</span>
+          <span>🎬 ${project.video_type}</span>
+        </div>
+
+        <div class="project-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${getProgressPercentage(project.stage)}%"></div>
+          </div>
+          <div class="progress-label">${project.stage.replace('_', ' ')}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function getProgressPercentage(stage) {
+    const stages = {
+      'created': 10,
+      'research': 20,
+      'research_complete': 35,
+      'script': 45,
+      'script_complete': 55,
+      'prerequisites_complete': 70,
+      'html_complete': 85,
+      'ready_to_film': 100
+    };
+    return stages[stage] || 0;
+  }
+
+  function openProject(projectId) {
+    window.location.href = `/project/${projectId}`;
+  }
+
+  function showError(title, details, retryPage = 1) {
+    const grid = document.getElementById('projectsGrid');
+    grid.innerHTML = `
+      <div class="error-state" style="grid-column: 1 / -1;">
+        <div class="error-icon">⚠️</div>
+        <div>
+          <div class="error-message">${title}</div>
+          <div class="error-details">${details}</div>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-primary" onclick="loadProjects(${retryPage})">
+            🔄 Retry
+          </button>
+          <button class="btn btn-secondary" onclick="window.location.reload()">
+            ↻ Refresh Page
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPagination() {
+    const container = document.getElementById('paginationContainer');
+    const info = document.getElementById('paginationInfo');
+    const controls = document.getElementById('paginationControls');
+
+    if (!paginationData || paginationData.total === 0) {
+      container.style.display = 'none';
+      return;
+    }
+
+    container.style.display = 'flex';
+
+    // Update info text
+    const start = ((paginationData.page - 1) * paginationData.per_page) + 1;
+    const end = Math.min(paginationData.page * paginationData.per_page, paginationData.total);
+    info.textContent = `Showing ${start}-${end} of ${paginationData.total} projects`;
+
+    // Generate pagination controls
+    let buttonsHTML = '';
+
+    // Previous button
+    buttonsHTML += `
+      <button class="pagination-btn" onclick="loadProjects(${paginationData.page - 1})"
+              ${!paginationData.has_prev ? 'disabled' : ''}>
+        ← Previous
+      </button>
+    `;
+
+    // Page numbers
+    const totalPages = paginationData.total_pages;
+    const currentPage = paginationData.page;
+
+    // Show first page
+    if (currentPage > 3) {
+      buttonsHTML += `<button class="pagination-btn" onclick="loadProjects(1)">1</button>`;
+      if (currentPage > 4) {
+        buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+      }
+    }
+
+    // Show pages around current
+    for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) {
+      buttonsHTML += `
+        <button class="pagination-btn ${i === currentPage ? 'active' : ''}"
+                onclick="loadProjects(${i})">
+          ${i}
+        </button>
+      `;
+    }
+
+    // Show last page
+    if (currentPage < totalPages - 2) {
+      if (currentPage < totalPages - 3) {
+        buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+      }
+      buttonsHTML += `<button class="pagination-btn" onclick="loadProjects(${totalPages})">${totalPages}</button>`;
+    }
+
+    // Next button
+    buttonsHTML += `
+      <button class="pagination-btn" onclick="loadProjects(${paginationData.page + 1})"
+              ${!paginationData.has_next ? 'disabled' : ''}>
+        Next →
+      </button>
+    `;
+
+    controls.innerHTML = buttonsHTML;
+  }
+</script>
+{%- endblock -%}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started with Runway</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 750px;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Getting Started with Runway</h1><ol><li><h2>Visit runwayml.com</h2><p>Navigate to the official Runway website to begin the signup process. No invitation needed - immediate access available.</p></li><li><h2>Create Your Account</h2><p>Quick 2-minute signup process with a free tier available for testing. You'll need:</p><ul><li>Email address</li><li>Password</li><li>Basic account information</li></ul></li><li><h2>Choose Your Plan</h2><p>Start with the free tier to test the platform's capabilities. Upgrade later based on your needs.</p></li><li><h2>Start Creating</h2><p>Begin experimenting with AI video generation immediately:</p><ul><li>No waiting list</li><li>Immediate access to tools</li><li>User-friendly interface</li><li>Real-time results</li></ul></li></ol><div class='container'><div class='column dos'><h2>💡 Pro Tips</h2><ul><li>Start with simple projects to learn the interface</li><li>Test different prompts to understand capabilities</li><li>Use the free tier to experiment before committing</li><li>Join the community to learn from others</li></ul></div><div class='column donts'><h2>⚠️ Common Pitfalls</h2><ul><li>Don't wait for future tools - start learning now</li><li>Avoid complex projects initially</li><li>Don't skip the tutorial materials</li><li>Don't ignore platform limitations</li></ul></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

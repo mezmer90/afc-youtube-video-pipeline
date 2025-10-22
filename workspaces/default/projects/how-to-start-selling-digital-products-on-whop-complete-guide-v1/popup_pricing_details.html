@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing & Fee Structure</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Pricing & Fee Structure</h1><table><thead><tr><th>Fee Component</th><th>Amount</th></tr></thead><tbody><tr><td>Platform Fee (Whop)</td><td>3.0%</td></tr><tr><td>Payment Processing (Stripe)</td><td>2.9% + $0.30</td></tr><tr><td>Total Effective Rate</td><td>5.9% + $0.30</td></tr></tbody></table><h2>Example Calculations</h2><table><thead><tr><th>Product Price</th><th>Total Fees</th><th>You Keep</th></tr></thead><tbody><tr><td>$50 Product</td><td>$3.25</td><td>$46.75</td></tr><tr><td>$100 Product</td><td>$6.20</td><td>$93.80</td></tr></tbody></table><h2>Payout Terms</h2><table><thead><tr><th>Term</th><th>Details</th></tr></thead><tbody><tr><td>Payout Frequency</td><td>Weekly via Stripe</td></tr><tr><td>Initial Hold Period</td><td>7 days (first few sales)</td></tr><tr><td>Minimum Payout</td><td>$10</td></tr></tbody></table><h2>Competitor Comparison</h2><table><thead><tr><th>Platform</th><th>Fee Structure</th></tr></thead><tbody><tr><td>Whop</td><td>5.9% + $0.30 (no monthly fee)</td></tr><tr><td>Gumroad</td><td>10%</td></tr><tr><td>Patreon</td><td>5-12% + monthly subscription</td></tr></tbody></table><ul><li>💡 Best value for products priced above $20</li><li>💡 No monthly subscription fees</li><li>⚠️ Higher percentage on low-priced items (under $20)</li></ul>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

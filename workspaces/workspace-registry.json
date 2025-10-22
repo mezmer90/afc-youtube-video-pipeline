@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "active_workspace": "massive-impact",
+  "workspaces": [
+    {
+      "id": "default",
+      "name": "AI Freedom Club",
+      "description": "Primary workspace for AI Freedom Club",
+      "created_at": "2025-10-09T19:52:00.107094",
+      "color": "#00d4ff",
+      "icon": "🚀",
+      "updated_at": "2025-10-09T20:31:59.408357"
+    },
+    {
+      "id": "massive-impact",
+      "name": "Massive Impact",
+      "description": "Youtube videos for MI",
+      "created_at": "2025-10-22T13:11:08.481658",
+      "color": "#3b82f6",
+      "icon": "✈️"
+    }
+  ]
+}

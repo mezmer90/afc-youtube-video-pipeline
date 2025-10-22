@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engagement Hook Examples</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Engagement Hook Examples</h1><div class='container'><div class='column'><h2>💬 Comment Response Hooks</h2><table><thead><tr><th>Basic Response</th><th>Engagement Hook</th></tr></thead><tbody><tr><td>'Thanks!'</td><td>'Thanks! Which tip are you going to try first? Let me know how it works for you!'</td></tr></tbody></table></div><div class='column'><h2>📝 Strategic Video Hooks</h2><ul><li><strong>Action Hook:</strong> 'Comment DONE when you've completed step one'</li><li><strong>Controversy Hook:</strong> 'This might be unpopular, but I think most YouTube advice is wrong because...'</li><li><strong>Progress Hook:</strong> 'Let me know which step you're struggling with'</li></ul></div></div><h2>🎯 Key Engagement Metrics</h2><ul><li>Successful channels: >4% engagement rate</li><li>Struggling channels: <2% engagement rate</li><li>Engagement = (comments + likes + shares) / views</li></ul><h2>💡 Pro Tips</h2><ul><li>Post when your audience is most active (check Analytics > Audience tab)</li><li>Create comment threads instead of single responses</li><li>Include specific call-to-action questions throughout video</li><li>Use strategic timing for maximum engagement</li></ul>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

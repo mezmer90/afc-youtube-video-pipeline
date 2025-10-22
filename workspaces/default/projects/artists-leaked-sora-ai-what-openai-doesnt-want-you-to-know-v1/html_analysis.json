@@ -1,0 +1,38 @@
+{
+  "requires_presentation": true,
+  "video_type": "review",
+  "popout_sections": [],
+  "slide_structure": [
+    {
+      "type": "title",
+      "title": "Artists Leaked Sora AI: What OpenAI Doesn't Want You to Know",
+      "content_source": "title"
+    },
+    {
+      "type": "content",
+      "title": "WHAT HAPPENED: THE LEAK EXPLAINED (3 minutes)",
+      "content_source": "WHAT HAPPENED: THE LEAK EXPLAINED (3 minutes)"
+    },
+    {
+      "type": "content",
+      "title": "THE ARTIST PERSPECTIVE: WHAT THEY'RE ACTUALLY SAYING (3 minutes)",
+      "content_source": "THE ARTIST PERSPECTIVE: WHAT THEY'RE ACTUALLY SAYING (3 minutes)"
+    },
+    {
+      "type": "content",
+      "title": "WHAT THIS REVEALS ABOUT SORA ITSELF (4 minutes)",
+      "content_source": "WHAT THIS REVEALS ABOUT SORA ITSELF (4 minutes)"
+    },
+    {
+      "type": "content",
+      "title": "THE BUSINESS REALITY: WHAT YOU SHOULD ACTUALLY DO (3 minutes)",
+      "content_source": "THE BUSINESS REALITY: WHAT YOU SHOULD ACTUALLY DO (3 minutes)"
+    },
+    {
+      "type": "cta",
+      "title": "Call to Action",
+      "content_source": "conclusion"
+    }
+  ],
+  "reasoning": "Rule-based analysis"
+}

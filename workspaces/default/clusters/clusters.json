@@ -1,0 +1,665 @@
+{
+  "version": "1.0",
+  "clusters": [
+    {
+      "cluster_name": "Ai Tools Complete Guide",
+      "video_topic": "Everything About Ai Tools",
+      "keywords": [
+        "ai tools",
+        "ai tools tutorial",
+        "ai tools guide",
+        "ai tools tips",
+        "how to use ai tools"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 2,
+      "rationale": "Fallback cluster based on 10 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 10,
+        "sample_titles": [
+          "I Tested 500+ AI Tools, These 10 Will Make You Rich",
+          "‼️Save these 3 AI Tools",
+          "2 Free AI Tools That Turn Text to Video | AI Video Generator #shorts"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:45:15.535743Z",
+      "id": "ai-tools-complete-guide-964315"
+    },
+    {
+      "cluster_name": "Automation Software Complete Guide",
+      "video_topic": "Everything About Automation Software",
+      "keywords": [
+        "automation software",
+        "automation software tutorial",
+        "automation software guide",
+        "automation software tips",
+        "how to use automation software"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 1,
+      "rationale": "Fallback cluster based on 0 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 0,
+        "sample_titles": [],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:45:15.535841Z",
+      "id": "automation-software-complete-g-964315"
+    },
+    {
+      "cluster_name": "Productivity Apps Complete Guide",
+      "video_topic": "Everything About Productivity Apps",
+      "keywords": [
+        "productivity apps",
+        "productivity apps tutorial",
+        "productivity apps guide",
+        "productivity apps tips",
+        "how to use productivity apps"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 2,
+      "rationale": "Fallback cluster based on 10 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 10,
+        "sample_titles": [
+          "2D & 3D Games, Productivity Apps, Fashion Tools, and more on Ohara",
+          "2025 PRODUCTIVE iPad setup 🎀 customizing your iPad, productivity apps, widgets, custom icons, etc!",
+          "Top productivity apps for students🔖💻"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:45:15.535861Z",
+      "id": "productivity-apps-complete-gui-964315"
+    },
+    {
+      "cluster_name": "Ai Tools Complete Guide",
+      "video_topic": "Everything About Ai Tools",
+      "keywords": [
+        "ai tools",
+        "ai tools tutorial",
+        "ai tools guide",
+        "ai tools tips",
+        "how to use ai tools"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 2,
+      "rationale": "Fallback cluster based on 10 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 10,
+        "sample_titles": [
+          "15 AI Tools That Will Make You $1M (With Zero Employees)",
+          "I Tested 500+ AI Tools, These 10 Will Make You Rich",
+          "CapCut’s AI Tools Just Changed Everything – Full Demo"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:47:10.451716Z",
+      "id": "ai-tools-complete-guide-964430"
+    },
+    {
+      "cluster_name": "Automation Software Complete Guide",
+      "video_topic": "Everything About Automation Software",
+      "keywords": [
+        "automation software",
+        "automation software tutorial",
+        "automation software guide",
+        "automation software tips",
+        "how to use automation software"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 1,
+      "rationale": "Fallback cluster based on 0 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 0,
+        "sample_titles": [],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:47:10.451751Z",
+      "id": "automation-software-complete-g-964430"
+    },
+    {
+      "cluster_name": "Productivity Apps Complete Guide",
+      "video_topic": "Everything About Productivity Apps",
+      "keywords": [
+        "productivity apps",
+        "productivity apps tutorial",
+        "productivity apps guide",
+        "productivity apps tips",
+        "how to use productivity apps"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 1,
+      "rationale": "Fallback cluster based on 2 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 2,
+        "sample_titles": [
+          "2025 PRODUCTIVE iPad setup 🎀 customizing your iPad, productivity apps, widgets, custom icons, etc!",
+          "9 New Productivity Apps I’m Obsessed With (2025)"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:47:10.451761Z",
+      "id": "productivity-apps-complete-gui-964430"
+    },
+    {
+      "cluster_name": "Ai Tools Complete Guide",
+      "video_topic": "Everything About Ai Tools",
+      "keywords": [
+        "ai tools",
+        "ai tools tutorial",
+        "ai tools guide",
+        "ai tools tips",
+        "how to use ai tools"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 2,
+      "rationale": "Fallback cluster based on 10 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 10,
+        "sample_titles": [
+          "I Tested 500+ AI Tools, These 10 Will Make You Rich",
+          "3 AI Tools Every Student Must Start Using in 2025 📚🤖",
+          "Top AI Tools of 2025 That Replaced 2024 Giants!"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:49:14.605321Z",
+      "id": "ai-tools-complete-guide-964554"
+    },
+    {
+      "cluster_name": "Automation Software Complete Guide",
+      "video_topic": "Everything About Automation Software",
+      "keywords": [
+        "automation software",
+        "automation software tutorial",
+        "automation software guide",
+        "automation software tips",
+        "how to use automation software"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 1,
+      "rationale": "Fallback cluster based on 0 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 0,
+        "sample_titles": [],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:49:14.605375Z",
+      "id": "automation-software-complete-g-964554"
+    },
+    {
+      "cluster_name": "Productivity Apps Complete Guide",
+      "video_topic": "Everything About Productivity Apps",
+      "keywords": [
+        "productivity apps",
+        "productivity apps tutorial",
+        "productivity apps guide",
+        "productivity apps tips",
+        "how to use productivity apps"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 1,
+      "rationale": "Fallback cluster based on 9 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 9,
+        "sample_titles": [
+          "Top productivity apps for students🔖💻",
+          "what’s on my iPhone 15  — minimalist iOS 18 setup (aesthetic phone tour + productivity apps)",
+          "2025 PRODUCTIVE iPad setup 🎀 customizing your iPad, productivity apps, widgets, custom icons, etc!"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:49:14.605389Z",
+      "id": "productivity-apps-complete-gui-964554"
+    },
+    {
+      "cluster_name": "Video Editing Software Complete Guide",
+      "video_topic": "Everything About Video Editing Software",
+      "keywords": [
+        "video editing software",
+        "video editing software tutorial",
+        "video editing software guide",
+        "video editing software tips",
+        "how to use video editing software"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 1,
+      "rationale": "Fallback cluster based on 2 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 2,
+        "sample_titles": [
+          "4 Best Video Editing Software for PC in 2025!",
+          "Best FREE Video Editing Software for PC without Watermark"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:52:27.195410Z",
+      "id": "video-editing-software-complet-964747"
+    },
+    {
+      "cluster_name": "Screen Recording Tools Complete Guide",
+      "video_topic": "Everything About Screen Recording Tools",
+      "keywords": [
+        "screen recording tools",
+        "screen recording tools tutorial",
+        "screen recording tools guide",
+        "screen recording tools tips",
+        "how to use screen recording tools"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 1,
+      "rationale": "Fallback cluster based on 0 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 0,
+        "sample_titles": [],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:52:27.195428Z",
+      "id": "screen-recording-tools-complet-964747"
+    },
+    {
+      "cluster_name": "Best Notion Alternatives Comparison",
+      "video_topic": "Top 5 Best Notion Alternatives in 2025 (Free & Paid)",
+      "keywords": [
+        "notion alternatives",
+        "best notion alternatives 2025",
+        "free notion alternatives",
+        "notion alternative",
+        "cheapest notion alternatives",
+        "free notion alternatives worth using"
+      ],
+      "priority": "HIGH",
+      "video_type": "comparison",
+      "estimated_videos": 3,
+      "rationale": "This cluster aligns directly with successful YouTube content, particularly the 'Top 5 BEST AI Note-Taking Apps (Better than Notion?)' video format. Strong commercial intent from users actively seeking alternatives. Budget-focused variations show viewers are price-sensitive.",
+      "youtube_insights": {
+        "related_video_count": 25,
+        "sample_titles": [
+          "Top 5 BEST AI Note-Taking Apps (Better than Notion?)",
+          "Craft App Review: The Best Notion Alternative?"
+        ],
+        "trending_angle": "Listicle-style comparisons highlighting free options and AI-powered features, with emphasis on specific use cases"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764471Z",
+      "id": "best-notion-alternatives-compa-964867"
+    },
+    {
+      "cluster_name": "Notion vs Specific Competitors",
+      "video_topic": "Notion vs ClickUp vs Coda: Which Should You Choose in 2025?",
+      "keywords": [
+        "notion vs clickup",
+        "notion vs coda comparison",
+        "obsidian vs notion",
+        "obsidian alternative"
+      ],
+      "priority": "HIGH",
+      "video_type": "comparison",
+      "estimated_videos": 4,
+      "rationale": "Head-to-head comparison videos perform exceptionally well. Each pairing represents a distinct viewer decision point. Obsidian appears frequently in YouTube tags, indicating strong interest in this specific comparison.",
+      "youtube_insights": {
+        "related_video_count": 18,
+        "sample_titles": [
+          "Craft App Review: The Best Notion Alternative?"
+        ],
+        "trending_angle": "Detailed feature-by-feature comparisons with real workflow demonstrations, focusing on specific use cases where one tool excels over another"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764522Z",
+      "id": "notion-vs-specific-competitors-964867"
+    },
+    {
+      "cluster_name": "AI-Powered Note-Taking Alternatives",
+      "video_topic": "Best AI Note-Taking Apps That Beat Notion (2025 Review)",
+      "keywords": [
+        "ai note taking app",
+        "ai note taking for students",
+        "recall ai",
+        "recall app",
+        "voicenotes ai",
+        "Saner",
+        "new ai tools",
+        "AI Apps",
+        "ai tools for content creation"
+      ],
+      "priority": "HIGH",
+      "video_type": "review",
+      "estimated_videos": 5,
+      "rationale": "AI integration is a dominant theme in YouTube tags and titles. Multiple AI-specific tools mentioned (Recall, Saner, Voicenotes) indicate this is a rapidly growing subcategory. Student-focused AI note-taking shows specific audience targeting.",
+      "youtube_insights": {
+        "related_video_count": 22,
+        "sample_titles": [
+          "Top 5 BEST AI Note-Taking Apps (Better than Notion?)"
+        ],
+        "trending_angle": "Showcasing AI features like auto-summarization, voice-to-text, and smart organization that go beyond traditional note-taking apps"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764535Z",
+      "id": "ai-powered-note-taking-alterna-964867"
+    },
+    {
+      "cluster_name": "Apple Ecosystem Notion Alternatives",
+      "video_topic": "Best Notion Alternative for Apple Users (Mac, iPhone, iPad)",
+      "keywords": [
+        "apple notes alternative",
+        "Apple Notes",
+        "notion alternatives for apple users",
+        "ios",
+        "iphone",
+        "iPhone"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "guide",
+      "estimated_videos": 2,
+      "rationale": "The Spanish-language video 'La mejor alternativa a Notion (si tienes ecosistema de Apple)' demonstrates strong demand for ecosystem-specific recommendations. Apple-related tags appear frequently, indicating a dedicated audience seeking native integration.",
+      "youtube_insights": {
+        "related_video_count": 8,
+        "sample_titles": [
+          "La mejor alternativa a Notion (si tienes ecosistema de Apple) para organizar tu vida ☁️📓"
+        ],
+        "trending_angle": "Emphasizing seamless iCloud sync, native Apple design, and cross-device functionality across Mac/iPhone/iPad"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764542Z",
+      "id": "apple-ecosystem-notion-alterna-964867"
+    },
+    {
+      "cluster_name": "Second Brain System Implementation",
+      "video_topic": "Building Your Second Brain: Best Tools & Templates (Notion Alternative)",
+      "keywords": [
+        "second brain",
+        "second brain system",
+        "second brain technique",
+        "second brain tools",
+        "ai second brain",
+        "second brain tiago forte",
+        "official second brain template",
+        "secondbrain template",
+        "secondbrain notion template",
+        "kortex dan koe",
+        "Kortex",
+        "Dan Koe"
+      ],
+      "priority": "HIGH",
+      "video_type": "guide",
+      "estimated_videos": 4,
+      "rationale": "Second Brain methodology appears extensively in YouTube tags, with specific mentions of Tiago Forte and Dan Koe's Kortex system. This represents a philosophical approach to note-taking that transcends specific tools, making it highly valuable content.",
+      "youtube_insights": {
+        "related_video_count": 15,
+        "sample_titles": [],
+        "trending_angle": "Teaching the Second Brain methodology while comparing tools and templates, with emphasis on AI-enhanced systems and specific frameworks from thought leaders"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764548Z",
+      "id": "second-brain-system-implementa-964867"
+    },
+    {
+      "cluster_name": "Notion Alternatives for Students",
+      "video_topic": "Best Notion Alternatives for Students (Free & Budget-Friendly)",
+      "keywords": [
+        "notion alternatives for students",
+        "ai note taking for students",
+        "free notion alternatives",
+        "best productivity apps"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "comparison",
+      "estimated_videos": 2,
+      "rationale": "Student-specific content represents a distinct audience with unique needs (budget constraints, academic workflows). AI note-taking for students appears in tags, indicating demand for modern, tech-enhanced study solutions.",
+      "youtube_insights": {
+        "related_video_count": 12,
+        "sample_titles": [],
+        "trending_angle": "Focusing on free tiers, student discounts, and features specifically useful for academic work like citation management and lecture note-taking"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764554Z",
+      "id": "notion-alternatives-for-studen-964867"
+    },
+    {
+      "cluster_name": "Notion Workflow and Productivity Tutorials",
+      "video_topic": "I Tried Working ONLY in Notion for a Week - Here's What Happened",
+      "keywords": [
+        "how to use notion",
+        "notion productivity",
+        "productividad",
+        "Productivity apps",
+        "best productivity apps"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 3,
+      "rationale": "The video 'I Tried ONLY Working in Notion for a DAY - Here's What Happened' represents a popular content format: real-world testing and experience sharing. This cluster focuses on practical usage rather than comparisons.",
+      "youtube_insights": {
+        "related_video_count": 10,
+        "sample_titles": [
+          "I Tried ONLY Working in Notion for a DAY - Here's What Happened"
+        ],
+        "trending_angle": "Challenge-style content and real-world workflow demonstrations showing honest pros/cons through extended usage"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764560Z",
+      "id": "notion-workflow-and-productivi-964867"
+    },
+    {
+      "cluster_name": "Advanced Notion Alternative Tools",
+      "video_topic": "Tana vs Obsidian: Next-Gen Note-Taking for Power Users",
+      "keywords": [
+        "Tana inc",
+        "Tana app",
+        "Obsidian",
+        "obsidian alternative",
+        "obsidian vs notion"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "review",
+      "estimated_videos": 3,
+      "rationale": "Tana and Obsidian represent advanced, power-user focused tools that appear frequently in tags. These tools appeal to users seeking more sophisticated knowledge management beyond traditional note-taking.",
+      "youtube_insights": {
+        "related_video_count": 14,
+        "sample_titles": [],
+        "trending_angle": "Deep-dive reviews highlighting advanced features like bidirectional linking, graph views, and customization options for knowledge workers"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764565Z",
+      "id": "advanced-notion-alternative-to-964867"
+    },
+    {
+      "cluster_name": "Ecosystem-Specific Notion Alternatives",
+      "video_topic": "Best Notion Alternatives for Microsoft/Google Workspace Users",
+      "keywords": [
+        "notion alternatives for microsoft users",
+        "notion alternatives for google workspace",
+        "ecosystem based alternatives"
+      ],
+      "priority": "LOW",
+      "video_type": "guide",
+      "estimated_videos": 2,
+      "rationale": "While not heavily represented in current YouTube data, ecosystem-based recommendations are a logical content gap. Users invested in Microsoft or Google ecosystems seek native integrations.",
+      "youtube_insights": {
+        "related_video_count": 4,
+        "sample_titles": [],
+        "trending_angle": "Highlighting native integrations with Microsoft 365 or Google Workspace, emphasizing seamless workflow within existing tech stacks"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764570Z",
+      "id": "ecosystem-specific-notion-alte-964867"
+    },
+    {
+      "cluster_name": "Feature-Specific Notion Alternatives",
+      "video_topic": "Best Notion Alternatives with Superior AI & Gantt Charts",
+      "keywords": [
+        "notion alternatives with better ai",
+        "notion alternatives with gantt charts",
+        "ai writing tools",
+        "NotionMail",
+        "NotionPartner"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "comparison",
+      "estimated_videos": 2,
+      "rationale": "Feature-based comparisons allow for targeted content addressing specific user pain points. AI capabilities and project management features (Gantt charts) represent common upgrade motivations.",
+      "youtube_insights": {
+        "related_video_count": 7,
+        "sample_titles": [],
+        "trending_angle": "Feature shootouts demonstrating specific capabilities where alternatives outperform Notion, with practical use case examples"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T12:54:27.764576Z",
+      "id": "feature-specific-notion-altern-964867"
+    },
+    {
+      "cluster_name": "No Code Ai App Builders Complete Guide",
+      "video_topic": "Everything About No Code Ai App Builders",
+      "keywords": [
+        "no code ai app builders",
+        "no code ai app builders tutorial",
+        "no code ai app builders guide",
+        "no code ai app builders tips",
+        "how to use no code ai app builders"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 1,
+      "rationale": "Fallback cluster based on 0 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 0,
+        "sample_titles": [],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T13:00:00.482623Z",
+      "id": "no-code-ai-app-builders-comple-965200"
+    },
+    {
+      "cluster_name": "Firebase Complete Guide",
+      "video_topic": "Everything About Firebase",
+      "keywords": [
+        "firebase",
+        "firebase tutorial",
+        "firebase guide",
+        "firebase tips",
+        "how to use firebase"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 2,
+      "rationale": "Fallback cluster based on 10 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 10,
+        "sample_titles": [
+          "How to Download Firebase Studio Projects Files - Step-by-Step Guide",
+          "구글 Firebase Studio 사용법! | 코딩 몰라도 AI로 앱 개발하는 방법 소개",
+          "Build REAL Software: The Missing Piece To AI Coding (Firebase Workflow)"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T13:00:00.482687Z",
+      "id": "firebase-complete-guide-965200"
+    },
+    {
+      "cluster_name": "Google Opal Complete Guide",
+      "video_topic": "Everything About Google Opal",
+      "keywords": [
+        "google opal",
+        "google opal tutorial",
+        "google opal guide",
+        "google opal tips",
+        "how to use google opal"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 2,
+      "rationale": "Fallback cluster based on 10 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 10,
+        "sample_titles": [
+          "NEW Google Opal AI Agent is INSANE (FREE!) 🤯",
+          "Google Opal is Too Good to Be Free & More AI Use Cases",
+          "This New Google Tool Changes Automation FOREVER (Google Opal)"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T13:00:00.482701Z",
+      "id": "google-opal-complete-guide-965200"
+    },
+    {
+      "cluster_name": "Lovable Complete Guide",
+      "video_topic": "Everything About Lovable",
+      "keywords": [
+        "lovable",
+        "lovable tutorial",
+        "lovable guide",
+        "lovable tips",
+        "how to use lovable"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 2,
+      "rationale": "Fallback cluster based on 10 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 10,
+        "sample_titles": [
+          "I Rebuilt a $12M AI App in 20 Minutes with No Code (n8n + lovable)",
+          "Aapka pyar konsa hai | #firstname #lovable #bestfriendgoals #forever #luckyone #shorts #love #name",
+          "Aapki jodi konsi hain ❤️#love​​ #name​​ #letters​​ #forever​​ #relationship​​ #song #lovable"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T13:00:00.482711Z",
+      "id": "lovable-complete-guide-965200"
+    },
+    {
+      "cluster_name": "Replit Complete Guide",
+      "video_topic": "Everything About Replit",
+      "keywords": [
+        "replit",
+        "replit tutorial",
+        "replit guide",
+        "replit tips",
+        "how to use replit"
+      ],
+      "priority": "MEDIUM",
+      "video_type": "tutorial",
+      "estimated_videos": 2,
+      "rationale": "Fallback cluster based on 10 related YouTube videos.",
+      "youtube_insights": {
+        "related_video_count": 10,
+        "sample_titles": [
+          "Replit Agent 3 is INSANE… Here’s 4 Ways to Make Money with It",
+          "De Un Pueblito Mexicano a Ser El Cerebro IA de Replit (en Silicon Valley)",
+          "The Future of Software Creation with Replit CEO Amjad Masad"
+        ],
+        "trending_angle": "N/A (fallback mode)"
+      },
+      "hidden": false,
+      "created_at": "2025-10-20T13:00:00.482721Z",
+      "id": "replit-complete-guide-965200"
+    }
+  ]
+}

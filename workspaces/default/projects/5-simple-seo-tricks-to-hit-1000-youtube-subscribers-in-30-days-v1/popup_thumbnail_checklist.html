@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thumbnail Optimization Checklist</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 750px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Thumbnail Optimization Checklist</h1><div class='container'><div class='column dos'><h2>✅ Essential Elements</h2><ul><li>High contrast colors (e.g., yellow text on dark backgrounds)</li><li>Large, bold text readable on mobile</li><li>Human face with emotional expression (30% CTR increase)</li><li>Curiosity elements (arrows, question marks)</li><li>Multiple versions for A/B testing</li><li>Clear focal point</li><li>Professional quality images</li></ul></div><div class='column donts'><h2>❌ Common Mistakes</h2><ul><li>Text too small to read on phones</li><li>Low contrast color combinations</li><li>Cluttered or busy backgrounds</li><li>Missing human element</li><li>No emotional hook</li><li>Single version without testing</li><li>Generic stock photos</li></ul></div></div><h2>💡 Pro Tips</h2><ul><li>Use Canva's YouTube thumbnail templates as starting points</li><li>Create 3 versions of each thumbnail for A/B testing</li><li>Test thumbnails using TubeBuddy's testing feature</li><li>Ensure readability at small sizes (mobile view)</li><li>Use bright, contrasting background gradients</li><li>Include arrows or visual indicators to draw attention</li></ul>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

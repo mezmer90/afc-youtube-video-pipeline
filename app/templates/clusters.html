@@ -1,0 +1,1505 @@
+{%- extends "base.html" -%}
+
+{%- block title -%}Keyword Clusters{%- endblock -%}
+
+{%- block page_title -%}Keyword Clusters{%- endblock -%}
+
+{%- block extra_css -%}
+<style>
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: rgba(19, 19, 26, 0.7);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+    }
+
+    .filters {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .filter-group {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border-color);
+        background: var(--bg-tertiary);
+        color: var(--text-secondary);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+        font-weight: 400;
+    }
+
+    .filter-btn:hover {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+    }
+
+    .filter-btn.active {
+        background: var(--accent-cyan);
+        color: var(--bg-primary);
+        border-color: var(--accent-cyan);
+        font-weight: 700;
+        box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+    }
+
+    .clusters-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .cluster-card {
+        background: rgba(19, 19, 26, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .cluster-card:hover {
+        border-color: var(--accent-cyan);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 212, 255, 0.4);
+        transform: translateY(-2px);
+    }
+
+    .cluster-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 1rem;
+    }
+
+    .cluster-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .cluster-meta {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .cluster-topic {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin-bottom: 1rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .cluster-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .keyword-tag {
+        background: rgba(0, 212, 255, 0.1);
+        color: var(--accent-cyan);
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.75rem;
+        border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .cluster-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .keyword-count {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-secondary);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    /* Spinner */
+    .spinner {
+        border: 3px solid var(--bg-tertiary);
+        border-top: 3px solid var(--accent-cyan);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Error State */
+    .error-state {
+        text-align: center;
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .error-icon {
+        font-size: 3rem;
+        opacity: 0.3;
+    }
+
+    .error-message {
+        color: #ff6b6b;
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .error-details {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+
+    /* Pagination */
+    .pagination-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .pagination-info {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+
+    .pagination-controls {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .pagination-btn {
+        padding: 0.5rem 1rem;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+    }
+
+    .pagination-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .pagination-btn.active {
+        background: var(--accent-cyan);
+        color: var(--bg-primary);
+        border-color: var(--accent-cyan);
+    }
+
+    /* Modal styles */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+        max-width: 600px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .modal-title {
+        font-size: 1.5rem;
+        color: var(--text-primary);
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-close:hover {
+        color: var(--accent-cyan);
+    }
+
+    textarea.modal-input {
+        width: 100%;
+        min-height: 200px;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        font-family: inherit;
+        font-size: 0.9rem;
+        resize: vertical;
+    }
+
+    textarea.modal-input:focus {
+        outline: none;
+        border-color: var(--accent-cyan);
+    }
+
+    .modal-help-text {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+    }
+
+    .modal-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .hide-btn {
+        padding: 0.5rem 1rem;
+        background: rgba(255, 0, 0, 0.1);
+        border: 1px solid rgba(255, 0, 0, 0.3);
+        color: #ff6b6b;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-size: 0.875rem;
+        transition: all 0.3s ease;
+    }
+
+    .hide-btn:hover {
+        background: rgba(255, 0, 0, 0.2);
+        border-color: #ff6b6b;
+    }
+
+    .cluster-actions {
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 10;
+    }
+
+    .cluster-card:hover .cluster-actions {
+        opacity: 1;
+    }
+
+    /* Hidden cluster styling */
+    .cluster-card.hidden {
+        opacity: 0.5;
+        border-color: rgba(255, 0, 0, 0.3);
+        background: rgba(19, 19, 26, 0.4);
+    }
+
+    .cluster-card.hidden:hover {
+        opacity: 0.7;
+        border-color: rgba(255, 0, 0, 0.5);
+    }
+
+    .cluster-card.hidden .cluster-title::before {
+        content: "🔒 ";
+        color: #ff6b6b;
+    }
+
+    .show-btn {
+        padding: 0.5rem 1rem;
+        background: rgba(0, 255, 0, 0.1);
+        border: 1px solid rgba(0, 255, 0, 0.3);
+        color: #5fff5f;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-size: 0.875rem;
+        transition: all 0.3s ease;
+    }
+
+    .show-btn:hover {
+        background: rgba(0, 255, 0, 0.2);
+        border-color: #5fff5f;
+    }
+
+    /* NEW Badge & Timestamp Styles */
+    .cluster-timestamp {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .timestamp-text {
+        color: var(--text-muted);
+        font-size: 0.75rem;
+    }
+
+    .new-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.125rem 0.5rem;
+        background: linear-gradient(135deg, #ff6b6b, #ff3264);
+        color: white;
+        font-size: 0.625rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border-radius: var(--radius-sm);
+        text-transform: uppercase;
+        animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 5px rgba(255, 50, 100, 0.5); }
+        50% { box-shadow: 0 0 15px rgba(255, 50, 100, 0.8); }
+    }
+
+    /* Sort Dropdown */
+    .sort-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .sort-btn {
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border-color);
+        background: var(--bg-tertiary);
+        color: var(--text-secondary);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-size: 0.875rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .sort-btn:hover {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+    }
+
+    .sort-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 0.5rem;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        min-width: 200px;
+        z-index: 100;
+    }
+
+    .sort-menu.active {
+        display: block;
+    }
+
+    .sort-option {
+        padding: 0.75rem 1rem;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .sort-option:hover {
+        background: var(--bg-tertiary);
+        color: var(--text-primary);
+    }
+
+    .sort-option.active {
+        color: var(--accent-cyan);
+        background: rgba(0, 212, 255, 0.1);
+    }
+
+    .sort-option.active::before {
+        content: "✓";
+        color: var(--accent-cyan);
+    }
+</style>
+{%- endblock -%}
+
+{%- block content -%}
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>Keyword Clusters</h1>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                Browse keyword clusters to generate video topics
+            </p>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-secondary" id="toggleHiddenBtn" onclick="toggleHiddenClusters()">
+                👁️ Show Hidden
+            </button>
+            <button class="btn btn-primary" onclick="openAddClusterModal()">
+                ➕ Add Clusters
+            </button>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <h2 style="color: var(--text-primary); font-size: 1.25rem; margin: 0;">Statistics</h2>
+            <span id="statsTimestamp" style="color: var(--text-muted); font-size: 0.875rem;">Loading...</span>
+        </div>
+        <button class="btn btn-sm btn-secondary" onclick="refreshStatistics()" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+            🔄 Refresh
+        </button>
+    </div>
+    <div class="stats" id="stats">
+        <div class="stat-card">
+            <div class="stat-value" id="totalClusters">-</div>
+            <div class="stat-label">Total Clusters</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="totalKeywords">-</div>
+            <div class="stat-label">Total Keywords</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="highPriority">-</div>
+            <div class="stat-label">High Priority</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="estimatedVideos">-</div>
+            <div class="stat-label">Estimated Videos</div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Search clusters by keyword...">
+        </div>
+
+        <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="HIGH">High Priority</button>
+            <button class="filter-btn" data-filter="MEDIUM">Medium</button>
+            <button class="filter-btn" data-filter="LOW">Low</button>
+        </div>
+
+        <div class="filter-group">
+            <button class="filter-btn" data-type="tutorial">Tutorials</button>
+            <button class="filter-btn" data-type="comparison">Comparisons</button>
+            <button class="filter-btn" data-type="review">Reviews</button>
+        </div>
+
+        <div class="sort-dropdown">
+            <button class="sort-btn" onclick="toggleSortMenu()">
+                📊 Sort: <span id="currentSortLabel">Newest</span> ▼
+            </button>
+            <div class="sort-menu" id="sortMenu">
+                <div class="sort-option active" onclick="setSortOption('newest')">🆕 Newest First</div>
+                <div class="sort-option" onclick="setSortOption('oldest')">📅 Oldest First</div>
+                <div class="sort-option" onclick="setSortOption('priority')">⭐ Priority (High to Low)</div>
+                <div class="sort-option" onclick="setSortOption('name')">🔤 Name (A-Z)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clusters Grid -->
+    <div id="clustersGrid" class="clusters-grid">
+        <div class="loading">
+            <div class="spinner"></div>
+            <div>Loading clusters...</div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div id="paginationContainer" class="pagination-container" style="display: none;">
+        <div class="pagination-info" id="paginationInfo">
+            Showing 1-20 of 100 clusters
+        </div>
+        <div class="pagination-controls" id="paginationControls">
+            <!-- Pagination buttons will be inserted here -->
+        </div>
+    </div>
+</div>
+
+<!-- Add Cluster Modal -->
+<div id="addClusterModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Generate Clusters with AI</h2>
+            <button class="modal-close" onclick="closeAddClusterModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                Enter 1-150 keywords (comma-separated or one per line). AI will research each keyword and create clusters automatically.
+            </p>
+            <textarea id="keywordsInput" class="modal-input" placeholder="Example:&#10;sora ai, midjourney v6, stable diffusion&#10;&#10;Or one per line:&#10;sora ai&#10;midjourney v6&#10;stable diffusion" style="min-height: 120px;"></textarea>
+
+            <div style="margin-top: 1.5rem;">
+                <label style="display: block; color: var(--text-primary); font-weight: 600; margin-bottom: 0.5rem;">
+                    Custom Instructions (Optional)
+                </label>
+                <textarea id="customInstructionsInput" class="modal-input" placeholder="Example:&#10;Focus on beginner-friendly tutorials&#10;Avoid comparison videos&#10;Emphasize practical, hands-on content&#10;Target small business owners" style="min-height: 100px;"></textarea>
+                <p class="modal-help-text">
+                    💡 Guide the AI to generate clusters that match your content style, audience, or preferences
+                </p>
+            </div>
+
+            <p class="modal-help-text" style="margin-top: 1rem;">
+                ℹ️ AI will use web search to discover related keywords and group them into semantic clusters.
+            </p>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeAddClusterModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="generateClusters()">🤖 Generate with AI</button>
+        </div>
+    </div>
+</div>
+{%- endblock -%}
+
+{%- block extra_js -%}
+<script>
+    let clusters = [];
+    let currentFilter = 'all';
+    let currentType = null;
+    let searchQuery = '';
+    let currentPage = 1;
+    let paginationData = null;
+    let showHidden = false;
+    let filteredClusters = [];
+    let filteredPage = 1;
+    const ITEMS_PER_PAGE = 20;
+    let allClustersLoaded = false;
+    let currentSort = 'newest'; // newest, oldest, priority, name
+
+    // Utility function to format time ago
+    function formatTimeAgo(dateString) {
+        if (!dateString) return 'Unknown';
+
+        const now = new Date();
+        const created = new Date(dateString);
+        const diffMs = now - created;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMs / 3600000);
+        const diffDays = Math.floor(diffMs / 86400000);
+
+        if (diffMins < 1) return 'Just now';
+        if (diffMins < 60) return `${diffMins} minute${diffMins !== 1 ? 's' : ''} ago`;
+        if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
+        if (diffDays < 30) return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+        if (diffDays < 365) {
+            const diffMonths = Math.floor(diffDays / 30);
+            return `${diffMonths} month${diffMonths !== 1 ? 's' : ''} ago`;
+        }
+        const diffYears = Math.floor(diffDays / 365);
+        return `${diffYears} year${diffYears !== 1 ? 's' : ''} ago`;
+    }
+
+    // Check if cluster is new (created in last 24 hours)
+    function isNew(dateString) {
+        if (!dateString) return false;
+        const now = new Date();
+        const created = new Date(dateString);
+        const diffHours = (now - created) / 3600000;
+        return diffHours < 24;
+    }
+
+    // Sort clusters
+    function sortClusters(clusterList) {
+        const sorted = [...clusterList];
+
+        switch(currentSort) {
+            case 'newest':
+                sorted.sort((a, b) => {
+                    const dateA = new Date(a.created_at || '2025-01-01');
+                    const dateB = new Date(b.created_at || '2025-01-01');
+                    return dateB - dateA; // Newest first
+                });
+                break;
+            case 'oldest':
+                sorted.sort((a, b) => {
+                    const dateA = new Date(a.created_at || '2025-01-01');
+                    const dateB = new Date(b.created_at || '2025-01-01');
+                    return dateA - dateB; // Oldest first
+                });
+                break;
+            case 'priority':
+                const priorityOrder = { 'HIGH': 0, 'MEDIUM': 1, 'LOW': 2 };
+                sorted.sort((a, b) => {
+                    return priorityOrder[a.priority] - priorityOrder[b.priority];
+                });
+                break;
+            case 'name':
+                sorted.sort((a, b) => {
+                    return a.cluster_name.localeCompare(b.cluster_name);
+                });
+                break;
+        }
+
+        return sorted;
+    }
+
+    // Toggle sort menu
+    function toggleSortMenu() {
+        const menu = document.getElementById('sortMenu');
+        menu.classList.toggle('active');
+    }
+
+    // Close sort menu when clicking outside
+    document.addEventListener('click', (e) => {
+        const sortDropdown = document.querySelector('.sort-dropdown');
+        if (sortDropdown && !sortDropdown.contains(e.target)) {
+            document.getElementById('sortMenu').classList.remove('active');
+        }
+    });
+
+    // Set sort option
+    function setSortOption(sortType) {
+        currentSort = sortType;
+
+        // Save to localStorage for persistence
+        localStorage.setItem('clusterSortPreference', sortType);
+
+        // Update UI
+        updateSortDisplay();
+
+        // Close menu
+        document.getElementById('sortMenu').classList.remove('active');
+
+        // Re-render with new sort
+        const filtersActive = searchQuery || (currentFilter && currentFilter !== 'all') || currentType;
+        if (filtersActive) {
+            filterClusters();
+        } else {
+            // Load all clusters to sort properly across pages
+            loadAllClusters();
+        }
+    }
+
+    // Update sort display (label and active state)
+    function updateSortDisplay() {
+        const labels = {
+            'newest': 'Newest',
+            'oldest': 'Oldest',
+            'priority': 'Priority',
+            'name': 'Name'
+        };
+
+        // Update button label
+        const labelEl = document.getElementById('currentSortLabel');
+        if (labelEl) {
+            labelEl.textContent = labels[currentSort] || 'Newest';
+        }
+
+        // Update active state in dropdown
+        const options = document.querySelectorAll('.sort-option');
+        options.forEach(opt => {
+            opt.classList.remove('active');
+            // Check the onclick attribute to find matching option
+            const onclick = opt.getAttribute('onclick');
+            if (onclick && onclick.includes(`'${currentSort}'`)) {
+                opt.classList.add('active');
+            }
+        });
+    }
+
+
+    // Load clusters on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        // Restore sort preference from localStorage
+        const savedSort = localStorage.getItem('clusterSortPreference');
+        if (savedSort && ['newest', 'oldest', 'priority', 'name'].includes(savedSort)) {
+            currentSort = savedSort;
+            updateSortDisplay();
+        }
+
+        // If sort is active (even default 'newest'), load all clusters for proper sorting
+        // Server-side pagination doesn't respect sort order, so we need client-side sorting
+        loadAllClusters();
+    });
+
+    // Search input
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase();
+        filterClusters();
+    });
+
+    // Priority filters
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Update active state
+            document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Update filter
+            currentFilter = btn.dataset.filter;
+            currentType = null;
+
+            // Reset type buttons
+            document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('active'));
+
+            filterClusters();
+        });
+    });
+
+    // Type filters
+    document.querySelectorAll('[data-type]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Toggle active state
+            if (btn.classList.contains('active')) {
+                btn.classList.remove('active');
+                currentType = null;
+            } else {
+                document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentType = btn.dataset.type;
+            }
+
+            // Reset priority filter
+            currentFilter = 'all';
+            document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-filter="all"]').classList.add('active');
+
+            filterClusters();
+        });
+    });
+
+    async function loadClusters(page = 1) {
+        console.log('[Clusters] Loading clusters, page:', page);
+        const grid = document.getElementById('clustersGrid');
+        grid.innerHTML = `
+            <div class="loading">
+                <div class="spinner"></div>
+                <div>Loading clusters...</div>
+            </div>
+        `;
+
+        try {
+            // Create timeout promise
+            const timeoutPromise = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('Request timed out')), 30000)
+            );
+
+            // Race between fetch and timeout
+            const apiUrl = `/api/clusters?page=${page}&per_page=20&include_hidden=${showHidden}`;
+            console.log('[Clusters] Fetching from:', apiUrl);
+            const fetchPromise = fetch(apiUrl);
+            const response = await Promise.race([fetchPromise, timeoutPromise]);
+            console.log('[Clusters] Response status:', response.status);
+            const data = await response.json();
+            console.log('[Clusters] Received', data.clusters ? data.clusters.length : 0, 'clusters');
+            if (data.clusters && data.clusters.length > 0) {
+                console.log('[Clusters] First cluster sample:', {
+                    id: data.clusters[0].id,
+                    name: data.clusters[0].cluster_name
+                });
+            }
+
+            if (data.success) {
+                clusters = sortClusters(data.clusters);
+                paginationData = data.pagination;
+                currentPage = page;
+                updateStatistics(data.statistics);
+                renderClusters(clusters);
+                renderPagination();
+            } else{
+                console.error('[Clusters] ERROR - Failed to load:', data.error);
+                showError('Failed to load clusters', data.error || 'Unknown error');
+            }
+        } catch (error) {
+            console.error('[Clusters] EXCEPTION - Error loading clusters:', error);
+            console.error('[Clusters] Error stack:', error.stack);
+            if (error.message === 'Request timed out') {
+                showError('Request timed out', 'The server took too long to respond. Please try again.', page);
+            } else {
+                showError('Connection error', 'Could not connect to the server. Please check your internet connection and try again.', page);
+            }
+        }
+    }
+
+    function updateStatistics(stats) {
+        document.getElementById('totalClusters').textContent = stats.total_clusters;
+        document.getElementById('totalKeywords').textContent = stats.total_keywords.toLocaleString();
+        document.getElementById('highPriority').textContent = stats.priority_distribution.HIGH;
+        document.getElementById('estimatedVideos').textContent = stats.estimated_total_videos;
+
+        // Update timestamp
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('statsTimestamp').textContent = `Updated ${timeStr}`;
+    }
+
+    // Manual refresh statistics
+    async function refreshStatistics() {
+        const btn = event.target;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '⏳ Refreshing...';
+        btn.disabled = true;
+
+        try {
+            // Fetch fresh statistics from server
+            const response = await fetch(`/api/clusters?page=1&per_page=1&include_hidden=${showHidden}`);
+            const data = await response.json();
+
+            if (data.success) {
+                updateStatistics(data.statistics);
+            } else {
+                alert('Failed to refresh statistics');
+            }
+        } catch (error) {
+            console.error('Error refreshing statistics:', error);
+            alert('Error refreshing statistics');
+        } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    }
+
+    async function loadAllClusters() {
+        if (allClustersLoaded) {
+            filterClusters();
+            return;
+        }
+
+        const grid = document.getElementById('clustersGrid');
+        grid.innerHTML = `
+            <div class="loading">
+                <div class="spinner"></div>
+                <div>Loading all clusters for filtering...</div>
+            </div>
+        `;
+
+        try {
+            const timeoutPromise = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('Request timed out')), 30000)
+            );
+
+            const fetchPromise = fetch(`/api/clusters?page=1&per_page=10000&include_hidden=${showHidden}`);
+            const response = await Promise.race([fetchPromise, timeoutPromise]);
+            const data = await response.json();
+
+            if (data.success) {
+                clusters = data.clusters;
+                allClustersLoaded = true;
+                updateStatistics(data.statistics);
+                filterClusters();
+            } else {
+                showError('Failed to load clusters', data.error || 'Unknown error');
+            }
+        } catch (error) {
+            console.error('Error loading clusters:', error);
+            if (error.message === 'Request timed out') {
+                showError('Request timed out', 'The server took too long to respond. Please try again.');
+            } else {
+                showError('Connection error', 'Could not connect to the server. Please check your internet connection and try again.');
+            }
+        }
+    }
+
+    function filterClusters() {
+        // Check if any filters are active
+        const filtersActive = searchQuery || (currentFilter && currentFilter !== 'all') || currentType;
+
+        // If filters are active but we don't have all clusters, load them first
+        if (filtersActive && !allClustersLoaded) {
+            loadAllClusters();
+            return;
+        }
+
+        let filtered = clusters;
+
+        // Apply search filter
+        if (searchQuery) {
+            filtered = filtered.filter(c => {
+                return c.cluster_name.toLowerCase().includes(searchQuery) ||
+                       c.video_topic.toLowerCase().includes(searchQuery) ||
+                       c.keywords.some(k => k.toLowerCase().includes(searchQuery));
+            });
+        }
+
+        // Apply priority filter
+        if (currentFilter && currentFilter !== 'all') {
+            filtered = filtered.filter(c => c.priority === currentFilter);
+        }
+
+        // Apply type filter
+        if (currentType) {
+            filtered = filtered.filter(c => c.video_type === currentType);
+        }
+
+        // Store filtered AND sorted results
+        filteredClusters = sortClusters(filtered);
+
+        // If we have all clusters loaded (for filtering or sorting), use client-side pagination
+        if (allClustersLoaded) {
+            filteredPage = 1;
+            renderFilteredClusters();
+        } else {
+            // Using server pagination (only when first loading page)
+            renderClusters(clusters);
+            renderPagination();
+        }
+    }
+
+    function renderFilteredClusters() {
+        const start = (filteredPage - 1) * ITEMS_PER_PAGE;
+        const end = start + ITEMS_PER_PAGE;
+        const paginatedClusters = filteredClusters.slice(start, end);
+
+        renderClusters(paginatedClusters);
+        renderFilteredPagination();
+    }
+
+    function renderFilteredPagination() {
+        const container = document.getElementById('paginationContainer');
+        const info = document.getElementById('paginationInfo');
+        const controls = document.getElementById('paginationControls');
+
+        if (filteredClusters.length === 0) {
+            container.style.display = 'none';
+            return;
+        }
+
+        // If all results fit on one page, hide pagination
+        if (filteredClusters.length <= ITEMS_PER_PAGE) {
+            container.style.display = 'none';
+            return;
+        }
+
+        container.style.display = 'flex';
+
+        // Update info text for filtered results
+        const start = ((filteredPage - 1) * ITEMS_PER_PAGE) + 1;
+        const end = Math.min(filteredPage * ITEMS_PER_PAGE, filteredClusters.length);
+        const filtersActive = searchQuery || (currentFilter && currentFilter !== 'all') || currentType;
+        const label = filtersActive ? 'filtered clusters' : 'clusters';
+        info.textContent = `Showing ${start}-${end} of ${filteredClusters.length} ${label}`;
+
+        // Generate pagination controls
+        const totalPages = Math.ceil(filteredClusters.length / ITEMS_PER_PAGE);
+        let buttonsHTML = '';
+
+        // Previous button
+        buttonsHTML += `
+            <button class="pagination-btn" onclick="goToFilteredPage(${filteredPage - 1})"
+                    ${filteredPage === 1 ? 'disabled' : ''}>
+                ← Previous
+            </button>
+        `;
+
+        // Page numbers - simplified for filtered results
+        if (totalPages <= 7) {
+            // Show all pages if 7 or fewer
+            for (let i = 1; i <= totalPages; i++) {
+                buttonsHTML += `
+                    <button class="pagination-btn ${i === filteredPage ? 'active' : ''}"
+                            onclick="goToFilteredPage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+        } else {
+            // Show abbreviated pagination for many pages
+            if (filteredPage > 3) {
+                buttonsHTML += `<button class="pagination-btn" onclick="goToFilteredPage(1)">1</button>`;
+                if (filteredPage > 4) {
+                    buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+                }
+            }
+
+            for (let i = Math.max(1, filteredPage - 2); i <= Math.min(totalPages, filteredPage + 2); i++) {
+                buttonsHTML += `
+                    <button class="pagination-btn ${i === filteredPage ? 'active' : ''}"
+                            onclick="goToFilteredPage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+
+            if (filteredPage < totalPages - 2) {
+                if (filteredPage < totalPages - 3) {
+                    buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+                }
+                buttonsHTML += `<button class="pagination-btn" onclick="goToFilteredPage(${totalPages})">${totalPages}</button>`;
+            }
+        }
+
+        // Next button
+        buttonsHTML += `
+            <button class="pagination-btn" onclick="goToFilteredPage(${filteredPage + 1})"
+                    ${filteredPage === totalPages ? 'disabled' : ''}>
+                Next →
+            </button>
+        `;
+
+        controls.innerHTML = buttonsHTML;
+    }
+
+    function goToFilteredPage(page) {
+        filteredPage = page;
+        renderFilteredClusters();
+    }
+
+    function renderClusters(clusterList) {
+        const grid = document.getElementById('clustersGrid');
+
+        if (clusterList.length === 0) {
+            grid.innerHTML = '<div class="loading">No clusters found</div>';
+            return;
+        }
+
+        grid.innerHTML = clusterList.map(cluster => `
+            <div class="cluster-card ${cluster.hidden ? 'hidden' : ''}" onclick="openCluster('${cluster.id}')">
+                <div class="cluster-actions">
+                    ${cluster.hidden ?
+                        `<button class="show-btn" onclick="event.stopPropagation(); showCluster('${cluster.id}')">👁️ Show</button>` :
+                        `<button class="hide-btn" onclick="event.stopPropagation(); hideCluster('${cluster.id}')">🔒 Hide</button>`
+                    }
+                </div>
+
+                <div class="cluster-header">
+                    <div>
+                        <div class="cluster-title">${cluster.cluster_name}</div>
+                    </div>
+                    <span class="badge badge-${cluster.priority.toLowerCase()}">${cluster.priority}</span>
+                </div>
+
+                <div class="cluster-meta">
+                    <span class="badge badge-status">${cluster.video_type}</span>
+                    <span class="badge badge-status">${cluster.estimated_videos} videos</span>
+                </div>
+
+                <div class="cluster-topic">${cluster.video_topic}</div>
+
+                <div class="cluster-keywords">
+                    ${cluster.keywords.slice(0, 5).map(kw =>
+                        `<span class="keyword-tag">${kw}</span>`
+                    ).join('')}
+                    ${cluster.keyword_count > 5 ?
+                        `<span class="keyword-tag">+${cluster.keyword_count - 5} more</span>` : ''}
+                </div>
+
+                <div class="cluster-timestamp">
+                    <span class="timestamp-text">Created ${formatTimeAgo(cluster.created_at)}</span>
+                    ${isNew(cluster.created_at) ? '<span class="new-badge">New</span>' : ''}
+                </div>
+
+                <div class="cluster-footer">
+                    <span class="keyword-count">${cluster.keyword_count} keywords</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function openCluster(clusterId) {
+        console.log('[Clusters] Opening cluster with ID:', clusterId);
+        console.log('[Clusters] Navigating to:', `/cluster/${clusterId}`);
+        window.location.href = `/cluster/${clusterId}`;
+    }
+
+    function showError(title, details, retryPage = 1) {
+        const grid = document.getElementById('clustersGrid');
+        grid.innerHTML = `
+            <div class="error-state">
+                <div class="error-icon">⚠️</div>
+                <div>
+                    <div class="error-message">${title}</div>
+                    <div class="error-details">${details}</div>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="loadClusters(${retryPage})">
+                        🔄 Retry
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.reload()">
+                        ↻ Refresh Page
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderPagination() {
+        const container = document.getElementById('paginationContainer');
+        const info = document.getElementById('paginationInfo');
+        const controls = document.getElementById('paginationControls');
+
+        if (!paginationData || paginationData.total === 0) {
+            container.style.display = 'none';
+            return;
+        }
+
+        container.style.display = 'flex';
+
+        // Update info text
+        const start = ((paginationData.page - 1) * paginationData.per_page) + 1;
+        const end = Math.min(paginationData.page * paginationData.per_page, paginationData.total);
+        info.textContent = `Showing ${start}-${end} of ${paginationData.total} clusters`;
+
+        // Generate pagination controls
+        let buttonsHTML = '';
+
+        // Previous button
+        buttonsHTML += `
+            <button class="pagination-btn" onclick="loadClusters(${paginationData.page - 1})"
+                    ${!paginationData.has_prev ? 'disabled' : ''}>
+                ← Previous
+            </button>
+        `;
+
+        // Page numbers
+        const totalPages = paginationData.total_pages;
+        const currentPage = paginationData.page;
+
+        // Show first page
+        if (currentPage > 3) {
+            buttonsHTML += `<button class="pagination-btn" onclick="loadClusters(1)">1</button>`;
+            if (currentPage > 4) {
+                buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+            }
+        }
+
+        // Show pages around current
+        for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) {
+            buttonsHTML += `
+                <button class="pagination-btn ${i === currentPage ? 'active' : ''}"
+                        onclick="loadClusters(${i})">
+                    ${i}
+                </button>
+            `;
+        }
+
+        // Show last page
+        if (currentPage < totalPages - 2) {
+            if (currentPage < totalPages - 3) {
+                buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+            }
+            buttonsHTML += `<button class="pagination-btn" onclick="loadClusters(${totalPages})">${totalPages}</button>`;
+        }
+
+        // Next button
+        buttonsHTML += `
+            <button class="pagination-btn" onclick="loadClusters(${paginationData.page + 1})"
+                    ${!paginationData.has_next ? 'disabled' : ''}>
+                Next →
+            </button>
+        `;
+
+        controls.innerHTML = buttonsHTML;
+    }
+
+    function openAddClusterModal() {
+        document.getElementById('addClusterModal').classList.add('active');
+    }
+
+    function closeAddClusterModal() {
+        document.getElementById('addClusterModal').classList.remove('active');
+    }
+
+    async function generateClusters() {
+        const keywords = document.getElementById('keywordsInput').value.trim();
+        const customInstructions = document.getElementById('customInstructionsInput').value.trim();
+
+        if (!keywords) {
+            alert('Please enter at least one keyword');
+            return;
+        }
+
+        // Count keywords for better progress estimation
+        const keywordList = keywords.split(/[\n,]/).map(k => k.trim()).filter(k => k);
+        const keywordCount = keywordList.length;
+
+        closeAddClusterModal();
+
+        // Show enhanced loading state with progress
+        const grid = document.getElementById('clustersGrid');
+        showClusterGenerationProgress(grid, keywordCount);
+
+        try {
+            const response = await fetch('/api/clusters/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    keywords,
+                    custom_instructions: customInstructions || null
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Clear progress interval before reloading
+                if (window.clusterProgressInterval) {
+                    clearInterval(window.clusterProgressInterval);
+                }
+
+                // Reset the allClustersLoaded flag to force a fresh load
+                allClustersLoaded = false;
+
+                // Reload all clusters with proper sorting
+                await loadAllClusters();
+
+                alert(`Successfully generated ${data.clusters.length} clusters!`);
+            } else {
+                if (window.clusterProgressInterval) {
+                    clearInterval(window.clusterProgressInterval);
+                }
+                alert('Failed to generate clusters: ' + data.error);
+
+                // Reset and reload on error too
+                allClustersLoaded = false;
+                loadAllClusters();
+            }
+        } catch (error) {
+            if (window.clusterProgressInterval) {
+                clearInterval(window.clusterProgressInterval);
+            }
+            console.error('Error generating clusters:', error);
+            alert('Error generating clusters');
+
+            // Reset and reload on error
+            allClustersLoaded = false;
+            loadAllClusters();
+        }
+    }
+
+    function showClusterGenerationProgress(grid, keywordCount) {
+        // Progress messages that update over time
+        const progressStages = [
+            { message: `📥 Processing ${keywordCount} keyword${keywordCount !== 1 ? 's' : ''}...`, duration: 0 },
+            { message: '🔍 Researching keywords and discovering related terms...', duration: 8000 },
+            { message: '🧠 Analyzing semantic relationships...', duration: 16000 },
+            { message: '📊 Creating keyword clusters...', duration: 24000 },
+            { message: '✨ Generating video topic suggestions...', duration: 32000 },
+            { message: '🎬 Calculating estimated video counts...', duration: 40000 },
+            { message: '🔧 Finalizing cluster organization...', duration: 48000 },
+            { message: '⏳ Almost done, finishing up...', duration: 56000 }
+        ];
+
+        let currentStage = 0;
+        let progressPercent = 0;
+
+        // Initial display
+        grid.innerHTML = `
+            <div class="loading">
+                <div class="spinner"></div>
+                <div id="progressMessage" style="font-size: 1.1rem; margin-top: 1rem; font-weight: 600; color: var(--text-primary);">
+                    ${progressStages[0].message}
+                </div>
+                <div style="margin-top: 1.5rem; width: 100%; max-width: 500px;">
+                    <div style="background: var(--bg-tertiary); height: 8px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <div id="progressBar" style="background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple)); height: 100%; width: 0%; transition: width 0.5s ease;"></div>
+                    </div>
+                    <div id="progressPercent" style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-secondary);">0%</div>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary);">
+                    ℹ️ This process may take 1-3 minutes depending on the number of keywords
+                </div>
+            </div>
+        `;
+
+        // Update progress message and bar over time
+        window.clusterProgressInterval = setInterval(() => {
+            // Update message stage
+            const nextStage = progressStages.find((stage, idx) =>
+                idx > currentStage && Date.now() >= startTime + stage.duration
+            );
+
+            if (nextStage) {
+                currentStage = progressStages.indexOf(nextStage);
+                const messageEl = document.getElementById('progressMessage');
+                if (messageEl) {
+                    messageEl.textContent = nextStage.message;
+                }
+            }
+
+            // Gradually increase progress bar (asymptotic approach to 90%)
+            if (progressPercent < 90) {
+                progressPercent += (90 - progressPercent) * 0.05;
+                const progressBar = document.getElementById('progressBar');
+                const progressPercentEl = document.getElementById('progressPercent');
+                if (progressBar && progressPercentEl) {
+                    progressBar.style.width = Math.floor(progressPercent) + '%';
+                    progressPercentEl.textContent = Math.floor(progressPercent) + '%';
+                }
+            }
+        }, 500);
+
+        const startTime = Date.now();
+    }
+
+    function toggleHiddenClusters() {
+        showHidden = !showHidden;
+        allClustersLoaded = false; // Reset flag to reload with new hidden state
+        const btn = document.getElementById('toggleHiddenBtn');
+        btn.textContent = showHidden ? '👁️ Hide Hidden' : '👁️ Show Hidden';
+
+        // Check if filters are active
+        const filtersActive = searchQuery || (currentFilter && currentFilter !== 'all') || currentType;
+        if (filtersActive) {
+            loadAllClusters();
+        } else {
+            loadClusters(currentPage);
+        }
+    }
+
+    async function hideCluster(clusterId) {
+        try {
+            const response = await fetch(`/api/clusters/${clusterId}/hide`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Reload clusters to reflect the change
+                allClustersLoaded = false;
+                const filtersActive = searchQuery || (currentFilter && currentFilter !== 'all') || currentType;
+                if (filtersActive) {
+                    await loadAllClusters();
+                } else {
+                    await loadClusters(currentPage);
+                }
+            } else {
+                alert('Failed to hide cluster: ' + data.error);
+            }
+        } catch (error) {
+            console.error('Error hiding cluster:', error);
+            alert('Error hiding cluster');
+        }
+    }
+
+    async function showCluster(clusterId) {
+        try {
+            const response = await fetch(`/api/clusters/${clusterId}/show`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Reload clusters to reflect the change
+                allClustersLoaded = false;
+                const filtersActive = searchQuery || (currentFilter && currentFilter !== 'all') || currentType;
+                if (filtersActive) {
+                    await loadAllClusters();
+                } else {
+                    await loadClusters(currentPage);
+                }
+            } else {
+                alert('Failed to show cluster: ' + data.error);
+            }
+        } catch (error) {
+            console.error('Error showing cluster:', error);
+            alert('Error showing cluster');
+        }
+    }
+</script>
+{%- endblock -%}

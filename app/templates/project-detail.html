@@ -1,0 +1,3013 @@
+{%- extends "base.html" -%}
+
+{%- block title -%}Project Detail{%- endblock -%}
+
+{%- block page_title -%}
+  <span id="projectTitleHeader">Loading...</span>
+{%- endblock -%}
+
+{%- block breadcrumbs -%}
+  <div class="breadcrumb" style="margin: 0; color: var(--text-secondary); font-size: 0.875rem;">
+    <a href="/" style="color: var(--accent-cyan); text-decoration: none;">← Dashboard</a> / <span id="projectBreadcrumb">Project</span>
+  </div>
+{%- endblock -%}
+
+{%- block extra_css -%}
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg-primary);
+    }
+
+    .project-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* App Header */
+    .dashboard-header {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .dashboard-title {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .dashboard-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    /* Project Header */
+    .project-header {
+      margin-bottom: 2rem;
+    }
+
+    .breadcrumb {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .project-title-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-size: 2rem;
+      color: var(--text-primary);
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 2rem;
+    }
+
+    .tab {
+      padding: 1rem 1.5rem;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+      font-weight: 400;
+    }
+
+    .tab.active {
+      color: var(--accent-cyan);
+      border-bottom-color: var(--accent-cyan);
+      font-weight: 700;
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    .tab:hover {
+      color: var(--text-primary);
+    }
+
+    /* Tab Content */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Pipeline Section */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .pipeline-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .pipeline-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .pipeline-card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-badge.pending {
+      background: rgba(150, 150, 150, 0.2);
+      color: #999;
+    }
+
+    .status-badge.complete {
+      background: rgba(0, 212, 255, 0.2);
+      color: var(--accent-cyan);
+    }
+
+    .status-badge.error {
+      background: rgba(255, 50, 100, 0.2);
+      color: #ff3264;
+    }
+
+    .pipeline-card-content {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Editor Section */
+    .editor-container {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .editor-toolbar {
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .editor-toolbar-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .editor-toolbar-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .save-status {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .save-status.saving {
+      color: #ff9800;
+    }
+
+    .save-status.saved {
+      color: var(--accent-cyan);
+    }
+
+    .save-status.error {
+      color: #ff3264;
+    }
+
+    .editor-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border-color);
+    }
+
+    .editor-pane {
+      background: var(--bg-primary);
+      padding: 1rem;
+      min-height: 500px;
+      max-height: 700px;
+      overflow-y: auto;
+    }
+
+    .editor-pane textarea {
+      width: 100%;
+      min-height: 650px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      resize: none;
+      outline: none;
+    }
+
+    .preview-pane {
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .preview-pane h1,
+    .preview-pane h2,
+    .preview-pane h3 {
+      color: var(--accent-cyan);
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .preview-pane code {
+      background: var(--bg-tertiary);
+      padding: 0.2em 0.4em;
+      border-radius: 3px;
+      font-size: 0.875em;
+    }
+
+    .preview-pane pre {
+      background: var(--bg-tertiary);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    /* Metadata Display */
+    .metadata-display {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .metadata-section {
+      margin-bottom: 2rem;
+    }
+
+    .metadata-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .metadata-section h3 {
+      color: var(--accent-cyan);
+      margin-bottom: 0.75rem;
+    }
+
+    .metadata-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      padding: 0.5rem 1rem;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+
+    /* Loading Overlay */
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    .loader {
+      border: 4px solid var(--bg-tertiary);
+      border-top: 4px solid var(--accent-cyan);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+
+    .loading-text {
+      color: var(--text-primary);
+      font-size: 1.1rem;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Notification Toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 3000;
+      display: none;
+      min-width: 300px;
+    }
+
+    .toast.active {
+      display: block;
+      animation: slideIn 0.3s ease;
+    }
+
+    .toast.success {
+      border-left: 4px solid var(--accent-cyan);
+    }
+
+    .toast.error {
+      border-left: 4px solid #ff3264;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Prerequisite Modal */
+    .prereq-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .prereq-modal.active {
+      display: flex;
+    }
+
+    .prereq-modal-content {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .prereq-modal-header {
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .prereq-modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .prereq-modal-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      transition: all 0.3s ease;
+    }
+
+    .prereq-modal-close:hover {
+      background: var(--bg-primary);
+      color: var(--accent-cyan);
+    }
+
+    .prereq-modal-body {
+      padding: 1.5rem;
+    }
+
+    .prereq-form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .prereq-form-label {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .prereq-form-label .required {
+      color: #ff3264;
+      margin-left: 0.25rem;
+    }
+
+    .prereq-form-input,
+    .prereq-form-select,
+    .prereq-form-textarea {
+      width: 100%;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .prereq-form-input:focus,
+    .prereq-form-select:focus,
+    .prereq-form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+    }
+
+    .prereq-form-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .prereq-form-help {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .prereq-form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .prereq-form-checkbox:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .prereq-form-checkbox input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .prereq-form-checkbox label {
+      cursor: pointer;
+      user-select: none;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .prereq-modal-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-tertiary);
+    }
+
+    /* Confirmation Modal for Destructive Actions */
+    .confirm-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(5px);
+      z-index: 3100;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .confirm-modal.active {
+      display: flex;
+    }
+
+    .confirm-modal-content {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+    }
+
+    .confirm-modal-content::-webkit-scrollbar {
+      display: none; /* Chrome/Safari/Opera */
+    }
+
+    .confirm-modal-header {
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .confirm-modal-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .confirm-modal-icon.warning {
+      color: #ff9800;
+    }
+
+    .confirm-modal-icon.danger {
+      color: #ff3264;
+    }
+
+    .confirm-modal-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .confirm-modal-body {
+      padding: 1.25rem;
+    }
+
+    .confirm-modal-message {
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin-bottom: 0;
+      font-size: 0.9375rem;
+    }
+
+    .confirm-modal-details {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 0;
+    }
+
+    .confirm-modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-tertiary);
+    }
+
+    .btn-danger {
+      background: #ff3264;
+      color: white;
+      border: 1px solid #ff3264;
+    }
+
+    .btn-danger:hover {
+      background: #e02857;
+      border-color: #e02857;
+    }
+
+    .btn-warning {
+      background: #ff9800;
+      color: white;
+      border: 1px solid #ff9800;
+    }
+
+    .btn-warning:hover {
+      background: #e68900;
+      border-color: #e68900;
+    }
+  </style>
+{%- endblock -%}
+
+{%- block content -%}
+  <!-- Project Header -->
+  <div class="project-header">
+    <div class="project-title-section">
+      <h1 class="project-title" id="projectTitle">Loading...</h1>
+      <div class="project-actions">
+        <button class="btn btn-secondary" onclick="deleteProject()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('pipeline')">🎬 Pipeline</button>
+    <button class="tab" onclick="switchTab('research')">📚 Research</button>
+    <button class="tab" onclick="switchTab('script')">📝 Script</button>
+    <button class="tab" onclick="switchTab('prerequisites')">✅ Prerequisites</button>
+    <button class="tab" onclick="switchTab('files')">📁 Files</button>
+    <button class="tab" onclick="switchTab('metadata')">📋 Metadata</button>
+  </div>
+
+  <!-- Pipeline Tab -->
+  <div id="pipelineTab" class="tab-content active">
+    <div class="pipeline-grid" id="pipelineGrid">
+      <!-- Pipeline cards will be inserted here -->
+    </div>
+  </div>
+
+  <!-- Research Tab -->
+  <div id="researchTab" class="tab-content">
+    <div class="editor-container">
+      <div class="editor-toolbar">
+        <span class="editor-toolbar-title">
+          Research Editor
+          <span class="save-status" id="researchSaveStatus"></span>
+        </span>
+        <div class="editor-toolbar-actions">
+          <button class="btn btn-secondary btn-sm" onclick="saveResearch()">Save</button>
+          <button class="btn btn-primary btn-sm" onclick="regenerateResearch()">Regenerate</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="editor-pane">
+          <textarea id="researchEditor" placeholder="Research content will appear here..."></textarea>
+        </div>
+        <div class="editor-pane preview-pane" id="researchPreview">
+          <p style="color: var(--text-secondary);">Preview will appear here...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Tab -->
+  <div id="scriptTab" class="tab-content">
+    <div class="editor-container">
+      <div class="editor-toolbar">
+        <span class="editor-toolbar-title">
+          Script Editor
+          <span class="save-status" id="scriptSaveStatus"></span>
+        </span>
+        <div class="editor-toolbar-actions">
+          <button class="btn btn-secondary btn-sm" onclick="saveScript()">Save</button>
+          <button class="btn btn-primary btn-sm" onclick="regenerateScript()">Regenerate</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="editor-pane">
+          <textarea id="scriptEditor" placeholder="Script content will appear here..."></textarea>
+        </div>
+        <div class="editor-pane preview-pane" id="scriptPreview">
+          <p style="color: var(--text-secondary);">Preview will appear here...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prerequisites Tab -->
+  <div id="prerequisitesTab" class="tab-content">
+    <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+      <button class="btn btn-primary" id="extractPrereqBtn" onclick="extractPrerequisites()">🤖 Extract Prerequisites (AI)</button>
+      <button class="btn btn-secondary" onclick="showAddPrereqModal()">✏️ Add Prerequisite</button>
+      <div id="prereqMetadata" style="margin-left: auto; color: var(--text-secondary); font-size: 0.875rem;"></div>
+    </div>
+
+    <div id="prerequisitesList">
+      <p style="color: var(--text-secondary);">Generate script first, then extract prerequisites...</p>
+    </div>
+  </div>
+
+  <!-- Metadata Tab -->
+  <div id="metadataTab" class="tab-content">
+    <div class="metadata-display" id="metadataDisplay">
+      <p style="color: var(--text-secondary);">Generate metadata first...</p>
+    </div>
+  </div>
+
+
+  <!-- Files Tab -->
+  <div id="filesTab" class="tab-content">
+    <div class="pipeline-card">
+      <h3>Project Files</h3>
+      <div id="filesList" style="margin-top: 1rem;">
+        <!-- Files list will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loader"></div>
+    <div class="loading-text" id="loadingText">Processing...</div>
+    <!-- Research Progress UI (hidden by default) -->
+    <div id="researchProgressContainer" style="display: none; margin-top: 1.5rem; max-width: 500px;">
+      <div style="text-align: center; margin-bottom: 0.75rem;">
+        <span id="researchProgressPercent" style="font-size: 1.25rem; font-weight: 600; color: #00d4ff;">0%</span>
+      </div>
+      <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; height: 8px; overflow: hidden; margin-bottom: 0.75rem;">
+        <div id="researchProgressBar" style="background: linear-gradient(90deg, #00d4ff, #00ff95); height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+      </div>
+      <div id="researchProgressMessage" style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); text-align: center;">
+        Starting research workflow...
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Prerequisite Modal -->
+  <div id="prereqModal" class="prereq-modal">
+    <div class="prereq-modal-content">
+      <div class="prereq-modal-header">
+        <h2 class="prereq-modal-title" id="prereqModalTitle">Add Prerequisite</h2>
+        <button class="prereq-modal-close" onclick="closePrereqModal()">&times;</button>
+      </div>
+      <div class="prereq-modal-body">
+        <form id="prereqForm" onsubmit="submitPrereqForm(event)">
+          <div class="prereq-form-group">
+            <label class="prereq-form-label" for="prereqCategory">
+              Category <span class="required">*</span>
+            </label>
+            <select id="prereqCategory" class="prereq-form-select" required>
+              <option value="">-- Select Category --</option>
+              <option value="Tools/Accounts">Tools/Accounts (software, services, accounts)</option>
+              <option value="URLs">URLs (websites, documentation, resources)</option>
+              <option value="Files">Files (data files, templates, downloads)</option>
+              <option value="Settings">Settings (configuration, environment variables)</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="prereq-form-group">
+            <label class="prereq-form-label" for="prereqTitle">
+              Title <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="prereqTitle"
+              class="prereq-form-input"
+              placeholder="e.g., ChatGPT Plus subscription, config.json file"
+              required
+            >
+            <div class="prereq-form-help">A clear, concise name for this prerequisite</div>
+          </div>
+
+          <div class="prereq-form-group">
+            <label class="prereq-form-label" for="prereqDescription">
+              Description
+            </label>
+            <textarea
+              id="prereqDescription"
+              class="prereq-form-textarea"
+              placeholder="Provide additional details about this prerequisite..."
+            ></textarea>
+          </div>
+
+          <div class="prereq-form-group">
+            <label class="prereq-form-label" for="prereqLinkedSection">
+              Linked Script Section
+            </label>
+            <input
+              type="text"
+              id="prereqLinkedSection"
+              class="prereq-form-input"
+              placeholder="e.g., Introduction, Step 3, Conclusion"
+            >
+            <div class="prereq-form-help">The section where this prerequisite is needed</div>
+          </div>
+
+          <div class="prereq-form-group">
+            <label class="prereq-form-label" for="prereqTimestamp">
+              Timestamp
+            </label>
+            <input
+              type="text"
+              id="prereqTimestamp"
+              class="prereq-form-input"
+              placeholder="e.g., [00:45], [01:23:45]"
+              pattern="^\[?([0-9]{1,2}:)?[0-9]{1,2}:[0-9]{2}\]?$"
+            >
+            <div class="prereq-form-help">Format: [MM:SS] or [HH:MM:SS]</div>
+          </div>
+
+          <div class="prereq-form-group">
+            <label class="prereq-form-checkbox">
+              <input type="checkbox" id="prereqRequired">
+              <label for="prereqRequired">Mark as Required (essential prerequisite)</label>
+            </label>
+          </div>
+        </form>
+      </div>
+      <div class="prereq-modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closePrereqModal()">Cancel</button>
+        <button type="submit" form="prereqForm" class="btn btn-primary" id="prereqSubmitBtn">Add Prerequisite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Destructive Actions -->
+  <div id="confirmModal" class="confirm-modal">
+    <div class="confirm-modal-content">
+      <div class="confirm-modal-header">
+        <div class="confirm-modal-icon" id="confirmIcon">⚠️</div>
+        <h2 class="confirm-modal-title" id="confirmTitle">Confirm Action</h2>
+      </div>
+      <div class="confirm-modal-body">
+        <div class="confirm-modal-message" id="confirmMessage">
+          Are you sure you want to proceed?
+        </div>
+        <div class="confirm-modal-details" id="confirmDetails" style="display: none;"></div>
+      </div>
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmActionBtn" onclick="confirmAction()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyword Selection Modal for Enhanced Research -->
+  <div id="keywordModal" class="prereq-modal">
+    <div class="prereq-modal-content" style="max-width: 600px;">
+      <div class="prereq-modal-header">
+        <h2 class="prereq-modal-title">🔍 Select Keywords (1-3)</h2>
+        <button type="button" class="close-btn" onclick="closeKeywordModal()">&times;</button>
+      </div>
+      <div class="prereq-modal-body" style="padding: 15px 20px;">
+        <p style="color: var(--text-secondary); margin-bottom: 12px; font-size: 0.875rem;">
+          Select keywords to research. The system will search the web for each one.
+        </p>
+        <div id="keywordSelectionList" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 400px; overflow-y: auto; padding: 8px; background: var(--bg-tertiary); border-radius: 6px;">
+          <!-- Keywords will be dynamically populated here -->
+        </div>
+        <div style="margin-top: 12px; padding: 8px 12px; background: rgba(0, 212, 255, 0.1); border-left: 3px solid var(--accent-cyan); border-radius: 4px; display: flex; align-items: center; justify-content: space-between;">
+          <div style="font-size: 0.875rem; color: var(--text-secondary);">
+            Selected: <span id="selectedKeywordCount" style="color: var(--accent-cyan); font-weight: 600;">0</span>/3
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="startResearchBtn" onclick="startResearchWithKeywords()" disabled style="margin: 0;">Start Research</button>
+        </div>
+      </div>
+      <div class="prereq-modal-actions" style="padding: 12px 20px;">
+        <button type="button" class="btn btn-secondary" onclick="closeKeywordModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+{%- endblock -%}
+
+{%- block extra_js -%}
+  <script>
+    // Get project ID from URL
+    const projectId = window.location.pathname.split('/').pop();
+    let projectData = null;
+
+    // Auto-save state
+    let hasUnsavedResearch = false;
+    let hasUnsavedScript = false;
+    let researchAutoSaveTimer = null;
+    let scriptAutoSaveTimer = null;
+    let lastResearchContent = '';
+    let lastScriptContent = '';
+
+    // Error tracking state
+    let taskErrors = {
+      research: null,
+      script: null,
+      prerequisites: null,
+      html: null,
+      gamma: null,
+      metadata: null
+    };
+
+    // Request in progress tracking (prevent duplicate requests)
+    let requestsInProgress = {
+      research: false,
+      script: false,
+      prerequisites: false,
+      html: false,
+      gamma: false,
+      metadata: false
+    };
+
+    // HTML generation options
+    let generatePresentationEnabled = false;
+
+    // Load project on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProject();
+      // Check for hash in URL and switch to that tab
+      const hash = window.location.hash.substring(1);
+      if (hash && document.getElementById(hash + 'Tab')) {
+        switchTab(hash);
+      }
+    });
+
+    // Handle browser back/forward navigation
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.substring(1);
+      if (hash && document.getElementById(hash + 'Tab')) {
+        switchTab(hash);
+      } else if (!hash) {
+        // No hash, switch to default pipeline tab
+        switchTab('pipeline');
+      }
+    });
+
+    // Tab switching
+    function switchTab(tabName) {
+      // Check for unsaved changes before switching away from research or script tabs
+      const currentTab = document.querySelector('.tab-content.active');
+      if (currentTab) {
+        const currentTabName = currentTab.id.replace('Tab', '');
+
+        // If switching away from research tab with unsaved changes
+        if (currentTabName === 'research' && hasUnsavedResearch) {
+          if (!confirm('⚠️ You have unsaved changes in the Research editor.\n\nDo you want to leave without saving?')) {
+            return; // Cancel tab switch
+          }
+        }
+
+        // If switching away from script tab with unsaved changes
+        if (currentTabName === 'script' && hasUnsavedScript) {
+          if (!confirm('⚠️ You have unsaved changes in the Script editor.\n\nDo you want to leave without saving?')) {
+            return; // Cancel tab switch
+          }
+        }
+      }
+
+      // Update URL hash (prevents infinite loop by checking if hash is different)
+      if (window.location.hash !== '#' + tabName) {
+        window.location.hash = tabName;
+      }
+
+      // Update tab buttons
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      // Find the tab button for this tab name
+      const tabButtons = Array.from(document.querySelectorAll('.tab'));
+      const activeButton = tabButtons.find(btn => {
+        const onclick = btn.getAttribute('onclick');
+        return onclick && onclick.includes(`'${tabName}'`);
+      });
+      if (activeButton) {
+        activeButton.classList.add('active');
+      }
+
+      // Update tab content
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      const tabContent = document.getElementById(tabName + 'Tab');
+      if (tabContent) {
+        tabContent.classList.add('active');
+      }
+    }
+
+    // Load project data
+    async function loadProject() {
+      try {
+        const response = await fetch(`/api/projects/${projectId}`);
+        const data = await response.json();
+
+        if (data.success) {
+          projectData = data.project;
+          renderProject();
+        } else {
+          showToast('Error loading project', 'error');
+        }
+      } catch (error) {
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    function renderProject() {
+      // Update title (with null checks)
+      const projectTitle = document.getElementById('projectTitle');
+      if (projectTitle) {
+        projectTitle.textContent = projectData.title;
+      }
+
+      const projectBreadcrumb = document.getElementById('projectBreadcrumb');
+      if (projectBreadcrumb) {
+        projectBreadcrumb.textContent = projectData.title;
+      }
+
+      // Update header title
+      const headerTitle = document.getElementById('projectTitleHeader');
+      if (headerTitle) {
+        headerTitle.textContent = projectData.title;
+      }
+
+      // Render pipeline cards
+      renderPipeline();
+
+      // Load research if exists
+      if (projectData.research_content) {
+        const researchEditor = document.getElementById('researchEditor');
+        if (researchEditor) {
+          researchEditor.value = projectData.research_content;
+          lastResearchContent = projectData.research_content;
+          updatePreview('research');
+        }
+      }
+
+      // Load script if exists
+      if (projectData.script_content) {
+        const scriptEditor = document.getElementById('scriptEditor');
+        if (scriptEditor) {
+          scriptEditor.value = projectData.script_content;
+          lastScriptContent = projectData.script_content;
+          updatePreview('script');
+        }
+      }
+
+      // Load metadata if exists
+      if (projectData.metadata_content) {
+        renderMetadata(projectData.metadata_content);
+      }
+
+
+      // Load prerequisites
+      loadPrerequisites();
+
+      // Render files list
+      renderFilesList();
+
+      // Update extract button state
+      updatePrereqExtractButton();
+    }
+
+    function renderPipeline() {
+      const stage = projectData.stage || 'created';
+
+      // Helper functions to check dependencies
+      const hasResearch = () => projectData.research_content && projectData.research_content.trim().length > 0;
+      const hasScript = () => projectData.script_content && projectData.script_content.trim().length > 0;
+
+      const pipeline = [
+        {
+          title: '1. Research',
+          taskKey: 'research',
+          status: taskErrors.research ? 'error' :
+                  ['research', 'research_complete', 'script', 'script_complete', 'prerequisites_complete', 'html_complete', 'ready_to_film'].includes(stage) ? 'complete' : 'pending',
+          description: 'Generate comprehensive research from AI',
+          action: () => generateResearch(),
+          canExecute: true,
+          disabledReason: null
+        },
+        {
+          title: '2. Script',
+          taskKey: 'script',
+          status: taskErrors.script ? 'error' :
+                  ['script', 'script_complete', 'prerequisites_complete', 'html_complete', 'ready_to_film'].includes(stage) ? 'complete' : 'pending',
+          description: 'Generate timestamped video script',
+          action: () => generateScript(),
+          canExecute: hasResearch(),
+          disabledReason: !hasResearch() ? 'Generate research first before creating a script' : null
+        },
+        {
+          title: '3. Prerequisites',
+          taskKey: 'prerequisites',
+          status: taskErrors.prerequisites ? 'error' :
+                  ['prerequisites_complete', 'html_complete', 'ready_to_film'].includes(stage) ? 'complete' : 'pending',
+          description: 'Extract prerequisites from script using AI',
+          action: () => {
+            switchTab('prerequisites');
+            if (projectData.script_content && projectData.script_content.trim().length > 0) {
+              extractPrerequisites();
+            } else {
+              showToast('Generate script first before extracting prerequisites', 'error');
+            }
+          },
+          canExecute: hasScript(),
+          disabledReason: !hasScript() ? 'Generate script first before extracting prerequisites' : null
+        },
+        {
+          title: '4. Recording Guide',
+          taskKey: 'html',
+          status: taskErrors.html ? 'error' :
+                  ['html_complete', 'ready_to_film'].includes(stage) ? 'complete' : 'pending',
+          description: 'Generate sidebar for video recording',
+          action: () => generateHTML(),
+          canExecute: hasScript() && hasResearch(),
+          disabledReason: !hasScript() ? 'Generate script first before creating recording guide' :
+                         !hasResearch() ? 'Generate research first before creating recording guide' : null,
+          hasOptions: true  // Flag to show options
+        },
+        {
+          title: '5. Gamma Presentation',
+          taskKey: 'gamma',
+          status: taskErrors.gamma ? 'error' :
+                  projectData.gamma_url || projectData.gamma_presentation_metadata ? 'complete' : 'pending',
+          description: 'Generate AI presentation with Gamma',
+          action: () => generateGammaPresentation(),
+          canExecute: hasScript(),
+          disabledReason: !hasScript() ? 'Generate script first before creating Gamma presentation' : null
+        },
+        {
+          title: '6. Metadata',
+          taskKey: 'metadata',
+          status: taskErrors.metadata ? 'error' :
+                  stage === 'ready_to_film' ? 'complete' : 'pending',
+          description: 'Generate YouTube metadata (title, description, tags)',
+          action: () => generateMetadata(),
+          canExecute: hasScript(),
+          disabledReason: !hasScript() ? 'Generate script first before creating metadata' : null
+        }
+      ];
+
+      document.getElementById('pipelineGrid').innerHTML = pipeline.map(card => `
+        <div class="pipeline-card">
+          <div class="pipeline-card-header">
+            <span class="pipeline-card-title">${card.title}</span>
+            <span class="status-badge ${card.status}">${card.status}</span>
+          </div>
+          <div class="pipeline-card-content">${card.description}</div>
+          ${card.status === 'error' && taskErrors[card.taskKey] ? `
+            <div style="background: rgba(255, 50, 100, 0.1); border: 1px solid rgba(255, 50, 100, 0.3); border-radius: var(--radius-sm); padding: 0.75rem; margin-bottom: 1rem; font-size: 0.875rem;">
+              <div style="color: #ff3264; font-weight: 600; margin-bottom: 0.25rem;">Error:</div>
+              <div style="color: var(--text-secondary);">${taskErrors[card.taskKey].message}</div>
+              <div style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.25rem;">Failed at ${taskErrors[card.taskKey].time}</div>
+            </div>
+          ` : ''}
+          <button
+            class="btn ${card.status === 'error' ? 'btn-warning' : 'btn-primary'} btn-block"
+            onclick="pipelineActions[${pipeline.indexOf(card)}]()"
+            ${(!card.canExecute || requestsInProgress[card.taskKey]) ? 'disabled' : ''}
+            ${card.disabledReason ? `title="${card.disabledReason}"` : ''}
+            style="${(!card.canExecute || requestsInProgress[card.taskKey]) ? 'opacity: 0.5; cursor: not-allowed;' : ''}">
+            ${requestsInProgress[card.taskKey] ? '⏳ Processing...' :
+              card.status === 'error' ? '🔄 Retry' :
+              card.status === 'complete' ? 'Regenerate' : 'Generate'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Store actions for onclick
+    const pipelineActions = [
+      () => generateResearch(),
+      () => generateScript(),
+      () => {
+        switchTab('prerequisites');
+        if (projectData.script_content && projectData.script_content.trim().length > 0) {
+          extractPrerequisites();
+        } else {
+          showToast('Generate script first before extracting prerequisites', 'error');
+        }
+      },
+      () => {
+        // Check if HTML files exist (regeneration scenario)
+        if (projectData.files && projectData.files.sidebar_html) {
+          regenerateHTML();
+        } else {
+          generateHTML();
+        }
+      },
+      () => generateGammaPresentation(),
+      () => generateMetadata()
+    ];
+
+    // Pipeline actions
+    // Keyword selection state
+    let selectedKeywords = [];
+
+    function showKeywordModal() {
+      const modal = document.getElementById('keywordModal');
+      const keywordList = document.getElementById('keywordSelectionList');
+      const keywords = projectData.keywords || [];
+
+      // Reset selection
+      selectedKeywords = [];
+      updateKeywordCount();
+
+      // Populate keyword checkboxes
+      keywordList.innerHTML = keywords.map((keyword, index) => `
+        <label style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg-secondary); border-radius: 4px; cursor: pointer; transition: all 0.2s; font-size: 0.875rem;">
+          <input type="checkbox" id="keyword_${index}" value="${keyword}"
+                 onchange="toggleKeyword('${keyword.replace(/'/g, "\\'")}')"
+                 style="width: 16px; height: 16px; cursor: pointer; flex-shrink: 0;">
+          <span style="flex: 1; color: var(--text-primary); line-height: 1.3;">${keyword}</span>
+        </label>
+      `).join('');
+
+      modal.classList.add('active');
+    }
+
+    function closeKeywordModal() {
+      document.getElementById('keywordModal').classList.remove('active');
+    }
+
+    function toggleKeyword(keyword) {
+      const index = selectedKeywords.indexOf(keyword);
+      if (index > -1) {
+        selectedKeywords.splice(index, 1);
+      } else {
+        if (selectedKeywords.length < 3) {
+          selectedKeywords.push(keyword);
+        } else {
+          // Deselect the checkbox
+          const checkboxes = document.querySelectorAll('#keywordSelectionList input[type="checkbox"]');
+          checkboxes.forEach(cb => {
+            if (cb.value === keyword) cb.checked = false;
+          });
+          showToast('Maximum 3 keywords can be selected', 'warning');
+          return;
+        }
+      }
+      updateKeywordCount();
+    }
+
+    function updateKeywordCount() {
+      document.getElementById('selectedKeywordCount').textContent = selectedKeywords.length;
+      document.getElementById('startResearchBtn').disabled = selectedKeywords.length === 0;
+    }
+
+    function generateResearch() {
+      // Show keyword selection modal
+      showKeywordModal();
+    }
+
+    async function startResearchWithKeywords() {
+      // Close modal
+      closeKeywordModal();
+
+      // Prevent duplicate requests
+      if (requestsInProgress.research) {
+        showToast('Research generation already in progress', 'error');
+        return;
+      }
+
+      requestsInProgress.research = true;
+      taskErrors.research = null;  // Clear any previous error
+      renderPipeline();  // Re-render to show "Processing..." button
+
+      showLoading('Generating research...');
+
+      // Show progress UI
+      document.getElementById('researchProgressContainer').style.display = 'block';
+      updateResearchProgress(0, 'Starting research workflow...');
+
+      let eventSource = null;
+
+      try {
+        // Step 1: Start research task with selected keywords
+        const startResponse = await fetch(`/api/projects/${projectId}/research/stream`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            keywords: selectedKeywords,  // Use selected keywords instead of all keywords
+            additional_context: ''
+          })
+        });
+
+        const startData = await startResponse.json();
+
+        if (!startData.success) {
+          throw new Error(startData.error || 'Failed to start research generation');
+        }
+
+        const taskId = startData.task_id;
+        console.log(`[Research SSE] Task started: ${taskId}`);
+
+        // Step 2: Connect to SSE progress stream
+        eventSource = new EventSource(`/api/projects/${projectId}/research/progress/${taskId}`);
+
+        eventSource.onmessage = (event) => {
+          try {
+            const update = JSON.parse(event.data);
+
+            if (update.type === 'progress') {
+              // Update progress UI
+              updateResearchProgress(update.progress, update.message);
+              console.log(`[Research SSE] ${update.progress}% - ${update.message}`);
+
+            } else if (update.type === 'complete') {
+              eventSource.close();
+              hideLoading();
+              document.getElementById('researchProgressContainer').style.display = 'none';
+              requestsInProgress.research = false;
+
+              if (update.success) {
+                showToast('Research generated successfully!', 'success');
+                loadProject();
+              } else {
+                taskErrors.research = {
+                  message: 'Research generation failed',
+                  time: new Date().toLocaleTimeString()
+                };
+                renderPipeline();
+                showToast('Error: Research generation failed', 'error');
+              }
+
+            } else if (update.type === 'error') {
+              eventSource.close();
+              hideLoading();
+              document.getElementById('researchProgressContainer').style.display = 'none';
+              requestsInProgress.research = false;
+
+              taskErrors.research = {
+                message: update.error || 'Research generation failed',
+                time: new Date().toLocaleTimeString()
+              };
+              renderPipeline();
+              showToast('Error: ' + update.error, 'error');
+            }
+          } catch (err) {
+            console.error('[Research SSE] Error parsing event:', err);
+          }
+        };
+
+        eventSource.onerror = (error) => {
+          console.error('[Research SSE] Connection error:', error);
+          eventSource.close();
+          hideLoading();
+          document.getElementById('researchProgressContainer').style.display = 'none';
+          requestsInProgress.research = false;
+
+          taskErrors.research = {
+            message: 'Connection lost. Research may still be processing in the background.',
+            time: new Date().toLocaleTimeString()
+          };
+          renderPipeline();
+          showToast('Connection lost. Please refresh the page to check if research completed.', 'error');
+        };
+
+      } catch (error) {
+        if (eventSource) {
+          eventSource.close();
+        }
+        hideLoading();
+        document.getElementById('researchProgressContainer').style.display = 'none';
+        requestsInProgress.research = false;
+
+        taskErrors.research = {
+          message: error.message || 'Network error',
+          time: new Date().toLocaleTimeString()
+        };
+        renderPipeline();
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    // Helper function to update research progress UI
+    function updateResearchProgress(progress, message) {
+      document.getElementById('researchProgressPercent').textContent = `${progress}%`;
+      document.getElementById('researchProgressBar').style.width = `${progress}%`;
+      document.getElementById('researchProgressMessage').textContent = message;
+    }
+
+    async function generateScript() {
+      // Validate dependency: research must exist
+      if (!projectData.research_content || projectData.research_content.trim().length === 0) {
+        showToast('Generate research first before creating a script', 'error');
+        return;
+      }
+
+      // Prevent duplicate requests
+      if (requestsInProgress.script) {
+        showToast('Script generation already in progress', 'error');
+        return;
+      }
+
+      requestsInProgress.script = true;
+      taskErrors.script = null;
+      renderPipeline();
+
+      showLoading('Generating script...');
+
+      // Show progress UI
+      document.getElementById('researchProgressContainer').style.display = 'block';
+      updateResearchProgress(0, 'Starting script generation...');
+
+      let eventSource = null;
+
+      try {
+        // Step 1: Start script generation task
+        const startResponse = await fetch(`/api/projects/${projectId}/script/stream`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            video_type: projectData.video_type,
+            duration: '15-20 minutes',
+            negative_prompts: []
+          })
+        });
+
+        const startData = await startResponse.json();
+
+        if (!startData.success) {
+          throw new Error(startData.error || 'Failed to start script generation');
+        }
+
+        const taskId = startData.task_id;
+        console.log(`[Script SSE] Task started: ${taskId}`);
+
+        // Step 2: Connect to SSE progress stream
+        eventSource = new EventSource(`/api/projects/${projectId}/script/progress/${taskId}`);
+
+        eventSource.onmessage = (event) => {
+          try {
+            const update = JSON.parse(event.data);
+
+            if (update.type === 'progress') {
+              // Update progress UI
+              updateResearchProgress(update.progress, update.message);
+              console.log(`[Script SSE] ${update.progress}% - ${update.message}`);
+
+            } else if (update.type === 'complete') {
+              eventSource.close();
+              hideLoading();
+              document.getElementById('researchProgressContainer').style.display = 'none';
+              requestsInProgress.script = false;
+
+              if (update.success) {
+                showToast('Script generated successfully!', 'success');
+                loadProject();
+              } else {
+                taskErrors.script = {
+                  message: 'Script generation failed',
+                  time: new Date().toLocaleTimeString()
+                };
+                renderPipeline();
+                showToast('Error: Script generation failed', 'error');
+              }
+
+            } else if (update.type === 'error') {
+              eventSource.close();
+              hideLoading();
+              document.getElementById('researchProgressContainer').style.display = 'none';
+              requestsInProgress.script = false;
+
+              taskErrors.script = {
+                message: update.error || 'Script generation failed',
+                time: new Date().toLocaleTimeString()
+              };
+              renderPipeline();
+              showToast('Error: ' + update.error, 'error');
+            }
+          } catch (err) {
+            console.error('[Script SSE] Error parsing event:', err);
+          }
+        };
+
+        eventSource.onerror = (error) => {
+          console.error('[Script SSE] Connection error:', error);
+          eventSource.close();
+          hideLoading();
+          document.getElementById('researchProgressContainer').style.display = 'none';
+          requestsInProgress.script = false;
+
+          taskErrors.script = {
+            message: 'Connection lost. Script may still be processing in the background.',
+            time: new Date().toLocaleTimeString()
+          };
+          renderPipeline();
+          showToast('Connection lost. Please refresh the page to check if script completed.', 'error');
+        };
+
+      } catch (error) {
+        if (eventSource) {
+          eventSource.close();
+        }
+        hideLoading();
+        document.getElementById('researchProgressContainer').style.display = 'none';
+        requestsInProgress.script = false;
+
+        taskErrors.script = {
+          message: error.message || 'Network error',
+          time: new Date().toLocaleTimeString()
+        };
+        renderPipeline();
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    // Progress polling for HTML generation
+    let progressPollInterval = null;
+    let gammaPollInterval = null;
+
+    async function pollHTMLProgress() {
+      try {
+        const response = await fetch(`/api/projects/${projectId}/html/progress`);
+        if (response.ok) {
+          const progress = await response.json();
+
+          if (progress.status === 'in_progress') {
+            // Update loading overlay with detailed progress
+            const percentage = progress.progress_percent || 0;
+            const currentStep = progress.current_step || 'Processing...';
+            const substeps = progress.substeps || [];
+
+            // Update loading message with progress
+            const loadingEl = document.querySelector('.loading-overlay .loading-text');
+            if (loadingEl) {
+              loadingEl.innerHTML = `
+                <div style="margin-bottom: 1rem">${currentStep}</div>
+                <div class="progress-bar-container" style="max-width: 400px; margin: 1rem auto;">
+                  <div class="progress-bar" style="width: ${percentage}%"></div>
+                </div>
+                <div style="font-size: 0.875rem; opacity: 0.8; margin-top: 0.5rem">${percentage}% complete (${progress.completed_steps}/${progress.total_steps} steps)</div>
+                ${substeps.length > 0 ? `<div style="font-size: 0.75rem; margin-top: 1rem; opacity: 0.6; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto;">${substeps.map(s => `└─ ${s}`).join('<br>')}</div>` : ''}
+              `;
+            }
+
+            // Log to console
+            console.log(`[HTML Progress] ${percentage}% - ${currentStep}`);
+            if (substeps.length > 0) {
+              substeps.forEach(s => console.log(`  └─ ${s}`));
+            }
+          } else if (progress.status === 'completed' || progress.status === 'idle') {
+            // Generation completed - show 100% completion
+            const loadingEl = document.querySelector('.loading-overlay .loading-text');
+            if (loadingEl && progress.status === 'completed') {
+              loadingEl.innerHTML = `
+                <div style="margin-bottom: 1rem">✅ Recording Guide Generated Successfully!</div>
+                <div class="progress-bar-container" style="max-width: 400px; margin: 1rem auto;">
+                  <div class="progress-bar" style="width: 100%"></div>
+                </div>
+                <div style="font-size: 0.875rem; opacity: 0.8; margin-top: 0.5rem">100% complete</div>
+              `;
+            }
+            console.log('[HTML Progress] Generation completed');
+          }
+        }
+      } catch (error) {
+        // Silently fail - don't interrupt the main generation process
+        console.log('[HTML Progress] Polling failed (expected during completion)');
+      }
+    }
+
+    async function pollGammaProgress() {
+      try {
+        const response = await fetch(`/api/projects/${projectId}/gamma/progress`);
+        if (response.ok) {
+          const progress = await response.json();
+
+          if (progress.stage && progress.stage !== 'idle') {
+            // Update loading overlay with detailed progress
+            const percentage = progress.progress || 0;
+            const message = progress.message || 'Processing...';
+            const stage = progress.stage || '';
+
+            // Stage-specific messages
+            const stageLabels = {
+              'planning': '📋 Planning',
+              'generating': '🎨 Generating',
+              'polling': '⏳ Processing',
+              'downloading': '📥 Downloading',
+              'completed': '✅ Complete'
+            };
+
+            const stageLabel = stageLabels[stage] || stage;
+
+            // Update loading message with progress
+            const loadingEl = document.querySelector('.loading-overlay .loading-text');
+            if (loadingEl) {
+              loadingEl.innerHTML = `
+                <div style="margin-bottom: 1rem">${stageLabel}: ${message}</div>
+                <div class="progress-bar-container" style="max-width: 400px; margin: 1rem auto;">
+                  <div class="progress-bar" style="width: ${percentage}%"></div>
+                </div>
+                <div style="font-size: 0.875rem; opacity: 0.8; margin-top: 0.5rem">${percentage}% complete</div>
+              `;
+            }
+
+            // Log to console
+            console.log(`[Gamma Progress] ${percentage}% - ${stageLabel}: ${message}`);
+          }
+        }
+      } catch (error) {
+        // Silently fail - don't interrupt the main generation process
+        console.log('[Gamma Progress] Polling failed (expected during completion)');
+      }
+    }
+
+    async function generateHTML(isRegeneration = false) {
+      // Validate dependencies: both research and script must exist
+      if (!projectData.research_content || projectData.research_content.trim().length === 0) {
+        showToast('Generate research first before creating HTML files', 'error');
+        return;
+      }
+
+      if (!projectData.script_content || projectData.script_content.trim().length === 0) {
+        showToast('Generate script first before creating HTML files', 'error');
+        return;
+      }
+
+      // Prevent duplicate requests
+      if (requestsInProgress.html) {
+        showToast('HTML generation already in progress', 'error');
+        return;
+      }
+
+      requestsInProgress.html = true;
+      taskErrors.html = null;
+      renderPipeline();
+
+      showLoading(isRegeneration ? 'Deleting old files and regenerating...' : '🧠 AI-First HTML Generation - Analyzing script...');
+
+      console.log(`%c[HTML Generation] Starting AI-First HTML ${isRegeneration ? 'regeneration' : 'generation'}...`, 'color: #00d4ff; font-weight: bold;');
+      console.log(`[HTML Generation] Project ID: ${projectId}`);
+      console.log(`[HTML Generation] Project Title: ${projectData.title}`);
+      if (isRegeneration) {
+        console.log(`[HTML Generation] Mode: Regeneration (will delete existing files first)`);
+      }
+      console.log(`[HTML Generation] Using AI-powered chunked generation with progress tracking...`);
+      console.log(`[HTML Generation] Sending request to server...`);
+
+      // Start progress polling (every 500ms)
+      progressPollInterval = setInterval(pollHTMLProgress, 500);
+
+      try {
+        const startTime = Date.now();
+        const response = await fetch(`/api/projects/${projectId}/html`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            delete_existing: isRegeneration
+          })
+        });
+
+        // Stop progress polling
+        clearInterval(progressPollInterval);
+        progressPollInterval = null;
+
+        const data = await response.json();
+        const duration = ((Date.now() - startTime) / 1000).toFixed(2);
+
+        hideLoading();
+        requestsInProgress.html = false;
+
+        if (data.success) {
+          console.log(`%c[HTML Generation] SUCCESS!`, 'color: #4CAF50; font-weight: bold;');
+          console.log(`[HTML Generation] Duration: ${duration}s`);
+          console.log(`[HTML Generation] Generation Plan:`);
+          if (data.plan) {
+            console.log(`  - Video Type: ${data.plan.video_type}`);
+            console.log(`  - Sidebar: ${data.plan.needs_sidebar ? 'Generated' : 'Skipped'}`);
+            console.log(`  - Presentation: ${data.plan.needs_presentation ? 'Generated' : 'Skipped'}`);
+            if (data.plan.sidebar_plan) {
+              console.log(`  - Sidebar Chunks: ${data.plan.sidebar_plan.chunks?.length || 0}`);
+              console.log(`  - Popups: ${data.plan.sidebar_plan.popups?.length || 0}`);
+            }
+            if (data.plan.presentation_plan) {
+              console.log(`  - Presentation Slides: ${data.plan.presentation_plan.total_slides || 0}`);
+              console.log(`  - Slide Chunks: ${data.plan.presentation_plan.chunks?.length || 0}`);
+            }
+          }
+          console.log(`[HTML Generation] Files created:`);
+          if (data.sidebar_path) console.log(`  ✓ sidebar.html: ${data.sidebar_path}`);
+          console.log(`[HTML Generation] Check the Files tab to view generated HTML`);
+          showToast('✨ AI-powered HTML files generated successfully!', 'success');
+          await loadProject();
+        } else {
+          console.error(`%c[HTML Generation] FAILED`, 'color: #ff3264; font-weight: bold;');
+          console.error(`[HTML Generation] Duration: ${duration}s`);
+          console.error(`[HTML Generation] Error: ${data.error || 'Unknown error'}`);
+          if (data.details) {
+            console.error(`[HTML Generation] Details:`, data.details);
+          }
+          console.log(`[HTML Generation] Check terminal/console output for detailed error logs`);
+
+          taskErrors.html = {
+            message: data.error || 'HTML generation failed',
+            time: new Date().toLocaleTimeString()
+          };
+          renderPipeline();
+          showToast('Error: ' + data.error, 'error');
+        }
+      } catch (error) {
+        // Stop progress polling
+        clearInterval(progressPollInterval);
+        progressPollInterval = null;
+
+        console.error(`%c[HTML Generation] REQUEST FAILED`, 'color: #ff3264; font-weight: bold;');
+        console.error(`[HTML Generation] Network/Connection Error: ${error.message}`);
+        console.error(`[HTML Generation] Stack trace:`, error);
+
+        hideLoading();
+        requestsInProgress.html = false;
+        taskErrors.html = {
+          message: error.message || 'Network error',
+          time: new Date().toLocaleTimeString()
+        };
+        renderPipeline();
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    function regenerateHTML() {
+      showConfirmModal({
+        title: 'Regenerate Recording Guide?',
+        message: 'This will delete the existing sidebar.html and generate a new recording guide using AI.',
+        details: 'Your current sidebar will be lost. The new generation will use the latest script content.',
+        icon: '⚠️',
+        iconClass: 'warning',
+        actionText: '🔄 Delete & Regenerate',
+        actionClass: 'btn-warning',
+        onConfirm: async () => {
+          console.log('%c[Sidebar Regeneration] User confirmed - deleting and regenerating recording guide', 'color: #ff9800; font-weight: bold;');
+
+          // Call generateHTML which will handle both deletion and generation
+          await generateHTML(true);  // Pass true to indicate it's a regeneration
+        }
+      });
+    }
+
+    function showPresentationLengthModal() {
+      showConfirmModal({
+        title: 'Choose Presentation Length',
+        message: 'Select the desired length for your Gamma AI presentation:',
+        details: `
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem;">
+            <button onclick="executePresentationGeneration('quick'); hideConfirmModal();"
+                    class="presentation-length-btn"
+                    style="background: var(--bg-secondary); border: 2px solid #FF6B6B; border-radius: var(--radius-md); padding: 0.75rem; text-align: left; cursor: pointer; transition: all 0.2s; width: 100%;"
+                    onmouseover="this.style.background='rgba(255, 107, 107, 0.1)'"
+                    onmouseout="this.style.background='var(--bg-secondary)'">
+              <div style="font-weight: 600; font-size: 0.9375rem; color: #FF6B6B; margin-bottom: 0.125rem;">⚡ Quick (10-15 slides)</div>
+              <div style="font-size: 0.8125rem; color: var(--text-secondary);">Target: 5-10 minutes</div>
+            </button>
+
+            <button onclick="executePresentationGeneration('short'); hideConfirmModal();"
+                    class="presentation-length-btn"
+                    style="background: var(--bg-secondary); border: 2px solid var(--accent-cyan); border-radius: var(--radius-md); padding: 0.75rem; text-align: left; cursor: pointer; transition: all 0.2s; width: 100%;"
+                    onmouseover="this.style.background='rgba(0, 212, 255, 0.1)'"
+                    onmouseout="this.style.background='var(--bg-secondary)'">
+              <div style="font-weight: 600; font-size: 0.9375rem; color: var(--accent-cyan); margin-bottom: 0.125rem;">📋 Short (15-25 slides)</div>
+              <div style="font-size: 0.8125rem; color: var(--text-secondary);">Target: 10-15 minutes</div>
+            </button>
+
+            <button onclick="executePresentationGeneration('standard'); hideConfirmModal();"
+                    class="presentation-length-btn"
+                    style="background: var(--bg-secondary); border: 2px solid #00FF95; border-radius: var(--radius-md); padding: 0.75rem; text-align: left; cursor: pointer; transition: all 0.2s; width: 100%;"
+                    onmouseover="this.style.background='rgba(0, 255, 149, 0.1)'; this.style.borderColor='#00FF95';"
+                    onmouseout="this.style.background='var(--bg-secondary)'; this.style.borderColor='#00FF95';">
+              <div style="font-weight: 600; font-size: 0.9375rem; color: #00FF95; margin-bottom: 0.125rem;">📊 Standard (25-40 slides)</div>
+              <div style="font-size: 0.8125rem; color: var(--text-secondary);">Target: 15-25 minutes</div>
+            </button>
+
+            <button onclick="executePresentationGeneration('comprehensive'); hideConfirmModal();"
+                    class="presentation-length-btn"
+                    style="background: var(--bg-secondary); border: 2px solid var(--accent-purple); border-radius: var(--radius-md); padding: 0.75rem; text-align: left; cursor: pointer; transition: all 0.2s; width: 100%;"
+                    onmouseover="this.style.background='rgba(147, 51, 234, 0.1)'"
+                    onmouseout="this.style.background='var(--bg-secondary)'">
+              <div style="font-weight: 600; font-size: 0.9375rem; color: var(--accent-purple); margin-bottom: 0.125rem;">📚 Comprehensive (40-60 slides)</div>
+              <div style="font-size: 0.8125rem; color: var(--text-secondary);">Target: 25-40 minutes</div>
+            </button>
+
+            <button onclick="executePresentationGeneration('ultra'); hideConfirmModal();"
+                    class="presentation-length-btn"
+                    style="background: var(--bg-secondary); border: 2px solid #FFD700; border-radius: var(--radius-md); padding: 0.75rem; text-align: left; cursor: pointer; transition: all 0.2s; width: 100%;"
+                    onmouseover="this.style.background='rgba(255, 215, 0, 0.1)'"
+                    onmouseout="this.style.background='var(--bg-secondary)'">
+              <div style="font-weight: 600; font-size: 0.9375rem; color: #FFD700; margin-bottom: 0.125rem;">🌟 Ultra Large (60-75 slides)</div>
+              <div style="font-size: 0.8125rem; color: var(--text-secondary);">Target: 40+ minutes</div>
+            </button>
+          </div>
+        `,
+        icon: '🎨',
+        iconClass: 'info',
+        showActionButton: false,  // Hide default action button since we have custom buttons
+        cancelText: 'Cancel'
+      });
+    }
+
+    async function generateGammaPresentation() {
+      // Validate dependency: script must exist
+      if (!projectData.script_content || projectData.script_content.trim().length === 0) {
+        showToast('Generate script first before creating Gamma presentation', 'error');
+        return;
+      }
+
+      // Prevent duplicate requests
+      if (requestsInProgress.gamma) {
+        showToast('Gamma presentation generation already in progress', 'error');
+        return;
+      }
+
+      // Show presentation length selection modal
+      showPresentationLengthModal();
+    }
+
+    async function executePresentationGeneration(presentationLength) {
+      requestsInProgress.gamma = true;
+      taskErrors.gamma = null;
+      renderPipeline();
+
+      showLoading(`Generating ${presentationLength.toUpperCase()} Gamma AI presentation...`);
+
+      // Start progress polling (every 500ms)
+      gammaPollInterval = setInterval(pollGammaProgress, 500);
+
+      try {
+        const response = await fetch(`/api/projects/${projectId}/gamma`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ presentation_length: presentationLength })
+        });
+
+        // Stop progress polling
+        clearInterval(gammaPollInterval);
+        gammaPollInterval = null;
+
+        const data = await response.json();
+        hideLoading();
+        requestsInProgress.gamma = false;
+
+        if (data.success) {
+          let message = 'Gamma presentation generated successfully!';
+          if (data.gamma_url) {
+            message += ` <a href="${data.gamma_url}" target="_blank" style="color: var(--accent-cyan); text-decoration: underline;">View in Gamma</a>`;
+          }
+          showToast(message, 'success');
+          await loadProject();
+        } else {
+          taskErrors.gamma = {
+            message: data.error || 'Gamma presentation generation failed',
+            time: new Date().toLocaleTimeString()
+          };
+          renderPipeline();
+          showToast('Error: ' + data.error, 'error');
+        }
+      } catch (error) {
+        // Stop progress polling
+        clearInterval(gammaPollInterval);
+        gammaPollInterval = null;
+
+        hideLoading();
+        requestsInProgress.gamma = false;
+        taskErrors.gamma = {
+          message: error.message || 'Network error',
+          time: new Date().toLocaleTimeString()
+        };
+        renderPipeline();
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    // Delete Gamma Presentation
+    async function deleteGammaPresentation() {
+      if (!confirm('Are you sure you want to delete the Gamma AI presentation? This will remove the presentation files but not the Gamma URL.')) {
+        return;
+      }
+
+      showLoading('Deleting Gamma presentation...');
+
+      try {
+        const response = await fetch(`/api/projects/${projectId}/gamma`, {
+          method: 'DELETE'
+        });
+
+        const data = await response.json();
+        hideLoading();
+
+        if (data.success) {
+          showToast('Gamma presentation deleted successfully', 'success');
+          await loadProject();
+        } else {
+          showToast('Error: ' + (data.error || 'Failed to delete presentation'), 'error');
+        }
+      } catch (error) {
+        hideLoading();
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    // Refresh Gamma Files
+    async function refreshGammaFiles() {
+      const gammaUrl = projectData.gamma_url;
+
+      if (!gammaUrl) {
+        showToast('No Gamma presentation found to refresh', 'error');
+        return;
+      }
+
+      showLoading('Refreshing Gamma presentation files...');
+
+      try {
+        const response = await fetch(`/api/projects/${projectId}/gamma/refresh`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gamma_url: gammaUrl })
+        });
+
+        const data = await response.json();
+        hideLoading();
+
+        if (data.success) {
+          showToast('Files refreshed successfully!', 'success');
+          await loadProject();
+        } else {
+          showToast('Error: ' + (data.error || 'Failed to refresh files'), 'error');
+        }
+      } catch (error) {
+        hideLoading();
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    async function generateMetadata() {
+      // Validate dependency: script must exist
+      if (!projectData.script_content || projectData.script_content.trim().length === 0) {
+        showToast('Generate script first before creating metadata', 'error');
+        return;
+      }
+
+      // Prevent duplicate requests
+      if (requestsInProgress.metadata) {
+        showToast('Metadata generation already in progress', 'error');
+        return;
+      }
+
+      requestsInProgress.metadata = true;
+      taskErrors.metadata = null;
+      renderPipeline();
+
+      showLoading('Generating YouTube metadata...');
+
+      try {
+        const response = await fetch(`/api/projects/${projectId}/metadata`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+
+        const data = await response.json();
+        hideLoading();
+        requestsInProgress.metadata = false;
+
+        if (data.success) {
+          showToast('Metadata generated successfully!', 'success');
+          await loadProject();
+        } else {
+          taskErrors.metadata = {
+            message: data.error || 'Metadata generation failed',
+            time: new Date().toLocaleTimeString()
+          };
+          renderPipeline();
+          showToast('Error: ' + data.error, 'error');
+        }
+      } catch (error) {
+        hideLoading();
+        requestsInProgress.metadata = false;
+        taskErrors.metadata = {
+          message: error.message || 'Network error',
+          time: new Date().toLocaleTimeString()
+        };
+        renderPipeline();
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    // Editor functions
+    document.getElementById('researchEditor')?.addEventListener('input', () => {
+      updatePreview('research');
+      markResearchAsUnsaved();
+    });
+    document.getElementById('scriptEditor')?.addEventListener('input', () => {
+      updatePreview('script');
+      markScriptAsUnsaved();
+    });
+
+    function markResearchAsUnsaved() {
+      const currentContent = document.getElementById('researchEditor').value;
+      if (currentContent !== lastResearchContent) {
+        hasUnsavedResearch = true;
+        updateSaveStatus('research', 'unsaved');
+
+        // Clear existing timer and schedule auto-save
+        if (researchAutoSaveTimer) {
+          clearTimeout(researchAutoSaveTimer);
+        }
+        researchAutoSaveTimer = setTimeout(() => {
+          autoSaveResearch();
+        }, 30000); // 30 seconds
+      }
+    }
+
+    function markScriptAsUnsaved() {
+      const currentContent = document.getElementById('scriptEditor').value;
+      if (currentContent !== lastScriptContent) {
+        hasUnsavedScript = true;
+        updateSaveStatus('script', 'unsaved');
+
+        // Clear existing timer and schedule auto-save
+        if (scriptAutoSaveTimer) {
+          clearTimeout(scriptAutoSaveTimer);
+        }
+        scriptAutoSaveTimer = setTimeout(() => {
+          autoSaveScript();
+        }, 30000); // 30 seconds
+      }
+    }
+
+    function updateSaveStatus(type, status) {
+      const statusElement = document.getElementById(type + 'SaveStatus');
+      if (!statusElement) return;
+
+      // Remove all status classes
+      statusElement.classList.remove('saving', 'saved', 'error');
+
+      switch (status) {
+        case 'saving':
+          statusElement.classList.add('saving');
+          statusElement.textContent = 'Saving...';
+          break;
+        case 'saved':
+          statusElement.classList.add('saved');
+          statusElement.textContent = 'All changes saved';
+          // Hide after 3 seconds
+          setTimeout(() => {
+            if (statusElement.textContent === 'All changes saved') {
+              statusElement.textContent = '';
+              statusElement.classList.remove('saved');
+            }
+          }, 3000);
+          break;
+        case 'error':
+          statusElement.classList.add('error');
+          statusElement.textContent = 'Error saving';
+          break;
+        case 'unsaved':
+          statusElement.textContent = '';
+          break;
+      }
+    }
+
+    async function autoSaveResearch() {
+      if (!hasUnsavedResearch) return;
+
+      updateSaveStatus('research', 'saving');
+      const content = document.getElementById('researchEditor').value;
+
+      try {
+        const response = await fetch(`/api/projects/${projectId}/research`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          hasUnsavedResearch = false;
+          lastResearchContent = content;
+          updateSaveStatus('research', 'saved');
+        } else {
+          updateSaveStatus('research', 'error');
+        }
+      } catch (error) {
+        updateSaveStatus('research', 'error');
+      }
+    }
+
+    async function autoSaveScript() {
+      if (!hasUnsavedScript) return;
+
+      updateSaveStatus('script', 'saving');
+      const content = document.getElementById('scriptEditor').value;
+
+      try {
+        const response = await fetch(`/api/projects/${projectId}/script`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          hasUnsavedScript = false;
+          lastScriptContent = content;
+          updateSaveStatus('script', 'saved');
+        } else {
+          updateSaveStatus('script', 'error');
+        }
+      } catch (error) {
+        updateSaveStatus('script', 'error');
+      }
+    }
+
+    function updatePreview(type) {
+      const editor = document.getElementById(type + 'Editor');
+      const preview = document.getElementById(type + 'Preview');
+
+      if (editor && preview) {
+        // Simple markdown-to-HTML conversion
+        let html = editor.value
+          .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+          .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+          .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>')
+          .replace(/\n\n/g, '</p><p>')
+          .replace(/\n/g, '<br>');
+
+        preview.innerHTML = '<p>' + html + '</p>';
+      }
+    }
+
+    async function saveResearch() {
+      // Clear auto-save timer since we're manually saving
+      if (researchAutoSaveTimer) {
+        clearTimeout(researchAutoSaveTimer);
+      }
+
+      updateSaveStatus('research', 'saving');
+      const content = document.getElementById('researchEditor').value;
+
+      try {
+        const response = await fetch(`/api/projects/${projectId}/research`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          hasUnsavedResearch = false;
+          lastResearchContent = content;
+          updateSaveStatus('research', 'saved');
+          showToast('Research saved!', 'success');
+        } else {
+          updateSaveStatus('research', 'error');
+          showToast('Error saving research', 'error');
+        }
+      } catch (error) {
+        updateSaveStatus('research', 'error');
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    async function saveScript() {
+      // Clear auto-save timer since we're manually saving
+      if (scriptAutoSaveTimer) {
+        clearTimeout(scriptAutoSaveTimer);
+      }
+
+      updateSaveStatus('script', 'saving');
+      const content = document.getElementById('scriptEditor').value;
+
+      try {
+        const response = await fetch(`/api/projects/${projectId}/script`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          hasUnsavedScript = false;
+          lastScriptContent = content;
+          updateSaveStatus('script', 'saved');
+          showToast('Script saved!', 'success');
+        } else {
+          updateSaveStatus('script', 'error');
+          showToast('Error saving script', 'error');
+        }
+      } catch (error) {
+        updateSaveStatus('script', 'error');
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    function regenerateResearch() {
+      showConfirmModal({
+        title: 'Regenerate Research?',
+        message: 'This will overwrite your existing research content with new AI-generated research.',
+        details: 'Your current research will be lost. Consider saving a copy if you want to keep it.',
+        icon: '⚠️',
+        iconClass: 'warning',
+        actionText: 'Regenerate',
+        actionClass: 'btn-warning',
+        onConfirm: () => {
+          generateResearch();
+        }
+      });
+    }
+
+    function regenerateScript() {
+      showConfirmModal({
+        title: 'Regenerate Script?',
+        message: 'This will overwrite your existing script content with a new AI-generated script.',
+        details: 'Your current script will be lost. Consider saving a copy if you want to keep it.',
+        icon: '⚠️',
+        iconClass: 'warning',
+        actionText: 'Regenerate',
+        actionClass: 'btn-warning',
+        onConfirm: () => {
+          generateScript();
+        }
+      });
+    }
+
+    // Metadata rendering
+    function renderMetadata(metadata) {
+      const display = document.getElementById('metadataDisplay');
+
+      display.innerHTML = `
+        <div class="metadata-section">
+          <h3>Title</h3>
+          <p>${metadata.title || 'Not generated'}</p>
+        </div>
+
+        <div class="metadata-section">
+          <h3>Description</h3>
+          <pre style="white-space: pre-wrap; color: var(--text-secondary);">${metadata.description || 'Not generated'}</pre>
+        </div>
+
+        <div class="metadata-section">
+          <h3>Tags</h3>
+          <div class="metadata-tags">
+            ${(metadata.tags || []).map(tag => `<span class="tag">${tag}</span>`).join('')}
+          </div>
+        </div>
+
+        ${metadata.thumbnail_text_suggestions ? `
+          <div class="metadata-section">
+            <h3>Thumbnail Suggestions</h3>
+            <div class="metadata-tags">
+              ${metadata.thumbnail_text_suggestions.map(text => `<span class="tag">${text}</span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+
+    // Prerequisites functions
+    let prerequisitesMetadata = null;
+
+    async function loadPrerequisites() {
+      try {
+        const response = await fetch(`/api/projects/${projectId}/prerequisites`);
+        const data = await response.json();
+
+        if (data.success) {
+          prerequisitesMetadata = data.metadata || {};
+          renderPrerequisites(data.prerequisites);
+          updatePrereqMetadata(data.metadata);
+          updatePrereqExtractButton();
+        }
+      } catch (error) {
+        console.error('Error loading prerequisites:', error);
+      }
+    }
+
+    function updatePrereqMetadata(metadata) {
+      const metadataDiv = document.getElementById('prereqMetadata');
+      if (!metadata || !metadata.extracted_at) {
+        metadataDiv.innerHTML = '';
+        return;
+      }
+
+      const extractedDate = new Date(metadata.extracted_at);
+      const formattedDate = extractedDate.toLocaleString();
+      metadataDiv.innerHTML = `<span title="Extracted: ${formattedDate}">📅 Last extracted: ${extractedDate.toLocaleDateString()} ${extractedDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>`;
+    }
+
+    function updatePrereqExtractButton() {
+      const extractBtn = document.getElementById('extractPrereqBtn');
+      const hasScript = projectData && projectData.script_content && projectData.script_content.trim().length > 0;
+
+      if (!hasScript) {
+        extractBtn.disabled = true;
+        extractBtn.title = 'Generate script first before extracting prerequisites';
+        extractBtn.style.opacity = '0.5';
+        extractBtn.style.cursor = 'not-allowed';
+      } else {
+        extractBtn.disabled = false;
+        extractBtn.title = 'Extract prerequisites from script using AI';
+        extractBtn.style.opacity = '1';
+        extractBtn.style.cursor = 'pointer';
+      }
+    }
+
+    function renderPrerequisites(prereqs) {
+      const container = document.getElementById('prerequisitesList');
+
+      if (!prereqs || prereqs.length === 0) {
+        // Check if script exists for better messaging
+        const hasScript = projectData && projectData.script_content && projectData.script_content.trim().length > 0;
+        if (!hasScript) {
+          container.innerHTML = `
+            <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem; text-align: center;">
+              <div style="font-size: 3rem; margin-bottom: 1rem;">📝</div>
+              <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">Script Required</h3>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem;">Generate a script first to extract prerequisites using AI.</p>
+              <button class="btn btn-primary" onclick="switchTab('pipeline'); pipelineActions[1]()">Generate Script →</button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem; text-align: center;">
+              <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+              <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">No Prerequisites Yet</h3>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem;">Extract prerequisites from your script using AI, or add them manually.</p>
+              <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-primary" onclick="extractPrerequisites()">🤖 Extract with AI</button>
+                <button class="btn btn-secondary" onclick="showAddPrereqModal()">✏️ Add Manually</button>
+              </div>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      // Group by category
+      const categories = {
+        'Tools/Accounts': [],
+        'URLs': [],
+        'Files': [],
+        'Settings': [],
+        'Other': []
+      };
+
+      prereqs.forEach((prereq, index) => {
+        prereq.index = index; // Store index for edit/delete
+        const cat = prereq.category || 'Other';
+        if (categories[cat]) {
+          categories[cat].push(prereq);
+        } else {
+          categories['Other'].push(prereq);
+        }
+      });
+
+      // Create summary header
+      const totalCount = prereqs.length;
+      const requiredCount = prereqs.filter(p => p.required).length;
+      const categoryCounts = Object.entries(categories)
+        .filter(([_, items]) => items.length > 0)
+        .map(([cat, items]) => `${cat}: ${items.length}`)
+        .join(' • ');
+
+      let html = `
+        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 0.25rem;">
+                ${totalCount} Prerequisite${totalCount !== 1 ? 's' : ''}
+              </div>
+              <div style="color: var(--text-secondary); font-size: 0.875rem;">
+                ${requiredCount} required • ${totalCount - requiredCount} optional
+              </div>
+            </div>
+            <div style="color: var(--text-secondary); font-size: 0.875rem; text-align: right;">
+              ${categoryCounts}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Render by category
+      for (const [category, items] of Object.entries(categories)) {
+        if (items.length === 0) continue;
+
+        html += `
+          <div class="metadata-section" style="margin-bottom: 2rem;">
+            <h3>${category} <span style="color: var(--text-secondary); font-size: 0.875rem; font-weight: 400;">(${items.length})</span></h3>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              ${items.map(prereq => `
+                <div class="pipeline-card" style="position: relative;">
+                  <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+                    <div style="flex: 1;">
+                      <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem;">
+                        ${prereq.required ? '⭐' : '○'} ${prereq.title}
+                      </div>
+                      ${prereq.description ? `
+                        <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">
+                          ${prereq.description}
+                        </div>
+                      ` : ''}
+                      ${prereq.linked_section ? `
+                        <div style="color: var(--accent-cyan); font-size: 0.75rem;">
+                          📍 ${prereq.linked_section} ${prereq.timestamp || ''}
+                        </div>
+                      ` : ''}
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-left: 1rem;">
+                      <button class="btn btn-sm btn-secondary" onclick="editPrerequisite(${prereq.index})" style="padding: 0.25rem 0.75rem;">Edit</button>
+                      <button class="btn btn-sm btn-secondary" onclick="deletePrerequisite(${prereq.index})" style="padding: 0.25rem 0.75rem; color: #ff3264;">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    async function extractPrerequisites() {
+      // Check if script exists
+      const hasScript = projectData && projectData.script_content && projectData.script_content.trim().length > 0;
+      if (!hasScript) {
+        showToast('Please generate a script first before extracting prerequisites', 'error');
+        return;
+      }
+
+      // Check if prerequisites already exist and warn
+      const currentPrereqs = await fetch(`/api/projects/${projectId}/prerequisites`).then(r => r.json());
+
+      // Function to actually perform the extraction
+      const performExtraction = async () => {
+        showLoading('Starting prerequisites extraction...');
+
+        // Show progress UI
+        document.getElementById('researchProgressContainer').style.display = 'block';
+        updateResearchProgress(0, 'Starting prerequisites extraction...');
+
+        let eventSource = null;
+
+        try {
+          // Step 1: Start prerequisites extraction task
+          const startResponse = await fetch(`/api/projects/${projectId}/prerequisites/stream`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({})
+          });
+
+          const startData = await startResponse.json();
+          if (!startData.success) {
+            throw new Error(startData.error || 'Failed to start prerequisites extraction');
+          }
+
+          const taskId = startData.task_id;
+          console.log(`[Prerequisites SSE] Task started: ${taskId}`);
+
+          // Step 2: Connect to SSE progress stream
+          eventSource = new EventSource(`/api/projects/${projectId}/prerequisites/progress/${taskId}`);
+
+          eventSource.onmessage = (event) => {
+            try {
+              const update = JSON.parse(event.data);
+
+              if (update.type === 'progress') {
+                updateResearchProgress(update.progress, update.message);
+                console.log(`[Prerequisites SSE] ${update.progress}% - ${update.message}`);
+
+              } else if (update.type === 'complete') {
+                eventSource.close();
+                hideLoading();
+                document.getElementById('researchProgressContainer').style.display = 'none';
+
+                if (update.success) {
+                  showToast(update.message || 'Prerequisites extracted successfully!', 'success');
+                  loadPrerequisites();
+                  loadProject();
+                } else {
+                  showToast('Error: Prerequisites extraction failed', 'error');
+                }
+
+              } else if (update.type === 'error') {
+                eventSource.close();
+                hideLoading();
+                document.getElementById('researchProgressContainer').style.display = 'none';
+                showToast('Error: ' + update.error, 'error');
+              }
+            } catch (err) {
+              console.error('[Prerequisites SSE] Error parsing event:', err);
+            }
+          };
+
+          eventSource.onerror = (error) => {
+            console.error('[Prerequisites SSE] Connection error:', error);
+            eventSource.close();
+            hideLoading();
+            document.getElementById('researchProgressContainer').style.display = 'none';
+            showToast('Connection lost. Please refresh to check if prerequisites completed.', 'error');
+          };
+
+        } catch (error) {
+          if (eventSource) {
+            eventSource.close();
+          }
+          hideLoading();
+          document.getElementById('researchProgressContainer').style.display = 'none';
+          showToast('Error: ' + error.message, 'error');
+        }
+      };
+
+      // Show appropriate modal based on whether prerequisites exist
+      if (currentPrereqs.success && currentPrereqs.prerequisites && currentPrereqs.prerequisites.length > 0) {
+        // Warn about overwriting existing prerequisites
+        showConfirmModal({
+          title: 'Overwrite Existing Prerequisites?',
+          message: `This will replace all ${currentPrereqs.prerequisites.length} existing prerequisite(s) with new ones extracted from your script.`,
+          details: 'Your current prerequisites will be permanently lost. Make sure your script is up to date before proceeding.',
+          icon: '⚠️',
+          iconClass: 'warning',
+          actionText: '🤖 Extract New Prerequisites',
+          actionClass: 'btn-warning',
+          onConfirm: performExtraction
+        });
+      } else {
+        // First time extraction
+        showConfirmModal({
+          title: 'Extract Prerequisites with AI?',
+          message: 'The AI will analyze your script and automatically identify required tools, accounts, files, and settings.',
+          details: 'This process typically takes 10-30 seconds depending on script length.',
+          icon: '🤖',
+          iconClass: 'warning',
+          actionText: '🤖 Extract Prerequisites',
+          actionClass: 'btn-primary',
+          onConfirm: performExtraction
+        });
+      }
+    }
+
+    // Prerequisite Modal - State
+    let currentPrereqIndex = null;
+
+    function showAddPrereqModal() {
+      currentPrereqIndex = null;
+      document.getElementById('prereqModalTitle').textContent = 'Add Prerequisite';
+      document.getElementById('prereqSubmitBtn').textContent = 'Add Prerequisite';
+
+      // Reset form
+      document.getElementById('prereqForm').reset();
+
+      // Show modal
+      document.getElementById('prereqModal').classList.add('active');
+    }
+
+    function closePrereqModal() {
+      document.getElementById('prereqModal').classList.remove('active');
+      currentPrereqIndex = null;
+    }
+
+    function submitPrereqForm(event) {
+      event.preventDefault();
+
+      // Get form values
+      const category = document.getElementById('prereqCategory').value;
+      const title = document.getElementById('prereqTitle').value.trim();
+      const description = document.getElementById('prereqDescription').value.trim();
+      const linkedSection = document.getElementById('prereqLinkedSection').value.trim();
+      let timestamp = document.getElementById('prereqTimestamp').value.trim();
+      const required = document.getElementById('prereqRequired').checked;
+
+      // Validate required fields
+      if (!category || !title) {
+        showToast('Category and Title are required', 'error');
+        return;
+      }
+
+      // Format timestamp (add brackets if not present)
+      if (timestamp) {
+        if (!timestamp.startsWith('[')) timestamp = '[' + timestamp;
+        if (!timestamp.endsWith(']')) timestamp = timestamp + ']';
+      }
+
+      const prereqData = {
+        category,
+        title,
+        description,
+        linked_section: linkedSection,
+        timestamp,
+        required
+      };
+
+      if (currentPrereqIndex !== null) {
+        // Edit mode
+        updatePrerequisite(currentPrereqIndex, prereqData);
+      } else {
+        // Add mode
+        addPrerequisite(prereqData);
+      }
+
+      closePrereqModal();
+    }
+
+    // Close modal on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePrereqModal();
+      }
+    });
+
+    // Close modal on background click
+    document.getElementById('prereqModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'prereqModal') {
+        closePrereqModal();
+      }
+    });
+
+    // Confirmation Modal for Destructive Actions
+    let confirmCallback = null;
+
+    function showConfirmModal(options) {
+      const {
+        title,
+        message,
+        details = null,
+        icon = '⚠️',
+        iconClass = 'warning',
+        actionText = 'Confirm',
+        actionClass = 'btn-danger',
+        showActionButton = true,
+        cancelText = 'Cancel',
+        onConfirm
+      } = options;
+
+      // Set content
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+
+      const iconElement = document.getElementById('confirmIcon');
+      iconElement.textContent = icon;
+      iconElement.className = `confirm-modal-icon ${iconClass}`;
+
+      const detailsElement = document.getElementById('confirmDetails');
+      if (details) {
+        detailsElement.innerHTML = details;
+        detailsElement.style.display = 'block';
+      } else {
+        detailsElement.style.display = 'none';
+      }
+
+      const actionBtn = document.getElementById('confirmActionBtn');
+      actionBtn.textContent = actionText;
+      actionBtn.className = `btn ${actionClass}`;
+      actionBtn.style.display = showActionButton ? 'inline-block' : 'none';
+
+      const cancelBtn = document.getElementById('confirmCancelBtn');
+      if (cancelBtn && cancelText) {
+        cancelBtn.textContent = cancelText;
+      }
+
+      // Store callback
+      confirmCallback = onConfirm;
+
+      // Show modal
+      document.getElementById('confirmModal').classList.add('active');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.remove('active');
+      confirmCallback = null;
+    }
+
+    function hideConfirmModal() {
+      closeConfirmModal();
+    }
+
+    function confirmAction() {
+      if (confirmCallback) {
+        confirmCallback();
+      }
+      closeConfirmModal();
+    }
+
+    // Close on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('confirmModal').classList.contains('active')) {
+        closeConfirmModal();
+      }
+    });
+
+    // Close on background click
+    document.getElementById('confirmModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'confirmModal') {
+        closeConfirmModal();
+      }
+    });
+
+    async function addPrerequisite(prereqData) {
+      try {
+        const response = await fetch(`/api/projects/${projectId}/prerequisites/add`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(prereqData)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showToast('Prerequisite added!', 'success');
+          loadPrerequisites();
+        } else {
+          showToast('Error adding prerequisite', 'error');
+        }
+      } catch (error) {
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    async function editPrerequisite(index) {
+      const response = await fetch(`/api/projects/${projectId}/prerequisites`);
+      const data = await response.json();
+
+      if (!data.success || !data.prerequisites[index]) {
+        showToast('Error loading prerequisite', 'error');
+        return;
+      }
+
+      const prereq = data.prerequisites[index];
+
+      // Set modal to edit mode
+      currentPrereqIndex = index;
+      document.getElementById('prereqModalTitle').textContent = 'Edit Prerequisite';
+      document.getElementById('prereqSubmitBtn').textContent = 'Update Prerequisite';
+
+      // Populate form with existing data
+      document.getElementById('prereqCategory').value = prereq.category || 'Other';
+      document.getElementById('prereqTitle').value = prereq.title || '';
+      document.getElementById('prereqDescription').value = prereq.description || '';
+      document.getElementById('prereqLinkedSection').value = prereq.linked_section || '';
+      document.getElementById('prereqTimestamp').value = prereq.timestamp || '';
+      document.getElementById('prereqRequired').checked = prereq.required || false;
+
+      // Show modal
+      document.getElementById('prereqModal').classList.add('active');
+    }
+
+    async function updatePrerequisite(index, prereqData) {
+      try {
+        const response = await fetch(`/api/projects/${projectId}/prerequisites/${index}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(prereqData)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showToast('Prerequisite updated!', 'success');
+          await loadPrerequisites();
+        } else {
+          showToast('Error updating prerequisite', 'error');
+        }
+      } catch (error) {
+        showToast('Error: ' + error.message, 'error');
+      }
+    }
+
+    async function deletePrerequisite(index) {
+      // Get prerequisite data to show details
+      const response = await fetch(`/api/projects/${projectId}/prerequisites`);
+      const data = await response.json();
+
+      if (!data.success || !data.prerequisites[index]) {
+        showToast('Error loading prerequisite', 'error');
+        return;
+      }
+
+      const prereq = data.prerequisites[index];
+
+      showConfirmModal({
+        title: 'Delete Prerequisite?',
+        message: `Are you sure you want to delete "${prereq.title}"?`,
+        details: 'This action cannot be undone.',
+        icon: '🗑️',
+        iconClass: 'danger',
+        actionText: 'Delete',
+        actionClass: 'btn-danger',
+        onConfirm: async () => {
+          try {
+            const deleteResponse = await fetch(`/api/projects/${projectId}/prerequisites/${index}`, {
+              method: 'DELETE'
+            });
+
+            const deleteData = await deleteResponse.json();
+
+            if (deleteData.success) {
+              showToast('Prerequisite deleted', 'success');
+              loadPrerequisites();
+            } else {
+              showToast('Error deleting prerequisite', 'error');
+            }
+          } catch (error) {
+            showToast('Error: ' + error.message, 'error');
+          }
+        }
+      });
+    }
+
+    // Files list
+    function renderFilesList() {
+      const filesList = document.getElementById('filesList');
+      const files = projectData.files || {};
+
+      const fileItems = [
+        { name: 'Research', path: files.research, type: 'markdown' },
+        { name: 'Script', path: files.script, type: 'markdown' },
+        { name: 'Sidebar HTML', path: files.sidebar_html, type: 'html' },
+        { name: 'Metadata', path: files.metadata, type: 'json' }
+      ].filter(f => f.path);
+
+      // Check for Gamma presentation files
+      const gammaMetadataPath = projectData.gamma_presentation_metadata;
+      const gammaPdfPath = projectData.gamma_presentation_pdf;
+      const gammaPptxPath = projectData.gamma_presentation_pptx;
+      const gammaUrl = projectData.gamma_url;
+
+      if (fileItems.length === 0 && !gammaMetadataPath && !gammaPdfPath && !gammaPptxPath) {
+        filesList.innerHTML = '<p style="color: var(--text-secondary);">No files generated yet...</p>';
+        return;
+      }
+
+      let html = '';
+
+      // Render regular files
+      if (fileItems.length > 0) {
+        html += fileItems.map(file => `
+          <div style="padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-md); margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <span>${file.name}</span>
+            <a href="/projects/${projectId}/${file.path.split(/[\\/]/).pop()}" target="_blank" class="btn btn-sm btn-secondary">Open</a>
+          </div>
+        `).join('');
+      }
+
+      // Render Gamma presentation section if it exists
+      if (gammaMetadataPath || gammaPdfPath || gammaPptxPath || gammaUrl) {
+        html += `
+          <div style="padding: 1rem; background: var(--bg-secondary); border: 1px solid var(--accent-cyan); border-radius: var(--radius-md); margin-top: 1rem;">
+            <h4 style="margin: 0 0 0.75rem 0; display: flex; align-items: center; gap: 0.5rem;">
+              <span>🎨</span>
+              <span>Gamma AI Presentation</span>
+            </h4>
+            ${gammaUrl ? `
+              <div style="padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-md); margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <span>📊 View Online</span>
+                <a href="${gammaUrl}" target="_blank" class="btn btn-sm btn-primary">Open in Gamma</a>
+              </div>
+            ` : ''}
+            ${gammaPdfPath ? `
+              <div style="padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-md); margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <span>📄 PDF Export</span>
+                <a href="/projects/${projectId}/gamma_presentation.pdf" target="_blank" class="btn btn-sm btn-secondary">Download PDF</a>
+              </div>
+            ` : ''}
+            ${gammaPptxPath ? `
+              <div style="padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-md); margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <span>📊 PPTX Export</span>
+                <a href="/projects/${projectId}/gamma_presentation.pptx" target="_blank" class="btn btn-sm btn-secondary">Download PPTX</a>
+              </div>
+            ` : ''}
+            ${gammaMetadataPath ? `
+              <div style="padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--radius-md); margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <span>📋 Generation Metadata</span>
+                <a href="/projects/${projectId}/gamma_presentation.json" target="_blank" class="btn btn-sm btn-secondary">View JSON</a>
+              </div>
+            ` : ''}
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+              <button onclick="deleteGammaPresentation()" class="btn btn-sm btn-danger" style="flex: 1;">
+                🗑️ Delete Presentation
+              </button>
+              <button onclick="refreshGammaFiles()" class="btn btn-sm btn-secondary" style="flex: 1;">
+                🔄 Refresh Files
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      filesList.innerHTML = html;
+    }
+
+    // Delete project
+    async function deleteProject() {
+      const projectTitle = projectData ? projectData.title : 'this project';
+
+      showConfirmModal({
+        title: 'Delete Project?',
+        message: `Are you sure you want to delete "${projectTitle}"?`,
+        details: 'This action cannot be undone. All project files, research, scripts, and metadata will be permanently deleted.',
+        icon: '🗑️',
+        iconClass: 'danger',
+        actionText: 'Delete Project',
+        actionClass: 'btn-danger',
+        onConfirm: async () => {
+          try {
+            const response = await fetch(`/api/projects/${projectId}`, {
+              method: 'DELETE'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+              showToast('Project deleted', 'success');
+              setTimeout(() => window.location.href = '/', 1000);
+            } else {
+              showToast('Error deleting project', 'error');
+            }
+          } catch (error) {
+            showToast('Error: ' + error.message, 'error');
+          }
+        }
+      });
+    }
+
+    // UI helpers
+    function showLoading(text) {
+      document.getElementById('loadingText').textContent = text;
+      document.getElementById('loadingOverlay').classList.add('active');
+    }
+
+    function hideLoading() {
+      document.getElementById('loadingOverlay').classList.remove('active');
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type} active`;
+
+      setTimeout(() => {
+        toast.classList.remove('active');
+      }, 3000);
+    }
+
+  </script>
+{%- endblock -%}

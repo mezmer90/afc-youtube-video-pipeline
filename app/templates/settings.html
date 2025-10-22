@@ -1,0 +1,1850 @@
+{%- extends "base.html" -%}
+
+{%- block title -%}Settings{%- endblock -%}
+
+{%- block page_title -%}Settings{%- endblock -%}
+
+{%- block breadcrumbs -%}
+  <div class="breadcrumb" style="margin: 0; color: var(--text-secondary); font-size: 0.875rem;">
+    <a href="/" style="color: var(--accent-cyan); text-decoration: none;">← Dashboard</a> / Settings
+  </div>
+{%- endblock -%}
+
+{%- block extra_css -%}
+  <style>
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .breadcrumb {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .settings-content {
+      background: rgba(19, 19, 26, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+    }
+
+    .settings-section {
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 180px;
+    }
+
+    .settings-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .section-description {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .form-help {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .input-group .form-input {
+      flex: 1;
+    }
+
+    .input-group .btn {
+      flex-shrink: 0;
+    }
+
+    .slider-group {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .slider {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--bg-tertiary);
+      outline: none;
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      cursor: pointer;
+      border: none;
+    }
+
+    .slider-value {
+      min-width: 60px;
+      text-align: center;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .prompt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .prompt-item {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .prompt-header:hover {
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    .prompt-title {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .prompt-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .prompt-arrow {
+      color: var(--accent-cyan);
+      transition: transform 0.3s ease;
+      font-size: 1.2rem;
+    }
+
+    .prompt-item.expanded .prompt-arrow {
+      transform: rotate(90deg);
+    }
+
+    .prompt-body {
+      display: none;
+      padding: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .prompt-body.expanded {
+      display: block;
+    }
+
+    .prompt-editor {
+      width: 100%;
+      min-height: 300px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .success-message, .error-message {
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .success-message {
+      background: rgba(52, 199, 89, 0.1);
+      border: 1px solid rgba(52, 199, 89, 0.3);
+      color: #34c759;
+    }
+
+    .error-message {
+      background: rgba(255, 59, 48, 0.1);
+      border: 1px solid rgba(255, 59, 48, 0.3);
+      color: #ff3b30;
+    }
+
+    .success-message.show, .error-message.show {
+      display: block;
+    }
+
+    .password-toggle {
+      position: relative;
+    }
+
+    .password-toggle .btn {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .model-info {
+      background: rgba(0, 212, 255, 0.05);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .model-info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .model-info-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .model-info-label {
+      color: var(--text-secondary);
+    }
+
+    .model-info-value {
+      color: var(--accent-cyan);
+      font-weight: 500;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+    }
+
+    .status-indicator.connected {
+      background: #34c759;
+      box-shadow: 0 0 10px rgba(52, 199, 89, 0.5);
+    }
+
+    .status-indicator.disconnected {
+      background: #ff3b30;
+    }
+
+    .export-box {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .export-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Settings Navigation */
+    .settings-nav {
+      position: sticky;
+      top: 80px;
+      background: rgba(19, 19, 26, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .settings-nav-title {
+      display: none;
+    }
+
+    .settings-nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .settings-nav-item {
+      flex: 0 0 auto;
+    }
+
+    .settings-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.6rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .settings-nav-link:hover {
+      background: rgba(0, 212, 255, 0.08);
+      color: var(--accent-cyan);
+    }
+
+    .settings-nav-link.active {
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--accent-cyan);
+      font-weight: 500;
+    }
+
+    .settings-nav-icon {
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .settings-nav-list {
+        flex-direction: column;
+      }
+
+      .settings-nav-item {
+        width: 100%;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+{%- endblock -%}
+
+{%- block content -%}
+  <!-- Settings Content -->
+  <div class="settings-content">
+    <!-- Success/Error Messages -->
+    <div class="success-message" id="successMessage"></div>
+    <div class="error-message" id="errorMessage"></div>
+
+    <!-- Settings Navigation -->
+    <nav class="settings-nav">
+      <div class="settings-nav-title">Quick Navigation</div>
+      <ul class="settings-nav-list">
+        <li class="settings-nav-item">
+          <a href="#section-openrouter" class="settings-nav-link" data-section="section-openrouter">
+            <span class="settings-nav-icon">🔑</span>
+            <span>OpenRouter API</span>
+          </a>
+        </li>
+        <li class="settings-nav-item">
+          <a href="#section-gamma" class="settings-nav-link" data-section="section-gamma">
+            <span class="settings-nav-icon">🎨</span>
+            <span>Gamma AI</span>
+          </a>
+        </li>
+        <li class="settings-nav-item">
+          <a href="#section-youtube" class="settings-nav-link" data-section="section-youtube">
+            <span class="settings-nav-icon">📺</span>
+            <span>YouTube API</span>
+          </a>
+        </li>
+        <li class="settings-nav-item">
+          <a href="#section-prompts" class="settings-nav-link" data-section="section-prompts">
+            <span class="settings-nav-icon">✏️</span>
+            <span>Prompts</span>
+          </a>
+        </li>
+        <li class="settings-nav-item">
+          <a href="#section-channel" class="settings-nav-link" data-section="section-channel">
+            <span class="settings-nav-icon">🎯</span>
+            <span>Channel</span>
+          </a>
+        </li>
+        <li class="settings-nav-item">
+          <a href="#section-exclusions" class="settings-nav-link" data-section="section-exclusions">
+            <span class="settings-nav-icon">🚫</span>
+            <span>Exclusions</span>
+          </a>
+        </li>
+        <li class="settings-nav-item">
+          <a href="#section-export" class="settings-nav-link" data-section="section-export">
+            <span class="settings-nav-icon">💾</span>
+            <span>Export/Import</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Section 1: OpenRouter API Configuration -->
+    <div class="settings-section" id="section-openrouter">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🔑 OpenRouter API Configuration</h2>
+          <p class="section-description">
+            Manage your OpenRouter API settings and model selection
+          </p>
+        </div>
+        <div>
+          <span class="status-indicator" id="apiStatus"></span>
+          <span id="apiStatusText">Not Connected</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">API Key</label>
+        <div class="input-group">
+          <input type="password" id="apiKey" class="form-input" placeholder="sk-or-v1-...">
+          <button class="btn btn-secondary" onclick="toggleApiKeyVisibility()">👁️</button>
+          <button class="btn btn-primary" onclick="testApiConnection()">Test Connection</button>
+        </div>
+        <p class="form-help">Get your API key from <a href="https://openrouter.ai/keys" target="_blank" style="color: var(--accent-cyan);">openrouter.ai/keys</a></p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Model Selection</label>
+        <select id="modelSelect" class="form-select" onchange="updateModelInfo()">
+          <option value="anthropic/claude-sonnet-4.5">Claude Sonnet 4.5 (Recommended)</option>
+          <option value="anthropic/claude-sonnet-4">Claude Sonnet 4</option>
+          <option value="anthropic/claude-3.7-sonnet">Claude 3.7 Sonnet</option>
+          <option value="openai/gpt-5-pro">GPT-5 Pro</option>
+          <option value="openai/gpt-5-chat">GPT-5 Chat</option>
+          <option value="openai/gpt-5">GPT-5</option>
+          <option value="openai/gpt-5-mini">GPT-5 Mini</option>
+          <option value="openai/gpt-4.1">GPT-4.1</option>
+          <option value="openai/chatgpt-4o-latest">ChatGPT-4o Latest</option>
+        </select>
+        <div class="model-info" id="modelInfo">
+          <div class="model-info-row">
+            <span class="model-info-label">Context Window:</span>
+            <span class="model-info-value">200K tokens</span>
+          </div>
+          <div class="model-info-row">
+            <span class="model-info-label">Best For:</span>
+            <span class="model-info-value">Content strategy, research, scripting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Max Tokens</label>
+        <div class="slider-group">
+          <input type="range" id="maxTokens" class="slider" min="1000" max="8000" step="500" value="3000">
+          <span class="slider-value" id="maxTokensValue">3000</span>
+        </div>
+        <p class="form-help">Maximum tokens for AI responses (1000-8000)</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Temperature</label>
+        <div class="slider-group">
+          <input type="range" id="temperature" class="slider" min="0" max="1" step="0.1" value="0.7">
+          <span class="slider-value" id="temperatureValue">0.7</span>
+        </div>
+        <p class="form-help">Higher = more creative, Lower = more focused (0.0-1.0)</p>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveApiConfig()">💾 Save API Configuration</button>
+        <button class="btn btn-secondary" onclick="loadApiConfig()">🔄 Reset to Saved</button>
+      </div>
+    </div>
+
+    <!-- Section 2: Gamma AI Presentation -->
+    <div class="settings-section" id="section-gamma">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🎨 Gamma AI Presentation</h2>
+          <p class="section-description">
+            Configure Gamma AI for professional presentation generation
+          </p>
+        </div>
+        <div>
+          <span class="status-indicator" id="gammaApiStatus"></span>
+          <span id="gammaApiStatusText">Not Connected</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Gamma API Key</label>
+        <div class="input-group">
+          <input type="password" id="gammaApiKey" class="form-input" placeholder="sk-gamma-...">
+          <button class="btn btn-secondary" onclick="toggleGammaKeyVisibility()">👁️</button>
+          <button class="btn btn-primary" onclick="testGammaConnection()">Test Connection</button>
+        </div>
+        <p class="form-help">Get your API key from <a href="https://gamma.app/api" target="_blank" style="color: var(--accent-cyan);">gamma.app</a> (Pro or Ultra subscription required)</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Subscription Type</label>
+        <select id="gammaSubscription" class="form-select" onchange="updateGammaLimits()">
+          <option value="pro">Pro (Max 60 cards, 50 generations/hour)</option>
+          <option value="ultra">Ultra (Max 75 cards, 50 generations/hour)</option>
+        </select>
+        <p class="form-help">Select your Gamma subscription level for accurate limits</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Default Image Model</label>
+        <select id="gammaImageModel" class="form-select" onchange="updateImageModelInfo()">
+          <option value="flux-1-quick">Flux Fast 1.1 (2 credits/image) - Fast & Economical</option>
+          <option value="flux-1-pro" selected>Flux Pro (8 credits/image) - Recommended ⭐</option>
+          <option value="flux-1-ultra">Flux Ultra (30 credits/image) - Maximum Quality</option>
+          <option value="imagen-3-flash">Imagen 3 Fast (2 credits/image) - Google AI</option>
+          <option value="imagen-3-pro">Imagen 3 Pro (8 credits/image) - Google Quality</option>
+          <option value="imagen-4-pro">Imagen 4 Pro (20 credits/image) - Latest Google</option>
+          <option value="luma-photon-flash-1">Luma Photon Flash (2 credits/image) - Photorealistic</option>
+          <option value="luma-photon-1">Luma Photon (10 credits/image) - High Quality Photo</option>
+        </select>
+        <div class="model-info" id="gammaImageModelInfo">
+          <div class="model-info-row">
+            <span class="model-info-label">Credits per Image:</span>
+            <span class="model-info-value">8 credits</span>
+          </div>
+          <div class="model-info-row">
+            <span class="model-info-label">Best For:</span>
+            <span class="model-info-value">High quality, balanced performance</span>
+          </div>
+          <div class="model-info-row">
+            <span class="model-info-label">Estimated Cost:</span>
+            <span class="model-info-value">~80-120 credits per presentation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveGammaConfig()">💾 Save Gamma Configuration</button>
+        <button class="btn btn-secondary" onclick="loadGammaConfig()">🔄 Reset to Saved</button>
+      </div>
+    </div>
+
+    <!-- Section 3: YouTube Data API v3 Configuration -->
+    <div class="settings-section" id="section-youtube">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">📺 YouTube Data API v3 Configuration</h2>
+          <p class="section-description">
+            Configure YouTube API keys for trend discovery and video analysis. Add multiple keys for automatic rotation when quota is exhausted.
+          </p>
+        </div>
+        <div>
+          <span class="status-indicator" id="youtubeApiStatus"></span>
+          <span id="youtubeApiStatusText">Not Connected</span>
+        </div>
+      </div>
+
+      <div id="youtubeApiKeysList">
+        <!-- API keys will be loaded dynamically -->
+      </div>
+
+      <button class="btn btn-secondary" onclick="addYoutubeApiKey()" style="margin-bottom: 1.5rem;">➕ Add Another API Key</button>
+
+      <div class="form-group">
+        <label class="form-label">Daily Quota Limit (per key)</label>
+        <div class="input-group">
+          <input type="number" id="youtubeQuotaLimit" class="form-input" value="10000" min="1000" max="1000000">
+          <span style="padding: 0.75rem 1rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-secondary);">units/day</span>
+        </div>
+        <p class="form-help">Default YouTube API quota is 10,000 units per day per key. <a href="https://developers.google.com/youtube/v3/getting-started#quota" target="_blank" style="color: var(--accent-cyan);">Learn more</a></p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Rate Limit (requests per minute)</label>
+        <div class="input-group">
+          <input type="number" id="youtubeRateLimit" class="form-input" value="100" min="10" max="1000">
+          <span style="padding: 0.75rem 1rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-secondary);">requests/min</span>
+        </div>
+        <p class="form-help">Recommended: 100 RPM to avoid rate limiting</p>
+      </div>
+
+      <div class="model-info" style="margin-bottom: 1.5rem;">
+        <div class="model-info-row">
+          <span class="model-info-label">Active Keys:</span>
+          <span class="model-info-value" id="youtubeActiveKeysCount">0</span>
+        </div>
+        <div class="model-info-row">
+          <span class="model-info-label">Current Key:</span>
+          <span class="model-info-value" id="youtubeCurrentKey">None</span>
+        </div>
+        <div class="model-info-row">
+          <span class="model-info-label">Quota Usage Today:</span>
+          <span class="model-info-value" id="youtubeQuotaUsage">0 / 10,000 units</span>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveYoutubeConfig()">💾 Save YouTube Configuration</button>
+        <button class="btn btn-secondary" onclick="loadYoutubeConfig()">🔄 Reset to Saved</button>
+      </div>
+    </div>
+
+    <!-- Section 4: Prompt Editor -->
+    <div class="settings-section" id="section-prompts">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">✏️ Prompt Editor</h2>
+          <p class="section-description">
+            Edit AI prompts used throughout the application
+          </p>
+        </div>
+      </div>
+
+      <div class="prompt-list" id="promptList">
+        <!-- Prompts will be loaded dynamically -->
+      </div>
+    </div>
+
+    <!-- Section 5: Channel Preset -->
+    <div class="settings-section" id="section-channel">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🎯 Channel Preset</h2>
+          <p class="section-description">
+            Configure your channel's brand information and default metadata
+          </p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Channel Name</label>
+        <input type="text" id="channelName" class="form-input" placeholder="Your Channel Name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tagline / Description</label>
+        <input type="text" id="channelTagline" class="form-input" placeholder="Your channel's tagline">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Default Call-to-Action</label>
+        <textarea id="channelCta" class="form-textarea" placeholder="Subscribe for more videos like this!"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Website URL</label>
+        <input type="url" id="channelWebsite" class="form-input" placeholder="https://yourwebsite.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Social Media Links (one per line)</label>
+        <textarea id="channelSocial" class="form-textarea" placeholder="Twitter: https://twitter.com/yourhandle&#10;Instagram: https://instagram.com/yourhandle"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Standard Disclaimer</label>
+        <textarea id="channelDisclaimer" class="form-textarea" placeholder="This video is for educational purposes only..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Affiliate Disclosure</label>
+        <textarea id="channelAffiliate" class="form-textarea" placeholder="Some links in this description may be affiliate links..."></textarea>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveChannelPreset()">💾 Save Channel Preset</button>
+        <button class="btn btn-secondary" onclick="loadChannelPreset()">🔄 Reset to Saved</button>
+      </div>
+    </div>
+
+    <!-- Section 6: Global Exclusions -->
+    <div class="settings-section" id="section-exclusions">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🚫 Global Exclusions</h2>
+          <p class="section-description">
+            Specify topics, tools, or keywords to exclude from all AI-generated content
+          </p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Exclude Topics (one per line)</label>
+        <textarea id="excludeTopics" class="form-textarea" placeholder="Cryptocurrency&#10;Political topics&#10;Controversial subjects"></textarea>
+        <p class="form-help">AI will avoid these topics in research and scripts</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Exclude Tools/Products (one per line)</label>
+        <textarea id="excludeTools" class="form-textarea" placeholder="Notion&#10;Slack&#10;Specific competitors"></textarea>
+        <p class="form-help">AI will not mention these tools in content</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Exclude Keywords (one per line)</label>
+        <textarea id="excludeKeywords" class="form-textarea" placeholder="sponsored&#10;paid promotion&#10;affiliate"></textarea>
+        <p class="form-help">AI will avoid these keywords in titles and descriptions</p>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveExclusions()">💾 Save Exclusions</button>
+        <button class="btn btn-secondary" onclick="loadExclusions()">🔄 Reset to Saved</button>
+      </div>
+    </div>
+
+    <!-- Section 7: Export/Import Configuration -->
+    <div class="settings-section" id="section-export">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">💾 Export / Import Configuration</h2>
+          <p class="section-description">
+            Backup and restore all your settings
+          </p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div class="export-box">
+          <div class="export-icon">📤</div>
+          <h3 style="color: var(--text-primary); margin-bottom: 1rem;">Export Configuration</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
+            Download all settings as a JSON file
+          </p>
+          <button class="btn btn-primary" onclick="exportConfiguration()">
+            📥 Download Configuration
+          </button>
+        </div>
+
+        <div class="export-box">
+          <div class="export-icon">📥</div>
+          <h3 style="color: var(--text-primary); margin-bottom: 1rem;">Import Configuration</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
+            Upload a previously exported settings file
+          </p>
+          <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importConfiguration()">
+          <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">
+            📤 Upload Configuration
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endblock -%}
+
+{%- block extra_js -%}
+  <script>
+    // Load all settings on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadApiConfig();
+      loadPrompts();
+      loadChannelPreset();
+      loadExclusions();
+    });
+
+    // Utility functions
+    function showSuccess(message) {
+      const el = document.getElementById('successMessage');
+      el.textContent = message;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 5000);
+    }
+
+    function showError(message) {
+      const el = document.getElementById('errorMessage');
+      el.textContent = message;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 5000);
+    }
+
+    // Slider value updates
+    document.getElementById('maxTokens').addEventListener('input', (e) => {
+      document.getElementById('maxTokensValue').textContent = e.target.value;
+    });
+
+    document.getElementById('temperature').addEventListener('input', (e) => {
+      document.getElementById('temperatureValue').textContent = e.target.value;
+    });
+
+    // Toggle API key visibility
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById('apiKey');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    // Test API connection
+    async function testApiConnection() {
+      const apiKey = document.getElementById('apiKey').value.trim();
+
+      if (!apiKey) {
+        showError('Please enter an API key first');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/settings/test-api', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({api_key: apiKey})
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById('apiStatus').classList.add('connected');
+          document.getElementById('apiStatus').classList.remove('disconnected');
+          document.getElementById('apiStatusText').textContent = 'Connected';
+          showSuccess('API connection successful!');
+        } else {
+          document.getElementById('apiStatus').classList.add('disconnected');
+          document.getElementById('apiStatus').classList.remove('connected');
+          document.getElementById('apiStatusText').textContent = 'Connection Failed';
+          showError(data.error || 'Connection failed');
+        }
+      } catch (error) {
+        showError('Error testing connection: ' + error.message);
+      }
+    }
+
+    // Load API config
+    async function loadApiConfig() {
+      try {
+        const response = await fetch('/api/settings/api-config');
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById('apiKey').value = data.config.api_key || '';
+          document.getElementById('modelSelect').value = data.config.model || 'anthropic/claude-sonnet-4.5';
+          document.getElementById('maxTokens').value = data.config.max_tokens || 3000;
+          document.getElementById('maxTokensValue').textContent = data.config.max_tokens || 3000;
+          document.getElementById('temperature').value = data.config.temperature || 0.7;
+          document.getElementById('temperatureValue').textContent = data.config.temperature || 0.7;
+
+          // Update status indicator
+          if (data.config.api_key) {
+            document.getElementById('apiStatus').classList.add('connected');
+            document.getElementById('apiStatusText').textContent = 'Connected';
+          } else {
+            document.getElementById('apiStatus').classList.add('disconnected');
+            document.getElementById('apiStatusText').textContent = 'Not Connected';
+          }
+
+          updateModelInfo();
+        }
+      } catch (error) {
+        console.error('Error loading API config:', error);
+      }
+    }
+
+    // Save API config
+    async function saveApiConfig() {
+      const config = {
+        api_key: document.getElementById('apiKey').value.trim(),
+        model: document.getElementById('modelSelect').value,
+        max_tokens: parseInt(document.getElementById('maxTokens').value),
+        temperature: parseFloat(document.getElementById('temperature').value)
+      };
+
+      try {
+        const response = await fetch('/api/settings/api-config', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(config)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showSuccess('API configuration saved successfully!');
+        } else {
+          showError(data.error || 'Failed to save configuration');
+        }
+      } catch (error) {
+        showError('Error saving configuration: ' + error.message);
+      }
+    }
+
+    // Update model info
+    function updateModelInfo() {
+      const model = document.getElementById('modelSelect').value;
+      const modelInfoData = {
+        'anthropic/claude-sonnet-4.5': {
+          context: '200K tokens',
+          bestFor: 'Most advanced Claude model, best overall performance'
+        },
+        'anthropic/claude-sonnet-4': {
+          context: '200K tokens',
+          bestFor: 'Advanced reasoning, content strategy, research'
+        },
+        'anthropic/claude-3.7-sonnet': {
+          context: '200K tokens',
+          bestFor: 'Balanced performance and capability'
+        },
+        'openai/gpt-5-pro': {
+          context: '128K tokens',
+          bestFor: 'Most advanced GPT model, professional tasks'
+        },
+        'openai/gpt-5-chat': {
+          context: '128K tokens',
+          bestFor: 'Conversational AI, chat-optimized'
+        },
+        'openai/gpt-5': {
+          context: '128K tokens',
+          bestFor: 'Next-gen GPT model, general purpose'
+        },
+        'openai/gpt-5-mini': {
+          context: '64K tokens',
+          bestFor: 'Faster, cost-effective GPT-5'
+        },
+        'openai/gpt-4.1': {
+          context: '128K tokens',
+          bestFor: 'Improved GPT-4 with better reasoning'
+        },
+        'openai/chatgpt-4o-latest': {
+          context: '128K tokens',
+          bestFor: 'Latest ChatGPT-4o, multimodal capabilities'
+        }
+      };
+
+      const info = modelInfoData[model] || {
+        context: 'Varies',
+        bestFor: 'Check OpenRouter docs'
+      };
+
+      document.getElementById('modelInfo').innerHTML = `
+        <div class="model-info-row">
+          <span class="model-info-label">Context Window:</span>
+          <span class="model-info-value">${info.context}</span>
+        </div>
+        <div class="model-info-row">
+          <span class="model-info-label">Best For:</span>
+          <span class="model-info-value">${info.bestFor}</span>
+        </div>
+      `;
+    }
+
+    // Load prompts
+    async function loadPrompts() {
+      try {
+        const response = await fetch('/api/settings/prompts');
+        const data = await response.json();
+
+        if (data.success) {
+          renderPrompts(data.prompts);
+        }
+      } catch (error) {
+        console.error('Error loading prompts:', error);
+      }
+    }
+
+    // Render prompts grouped by phase
+    function renderPrompts(prompts) {
+      const container = document.getElementById('promptList');
+
+      // Group prompts by phase
+      const phases = {
+        1: { name: '📊 Phase 1: Trend Discovery & Topic Selection', prompts: [] },
+        2: { name: '🔍 Phase 2: Keyword Research & Clustering', prompts: [] },
+        3: { name: '📝 Phase 3: Content Research & Planning', prompts: [] },
+        4: { name: '✍️ Phase 4: Content Creation', prompts: [] },
+        5: { name: '🎨 Phase 5: Presentation & HTML', prompts: [] }
+      };
+
+      prompts.forEach((prompt, index) => {
+        prompt.index = index;
+        const phase = prompt.phase || 1;
+        if (phases[phase]) {
+          phases[phase].prompts.push(prompt);
+        }
+      });
+
+      // Render grouped by phase
+      container.innerHTML = Object.keys(phases).map(phaseNum => {
+        const phase = phases[phaseNum];
+        if (phase.prompts.length === 0) return '';
+
+        return `
+          <div class="phase-group" style="margin-bottom: 2rem;">
+            <h3 style="color: var(--accent-cyan); margin-bottom: 1rem; font-size: 1.1rem;">${phase.name}</h3>
+            ${phase.prompts.map(prompt => `
+              <div class="prompt-item" id="promptItem${prompt.index}">
+                <div class="prompt-header" onclick="togglePrompt(${prompt.index})">
+                  <div>
+                    <span class="prompt-title">📝 ${prompt.name}</span>
+                    ${prompt.category ? `<span class="badge" style="margin-left: 0.5rem; padding: 0.25rem 0.5rem; background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 4px; font-size: 0.75rem; color: var(--accent-cyan);">${prompt.category}</span>` : ''}
+                  </div>
+                  <div class="prompt-actions">
+                    <span class="prompt-arrow">▶</span>
+                  </div>
+                </div>
+                <div class="prompt-body" id="promptBody${prompt.index}">
+                  ${prompt.description ? `
+                    <div style="background: rgba(0, 212, 255, 0.05); border-left: 3px solid var(--accent-cyan); padding: 1rem; margin-bottom: 1rem; border-radius: 4px;">
+                      <p style="margin: 0; color: var(--text-secondary);">${prompt.description}</p>
+                    </div>
+                  ` : ''}
+
+                  ${prompt.when_used || prompt.model ? `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                      ${prompt.when_used ? `
+                        <div style="background: var(--bg-tertiary); padding: 0.75rem; border-radius: 4px;">
+                          <strong style="color: var(--text-primary); display: block; margin-bottom: 0.5rem;">When used:</strong>
+                          <span style="color: var(--text-secondary); font-size: 0.85rem;">${prompt.when_used}</span>
+                        </div>
+                      ` : ''}
+                      ${prompt.model ? `
+                        <div style="background: var(--bg-tertiary); padding: 0.75rem; border-radius: 4px;">
+                          <strong style="color: var(--text-primary); display: block; margin-bottom: 0.5rem;">Model & Settings:</strong>
+                          <span style="color: var(--text-secondary); font-size: 0.85rem;">
+                            ${prompt.model}<br/>
+                            Temp: ${prompt.temperature || 'N/A'} | Max tokens: ${prompt.max_tokens || 'N/A'}
+                          </span>
+                        </div>
+                      ` : ''}
+                    </div>
+                  ` : ''}
+
+                  ${prompt.required_placeholders && prompt.required_placeholders.length > 0 ? `
+                    <div style="margin-bottom: 1rem;">
+                      <h4 style="color: var(--text-primary); font-size: 0.9rem; margin-bottom: 0.5rem;">Required Variables (must include):</h4>
+                      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        ${prompt.required_placeholders.map(v => `<code style="background: rgba(52, 199, 89, 0.1); border: 1px solid rgba(52, 199, 89, 0.3); padding: 0.25rem 0.5rem; border-radius: 4px; color: #34c759; font-size: 0.85rem;">{${v}}</code>`).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${prompt.optional_placeholders && prompt.optional_placeholders.length > 0 ? `
+                    <div style="margin-bottom: 1rem;">
+                      <h4 style="color: var(--text-primary); font-size: 0.9rem; margin-bottom: 0.5rem;">Optional Variables:</h4>
+                      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        ${prompt.optional_placeholders.map(v => `<code style="background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3); padding: 0.25rem 0.5rem; border-radius: 4px; color: var(--accent-cyan); font-size: 0.85rem;">{${v}}</code>`).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  <textarea class="prompt-editor" id="promptEditor${prompt.index}">${prompt.content}</textarea>
+
+                  <div id="validationResult${prompt.index}" style="margin-top: 1rem; display: none;"></div>
+
+                  <div class="btn-group">
+                    <button class="btn btn-primary" onclick="savePrompt('${prompt.file}', ${prompt.index})">💾 Save</button>
+                    <button class="btn btn-secondary" onclick="validatePrompt('${prompt.file}', ${prompt.index})">✅ Validate</button>
+                    <button class="btn btn-secondary" onclick="resetPrompt('${prompt.file}', ${prompt.index})">🔄 Reset to Default</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Toggle prompt editor
+    function togglePrompt(index) {
+      const item = document.getElementById(`promptItem${index}`);
+      const body = document.getElementById(`promptBody${index}`);
+      item.classList.toggle('expanded');
+      body.classList.toggle('expanded');
+    }
+
+    // Validate prompt
+    async function validatePrompt(fileName, index) {
+      const content = document.getElementById(`promptEditor${index}`).value;
+      const resultDiv = document.getElementById(`validationResult${index}`);
+
+      try {
+        const response = await fetch('/api/settings/prompts/validate', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({file: fileName, content: content})
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          const { valid, validation, errors, warnings } = data;
+
+          let html = `<div style="padding: 1rem; border-radius: 4px; border: 1px solid ${valid ? 'rgba(52, 199, 89, 0.3)' : 'rgba(255, 59, 48, 0.3)'}; background: ${valid ? 'rgba(52, 199, 89, 0.1)' : 'rgba(255, 59, 48, 0.1)'};">`;
+
+          if (valid) {
+            html += `<div style="color: #34c759; margin-bottom: 0.5rem; font-weight: 600;">✅ Validation Passed!</div>`;
+            html += `<div style="color: var(--text-secondary); font-size: 0.85rem;">`;
+            html += `All required variables found: ${validation.required_found.map(v => `{${v}}`).join(', ')}`;
+            html += `</div>`;
+          } else {
+            html += `<div style="color: #ff3b30; margin-bottom: 0.5rem; font-weight: 600;">❌ Validation Failed</div>`;
+          }
+
+          if (errors && errors.length > 0) {
+            html += `<div style="color: #ff3b30; margin-top: 0.5rem; font-size: 0.85rem;">`;
+            errors.forEach(err => html += `<div>• ${err}</div>`);
+            html += `</div>`;
+          }
+
+          if (warnings && warnings.length > 0) {
+            html += `<div style="color: #ffaa00; margin-top: 0.5rem; font-size: 0.85rem;">`;
+            warnings.forEach(warn => html += `<div>⚠️ ${warn}</div>`);
+            html += `</div>`;
+          }
+
+          html += `</div>`;
+
+          resultDiv.innerHTML = html;
+          resultDiv.style.display = 'block';
+        } else {
+          showError(data.error || 'Validation failed');
+        }
+      } catch (error) {
+        showError('Error validating prompt: ' + error.message);
+      }
+    }
+
+    // Save individual prompt
+    async function savePrompt(fileName, index) {
+      const content = document.getElementById(`promptEditor${index}`).value;
+
+      try {
+        const response = await fetch('/api/settings/prompts', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({file: fileName, content: content})
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          // Show validation info if present
+          const resultDiv = document.getElementById(`validationResult${index}`);
+          if (data.validation) {
+            let html = `<div style="padding: 1rem; border-radius: 4px; border: 1px solid rgba(52, 199, 89, 0.3); background: rgba(52, 199, 89, 0.1);">`;
+            html += `<div style="color: #34c759; margin-bottom: 0.5rem; font-weight: 600;">✅ Saved Successfully!</div>`;
+            html += `<div style="color: var(--text-secondary); font-size: 0.85rem;">`;
+            html += `Required variables: ${data.validation.required_found.map(v => `{${v}}`).join(', ')}`;
+            html += `</div>`;
+
+            if (data.warnings && data.warnings.length > 0) {
+              html += `<div style="color: #ffaa00; margin-top: 0.5rem; font-size: 0.85rem;">`;
+              data.warnings.forEach(warn => html += `<div>⚠️ ${warn}</div>`);
+              html += `</div>`;
+            }
+
+            html += `</div>`;
+            resultDiv.innerHTML = html;
+            resultDiv.style.display = 'block';
+
+            setTimeout(() => {
+              resultDiv.style.display = 'none';
+            }, 5000);
+          }
+
+          showSuccess(`Prompt "${fileName}" saved successfully!`);
+        } else {
+          // Show validation errors if present
+          if (data.missing_placeholders) {
+            const resultDiv = document.getElementById(`validationResult${index}`);
+            let html = `<div style="padding: 1rem; border-radius: 4px; border: 1px solid rgba(255, 59, 48, 0.3); background: rgba(255, 59, 48, 0.1);">`;
+            html += `<div style="color: #ff3b30; margin-bottom: 0.5rem; font-weight: 600;">❌ Missing Required Variables</div>`;
+            html += `<div style="color: var(--text-secondary); font-size: 0.85rem;">`;
+            html += `Missing: ${data.missing_placeholders.map(v => `{${v}}`).join(', ')}`;
+            html += `</div>`;
+            if (data.help) {
+              html += `<div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">${data.help}</div>`;
+            }
+            html += `</div>`;
+            resultDiv.innerHTML = html;
+            resultDiv.style.display = 'block';
+          }
+
+          showError(data.error || 'Failed to save prompt');
+        }
+      } catch (error) {
+        showError('Error saving prompt: ' + error.message);
+      }
+    }
+
+    // Reset prompt to default
+    async function resetPrompt(fileName, index) {
+      if (!confirm('Reset this prompt to default? A backup will be created before resetting.')) {
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/settings/prompts/reset', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({file: fileName})
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById(`promptEditor${index}`).value = data.content;
+          const resultDiv = document.getElementById(`validationResult${index}`);
+          resultDiv.innerHTML = `<div style="padding: 1rem; border-radius: 4px; border: 1px solid rgba(0, 212, 255, 0.3); background: rgba(0, 212, 255, 0.1); color: var(--accent-cyan);">✅ Prompt reset to default. A backup was created.</div>`;
+          resultDiv.style.display = 'block';
+
+          setTimeout(() => {
+            resultDiv.style.display = 'none';
+          }, 5000);
+
+          showSuccess('Prompt reset to default successfully!');
+        } else {
+          showError(data.error || 'Failed to reset prompt');
+        }
+      } catch (error) {
+        showError('Error resetting prompt: ' + error.message);
+      }
+    }
+
+    // Load channel preset
+    async function loadChannelPreset() {
+      try {
+        const response = await fetch('/api/settings/channel-preset');
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById('channelName').value = data.preset.channel_name || '';
+          document.getElementById('channelTagline').value = data.preset.tagline || '';
+          document.getElementById('channelCta').value = data.preset.cta || '';
+          document.getElementById('channelWebsite').value = data.preset.website || '';
+          document.getElementById('channelSocial').value = data.preset.social_links || '';
+          document.getElementById('channelDisclaimer').value = data.preset.disclaimer || '';
+          document.getElementById('channelAffiliate').value = data.preset.affiliate_disclosure || '';
+        }
+      } catch (error) {
+        console.error('Error loading channel preset:', error);
+      }
+    }
+
+    // Save channel preset
+    async function saveChannelPreset() {
+      const preset = {
+        channel_name: document.getElementById('channelName').value.trim(),
+        tagline: document.getElementById('channelTagline').value.trim(),
+        cta: document.getElementById('channelCta').value.trim(),
+        website: document.getElementById('channelWebsite').value.trim(),
+        social_links: document.getElementById('channelSocial').value.trim(),
+        disclaimer: document.getElementById('channelDisclaimer').value.trim(),
+        affiliate_disclosure: document.getElementById('channelAffiliate').value.trim()
+      };
+
+      try {
+        const response = await fetch('/api/settings/channel-preset', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(preset)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showSuccess('Channel preset saved successfully!');
+        } else {
+          showError(data.error || 'Failed to save preset');
+        }
+      } catch (error) {
+        showError('Error saving preset: ' + error.message);
+      }
+    }
+
+    // Load exclusions
+    async function loadExclusions() {
+      try {
+        const response = await fetch('/api/settings/exclusions');
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById('excludeTopics').value = data.exclusions.topics.join('\n');
+          document.getElementById('excludeTools').value = data.exclusions.tools.join('\n');
+          document.getElementById('excludeKeywords').value = data.exclusions.keywords.join('\n');
+        }
+      } catch (error) {
+        console.error('Error loading exclusions:', error);
+      }
+    }
+
+    // Save exclusions
+    async function saveExclusions() {
+      const exclusions = {
+        topics: document.getElementById('excludeTopics').value.split('\n').filter(x => x.trim()),
+        tools: document.getElementById('excludeTools').value.split('\n').filter(x => x.trim()),
+        keywords: document.getElementById('excludeKeywords').value.split('\n').filter(x => x.trim())
+      };
+
+      try {
+        const response = await fetch('/api/settings/exclusions', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(exclusions)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showSuccess('Exclusions saved successfully!');
+        } else {
+          showError(data.error || 'Failed to save exclusions');
+        }
+      } catch (error) {
+        showError('Error saving exclusions: ' + error.message);
+      }
+    }
+
+    // Export configuration
+    async function exportConfiguration() {
+      try {
+        const response = await fetch('/api/settings/export');
+        const data = await response.json();
+
+        if (data.success) {
+          // Create blob and download
+          const blob = new Blob([JSON.stringify(data.configuration, null, 2)], {type: 'application/json'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `youtube-pipeline-config-${new Date().toISOString().split('T')[0]}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+
+          showSuccess('Configuration exported successfully!');
+        } else {
+          showError(data.error || 'Failed to export configuration');
+        }
+      } catch (error) {
+        showError('Error exporting configuration: ' + error.message);
+      }
+    }
+
+    // Import configuration
+    async function importConfiguration() {
+      const file = document.getElementById('importFile').files[0];
+
+      if (!file) {
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const config = JSON.parse(e.target.result);
+
+          const response = await fetch('/api/settings/import', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(config)
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            showSuccess('Configuration imported successfully! Reloading...');
+            setTimeout(() => location.reload(), 2000);
+          } else {
+            showError(data.error || 'Failed to import configuration');
+          }
+        } catch (error) {
+          showError('Error importing configuration: ' + error.message);
+        }
+      };
+
+      reader.readAsText(file);
+    }
+
+    // ============================================================================
+    // GAMMA AI CONFIGURATION
+    // ============================================================================
+
+    // Toggle Gamma API key visibility
+    function toggleGammaKeyVisibility() {
+      const input = document.getElementById('gammaApiKey');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    // Test Gamma API connection
+    async function testGammaConnection() {
+      const apiKey = document.getElementById('gammaApiKey').value.trim();
+
+      if (!apiKey) {
+        showError('Please enter a Gamma API key first');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/settings/gamma/test', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({api_key: apiKey})
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById('gammaApiStatus').classList.add('connected');
+          document.getElementById('gammaApiStatus').classList.remove('disconnected');
+          document.getElementById('gammaApiStatusText').textContent = 'Connected';
+          showSuccess('Gamma API connection successful!');
+        } else {
+          document.getElementById('gammaApiStatus').classList.add('disconnected');
+          document.getElementById('gammaApiStatus').classList.remove('connected');
+          document.getElementById('gammaApiStatusText').textContent = 'Connection Failed';
+          showError(data.error || 'Connection failed');
+        }
+      } catch (error) {
+        showError('Error testing connection: ' + error.message);
+      }
+    }
+
+    // Update Gamma subscription limits
+    function updateGammaLimits() {
+      const subscription = document.getElementById('gammaSubscription').value;
+      const maxCards = subscription === 'ultra' ? 75 : 60;
+      // This will be used when generating presentations
+    }
+
+    // Update image model info
+    function updateImageModelInfo() {
+      const model = document.getElementById('gammaImageModel').value;
+      const modelInfo = {
+        'flux-1-quick': {credits: 2, bestFor: 'Fast generation, cost-effective', estimatedCost: '~20-40 credits'},
+        'flux-1-pro': {credits: 8, bestFor: 'High quality, balanced performance', estimatedCost: '~80-120 credits'},
+        'flux-1-ultra': {credits: 30, bestFor: 'Maximum quality (Ultra plan only)', estimatedCost: '~300-450 credits'},
+        'imagen-3-flash': {credits: 2, bestFor: 'Fast Google AI generation', estimatedCost: '~20-40 credits'},
+        'imagen-3-pro': {credits: 8, bestFor: 'Google AI quality', estimatedCost: '~80-120 credits'},
+        'imagen-4-pro': {credits: 20, bestFor: 'Latest Google AI technology', estimatedCost: '~200-300 credits'},
+        'luma-photon-flash-1': {credits: 2, bestFor: 'Fast photorealistic images', estimatedCost: '~20-40 credits'},
+        'luma-photon-1': {credits: 10, bestFor: 'High quality photorealistic', estimatedCost: '~100-150 credits'}
+      };
+
+      const info = modelInfo[model] || {credits: 8, bestFor: 'Balanced', estimatedCost: '~80-120 credits'};
+
+      document.getElementById('gammaImageModelInfo').innerHTML = `
+        <div class="model-info-row">
+          <span class="model-info-label">Credits per Image:</span>
+          <span class="model-info-value">${info.credits} credits</span>
+        </div>
+        <div class="model-info-row">
+          <span class="model-info-label">Best For:</span>
+          <span class="model-info-value">${info.bestFor}</span>
+        </div>
+        <div class="model-info-row">
+          <span class="model-info-label">Estimated Cost:</span>
+          <span class="model-info-value">${info.estimatedCost} per presentation</span>
+        </div>
+      `;
+    }
+
+    // Load Gamma config
+    async function loadGammaConfig() {
+      try {
+        const response = await fetch('/api/settings/gamma');
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById('gammaApiKey').value = data.config.api_key || '';
+          document.getElementById('gammaSubscription').value = data.config.subscription || 'pro';
+          document.getElementById('gammaImageModel').value = data.config.image_model || 'flux-1-pro';
+
+          // Update status indicator
+          if (data.config.api_key) {
+            document.getElementById('gammaApiStatus').classList.add('connected');
+            document.getElementById('gammaApiStatusText').textContent = 'Connected';
+          } else {
+            document.getElementById('gammaApiStatus').classList.add('disconnected');
+            document.getElementById('gammaApiStatusText').textContent = 'Not Connected';
+          }
+
+          updateImageModelInfo();
+        }
+      } catch (error) {
+        console.error('Error loading Gamma config:', error);
+      }
+    }
+
+    // Save Gamma config
+    async function saveGammaConfig() {
+      const config = {
+        api_key: document.getElementById('gammaApiKey').value.trim(),
+        subscription: document.getElementById('gammaSubscription').value,
+        image_model: document.getElementById('gammaImageModel').value
+      };
+
+      try {
+        const response = await fetch('/api/settings/gamma', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(config)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showSuccess('Gamma configuration saved successfully!');
+        } else {
+          showError(data.error || 'Failed to save configuration');
+        }
+      } catch (error) {
+        showError('Error saving configuration: ' + error.message);
+      }
+    }
+
+    // Load Gamma config on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadGammaConfig();
+    });
+
+    // ============================================================================
+    // YOUTUBE API CONFIGURATION
+    // ============================================================================
+
+    let youtubeApiKeys = [];
+    let youtubeKeyCounter = 0;
+
+    // Load YouTube config
+    async function loadYoutubeConfig() {
+      try {
+        const response = await fetch('/api/settings/youtube-config');
+        const data = await response.json();
+
+        if (data.success) {
+          youtubeApiKeys = data.config.api_keys || [];
+          document.getElementById('youtubeQuotaLimit').value = data.config.quota_limit || 10000;
+          document.getElementById('youtubeRateLimit').value = data.config.rate_limit_rpm || 100;
+
+          // Update status indicator
+          if (youtubeApiKeys.length > 0) {
+            document.getElementById('youtubeApiStatus').classList.add('connected');
+            document.getElementById('youtubeApiStatus').classList.remove('disconnected');
+            document.getElementById('youtubeApiStatusText').textContent = 'Connected';
+            document.getElementById('youtubeActiveKeysCount').textContent = youtubeApiKeys.length;
+            document.getElementById('youtubeCurrentKey').textContent = youtubeApiKeys[0].substring(0, 20) + '...';
+          } else {
+            document.getElementById('youtubeApiStatus').classList.add('disconnected');
+            document.getElementById('youtubeApiStatus').classList.remove('connected');
+            document.getElementById('youtubeApiStatusText').textContent = 'Not Connected';
+            document.getElementById('youtubeActiveKeysCount').textContent = '0';
+            document.getElementById('youtubeCurrentKey').textContent = 'None';
+          }
+
+          // Render API keys
+          renderYoutubeApiKeys();
+
+          // Load quota usage
+          loadYoutubeQuotaUsage();
+        }
+      } catch (error) {
+        console.error('Error loading YouTube config:', error);
+      }
+    }
+
+    // Render YouTube API keys
+    function renderYoutubeApiKeys() {
+      const container = document.getElementById('youtubeApiKeysList');
+
+      if (youtubeApiKeys.length === 0) {
+        container.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">API Key #1</label>
+            <div class="input-group">
+              <input type="password" id="youtubeApiKey_0" class="form-input" placeholder="AIzaSy...">
+              <button class="btn btn-secondary" onclick="toggleYoutubeKeyVisibility(0)">👁️</button>
+              <button class="btn btn-primary" onclick="testYoutubeConnection(0)">Test Connection</button>
+            </div>
+            <p class="form-help">Get your API key from <a href="https://console.developers.google.com/apis/credentials" target="_blank" style="color: var(--accent-cyan);">Google Cloud Console</a></p>
+          </div>
+        `;
+        youtubeKeyCounter = 1;
+      } else {
+        container.innerHTML = youtubeApiKeys.map((key, index) => `
+          <div class="form-group" id="youtubeKeyGroup_${index}">
+            <label class="form-label">API Key #${index + 1}</label>
+            <div class="input-group">
+              <input type="password" id="youtubeApiKey_${index}" class="form-input" value="${key}" placeholder="AIzaSy...">
+              <button class="btn btn-secondary" onclick="toggleYoutubeKeyVisibility(${index})">👁️</button>
+              <button class="btn btn-primary" onclick="testYoutubeConnection(${index})">Test</button>
+              ${youtubeApiKeys.length > 1 ? `<button class="btn btn-error" onclick="removeYoutubeApiKey(${index})">🗑️</button>` : ''}
+            </div>
+            ${index === 0 ? `<p class="form-help">Get your API key from <a href="https://console.developers.google.com/apis/credentials" target="_blank" style="color: var(--accent-cyan);">Google Cloud Console</a></p>` : ''}
+          </div>
+        `).join('');
+        youtubeKeyCounter = youtubeApiKeys.length;
+      }
+    }
+
+    // Add YouTube API key
+    function addYoutubeApiKey() {
+      const container = document.getElementById('youtubeApiKeysList');
+      const index = youtubeKeyCounter++;
+
+      const keyGroup = document.createElement('div');
+      keyGroup.className = 'form-group';
+      keyGroup.id = `youtubeKeyGroup_${index}`;
+      keyGroup.innerHTML = `
+        <label class="form-label">API Key #${index + 1}</label>
+        <div class="input-group">
+          <input type="password" id="youtubeApiKey_${index}" class="form-input" placeholder="AIzaSy...">
+          <button class="btn btn-secondary" onclick="toggleYoutubeKeyVisibility(${index})">👁️</button>
+          <button class="btn btn-primary" onclick="testYoutubeConnection(${index})">Test</button>
+          <button class="btn btn-error" onclick="removeYoutubeApiKey(${index})">🗑️</button>
+        </div>
+      `;
+
+      container.appendChild(keyGroup);
+    }
+
+    // Remove YouTube API key
+    function removeYoutubeApiKey(index) {
+      const keyGroup = document.getElementById(`youtubeKeyGroup_${index}`);
+      if (keyGroup) {
+        keyGroup.remove();
+      }
+    }
+
+    // Toggle YouTube API key visibility
+    function toggleYoutubeKeyVisibility(index) {
+      const input = document.getElementById(`youtubeApiKey_${index}`);
+      if (input) {
+        input.type = input.type === 'password' ? 'text' : 'password';
+      }
+    }
+
+    // Test YouTube API connection
+    async function testYoutubeConnection(index) {
+      const apiKey = document.getElementById(`youtubeApiKey_${index}`).value.trim();
+
+      if (!apiKey) {
+        showError('Please enter an API key first');
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/settings/youtube-config/test', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({api_key: apiKey})
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showSuccess(`API Key #${index + 1} is valid! Quota remaining: ${data.quota_remaining || 'Unknown'}`);
+        } else {
+          showError(`API Key #${index + 1} failed: ${data.error || 'Connection failed'}`);
+        }
+      } catch (error) {
+        showError('Error testing connection: ' + error.message);
+      }
+    }
+
+    // Save YouTube config
+    async function saveYoutubeConfig() {
+      // Collect all API keys from inputs
+      const keys = [];
+      for (let i = 0; i < youtubeKeyCounter; i++) {
+        const input = document.getElementById(`youtubeApiKey_${i}`);
+        if (input && input.value.trim()) {
+          keys.push(input.value.trim());
+        }
+      }
+
+      if (keys.length === 0) {
+        showError('Please add at least one API key');
+        return;
+      }
+
+      const config = {
+        api_keys: keys,
+        quota_limit: parseInt(document.getElementById('youtubeQuotaLimit').value),
+        rate_limit_rpm: parseInt(document.getElementById('youtubeRateLimit').value)
+      };
+
+      try {
+        const response = await fetch('/api/settings/youtube-config', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(config)
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          showSuccess('YouTube configuration saved successfully! Keys will rotate automatically when quota is exhausted.');
+          loadYoutubeConfig(); // Reload to update UI
+        } else {
+          showError(data.error || 'Failed to save configuration');
+        }
+      } catch (error) {
+        showError('Error saving configuration: ' + error.message);
+      }
+    }
+
+    // Load YouTube quota usage
+    async function loadYoutubeQuotaUsage() {
+      try {
+        const response = await fetch('/api/settings/youtube-config/quota');
+        const data = await response.json();
+
+        if (data.success) {
+          const quotaLimit = parseInt(document.getElementById('youtubeQuotaLimit').value) || 10000;
+          document.getElementById('youtubeQuotaUsage').textContent =
+            `${data.quota_used || 0} / ${quotaLimit} units`;
+        }
+      } catch (error) {
+        console.error('Error loading quota usage:', error);
+      }
+    }
+
+    // Load YouTube config on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadYoutubeConfig();
+    });
+
+    // ============================================================================
+    // SETTINGS NAVIGATION ACTIVE STATE
+    // ============================================================================
+
+    // Update active navigation item based on scroll position
+    function updateActiveNavItem() {
+      const sections = document.querySelectorAll('.settings-section[id^="section-"]');
+      const navLinks = document.querySelectorAll('.settings-nav-link');
+
+      let currentSection = '';
+      const scrollPosition = window.scrollY + 200; // Offset for sticky nav
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-section') === currentSection) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    // Scroll listener with throttling
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+      if (scrollTimeout) {
+        window.cancelAnimationFrame(scrollTimeout);
+      }
+      scrollTimeout = window.requestAnimationFrame(() => {
+        updateActiveNavItem();
+      });
+    });
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', () => {
+      updateActiveNavItem();
+
+      // Add click listeners to nav links for smooth scrolling
+      document.querySelectorAll('.settings-nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-section');
+          const targetElement = document.getElementById(targetId);
+
+          if (targetElement) {
+            // Calculate offset for header + sticky nav (approx 180px)
+            const offset = 180;
+            const elementPosition = targetElement.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+{%- endblock -%}

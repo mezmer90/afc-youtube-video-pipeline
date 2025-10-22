@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Current AI Video Tools</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 850px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Current AI Video Tools</h1><table><thead><tr><th>Feature</th><th>Details</th></tr></thead><tbody><tr><td>Available Tools</td><td><ul><li>Runway ML (runwayml.com)</li><li>Pika Labs</li></ul></td></tr><tr><td>Access Type</td><td>✅ Immediate access<br>✅ No waitlist<br>✅ Free tier available</td></tr><tr><td>Getting Started</td><td>⚡ 2-minute signup process<br>⚡ No invitation needed<br>⚡ Instant access to creation tools</td></tr><tr><td>Business Benefits</td><td><ul><li>Immediate content creation capability</li><li>Ability to test and iterate quickly</li><li>Create multiple video variations</li><li>Build practical AI video skills</li></ul></td></tr><tr><td>Use Cases</td><td><ul><li>Social media campaigns</li><li>Multiple video variations</li><li>Client deliverables</li><li>Testing audience response</li></ul></td></tr><tr><td>Learning Curve</td><td>📈 Moderate<br>💡 Existing tutorials available<br>💡 Active user community</td></tr><tr><td>Limitations</td><td>⚠️ Quality varies by prompt<br>⚠️ May require some trial and error<br>⚠️ Output length restrictions</td></tr><tr><td>Pricing Model</td><td>• Free tier for testing<br>• Paid tiers for production use<br>• Usage-based billing available</td></tr></tbody></table>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

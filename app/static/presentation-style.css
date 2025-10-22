@@ -1,0 +1,455 @@
+/* ========================================
+   AI Freedom Club - Presentation Slides
+   Presentation-Specific Styles
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-main);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.presentation-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  min-height: 95vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+  padding: 3rem;
+  position: relative;
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+}
+
+.slide:nth-child(even) {
+  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+}
+
+.slide-content {
+  max-width: 1200px;
+  width: 100%;
+  text-align: center;
+  animation: fadeInUp 0.8s ease;
+}
+
+/* Navigation */
+.nav-controls {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(19, 19, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 0.5rem;
+}
+
+.nav-btn {
+  width: 50px;
+  height: 50px;
+  border: none;
+  background: var(--bg-tertiary);
+  color: var(--accent-cyan);
+  font-size: 1.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:hover {
+  background: var(--accent-cyan);
+  color: var(--bg-primary);
+  box-shadow: var(--glow-cyan);
+}
+
+.slide-indicator {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  background: rgba(19, 19, 26, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+/* ========================================
+   SLIDE TYPES
+   ======================================== */
+
+/* Title Slide */
+.title-slide h1 {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.title-slide .subtitle {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-top: 1rem;
+}
+
+.title-slide .channel-name {
+  margin-top: 3rem;
+  font-size: 1.2rem;
+  color: var(--accent-purple);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Content Slide */
+.content-slide h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.content-slide p {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.content-slide ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+.content-slide li {
+  font-size: 1.3rem;
+  padding: 1rem 2rem;
+  margin-bottom: 1rem;
+  background: var(--bg-tertiary);
+  border-left: 4px solid var(--accent-cyan);
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+}
+
+.content-slide li:hover {
+  border-left-color: var(--accent-purple);
+  background: rgba(0, 212, 255, 0.1);
+  transform: translateX(10px);
+}
+
+/* Comparison Table Slide */
+.comparison-slide table {
+  width: 100%;
+  max-width: 1000px;
+  margin: 2rem auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.comparison-slide th {
+  background: var(--accent-cyan);
+  color: var(--bg-primary);
+  padding: 1.5rem;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.comparison-slide td {
+  padding: 1.5rem;
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.comparison-slide tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-slide tr:hover td {
+  background: rgba(0, 212, 255, 0.05);
+}
+
+/* Pros & Cons Slide */
+.pros-cons-slide .split-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 2rem auto;
+}
+
+.pros-box, .cons-box {
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  min-height: 400px;
+}
+
+.pros-box {
+  background: rgba(0, 255, 136, 0.05);
+  border: 2px solid var(--success);
+}
+
+.cons-box {
+  background: rgba(255, 51, 102, 0.05);
+  border: 2px solid var(--error);
+}
+
+.pros-box h3 {
+  color: var(--success);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.cons-box h3 {
+  color: var(--error);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.pros-box ul, .cons-box ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.pros-box li, .cons-box li {
+  font-size: 1.2rem;
+  padding: 0.75rem 0;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.pros-box li::before {
+  content: "✓ ";
+  color: var(--success);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-right: 0.75rem;
+}
+
+.cons-box li::before {
+  content: "✗ ";
+  color: var(--error);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-right: 0.75rem;
+}
+
+/* Image Slide */
+.image-slide img {
+  max-width: 90%;
+  max-height: 70vh;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  object-fit: contain;
+}
+
+.image-slide .image-caption {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+/* Tool Showcase Slide */
+.tool-showcase-slide .tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+}
+
+.tool-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.tool-card:hover {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-lg), var(--glow-cyan);
+  transform: translateY(-10px);
+}
+
+.tool-card h3 {
+  color: var(--accent-cyan);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.tool-card p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.tool-card .tool-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent-purple);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.tool-card .tool-link:hover {
+  color: var(--accent-cyan);
+}
+
+/* CTA Slide */
+.cta-slide h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.cta-slide .cta-buttons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+
+.cta-slide .btn {
+  padding: 1.5rem 3rem;
+  font-size: 1.2rem;
+}
+
+/* ========================================
+   IMAGE SUPPORT
+   ======================================== */
+
+.slide-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  margin: 2rem auto;
+  display: block;
+}
+
+.slide-image.size-small {
+  max-width: 400px;
+}
+
+.slide-image.size-medium {
+  max-width: 600px;
+}
+
+.slide-image.size-large {
+  max-width: 900px;
+}
+
+.slide-image.size-full {
+  max-width: 100%;
+}
+
+.image-container {
+  position: relative;
+  display: inline-block;
+  margin: 2rem auto;
+}
+
+.image-container img {
+  display: block;
+}
+
+.image-caption {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+  .title-slide h1 {
+    font-size: 2.5rem;
+  }
+
+  .content-slide h2 {
+    font-size: 2rem;
+  }
+
+  .content-slide p,
+  .content-slide li {
+    font-size: 1.1rem;
+  }
+
+  .pros-cons-slide .split-container,
+  .tool-showcase-slide .tool-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .comparison-slide table {
+    font-size: 0.9rem;
+  }
+
+  .comparison-slide th,
+  .comparison-slide td {
+    padding: 1rem;
+  }
+
+  .nav-controls {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .slide {
+    padding: 2rem 1rem;
+  }
+}

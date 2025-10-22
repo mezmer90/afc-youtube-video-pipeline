@@ -1,0 +1,333 @@
+{%- extends "base.html" -%}
+
+{%- block title -%}Trend Finder{%- endblock -%}
+
+{%- block page_title -%}Trend Finder{%- endblock -%}
+
+{%- block extra_css -%}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/trends.css') }}">
+{%- endblock -%}
+
+{%- block content -%}
+<div class="container">
+    <header>
+        <h1>🔥 Trend Finder</h1>
+        <p class="subtitle">Discover quick wins and emerging topics using YouTube's trending API + Claude AI analysis</p>
+    </header>
+
+    <div id="messageContainer"></div>
+
+    <!-- Main Tabs Navigation -->
+    <div class="tabs" style="margin-bottom: 30px; border-bottom: 3px solid var(--border-color);">
+        <button class="tab active" onclick="switchMainTab('search')">🔍 Search Trends</button>
+        <button class="tab" onclick="switchMainTab('discover')">💡 Discover Topics</button>
+        <button class="tab" onclick="switchMainTab('favorites')">❤️ Favorites <span id="favoritesCount"></span></button>
+        <button class="tab" id="resultsTabBtn" onclick="switchMainTab('results')" style="display: none;">📊 Results</button>
+    </div>
+
+    <!-- Tab 1: Search Trends -->
+    <div class="tab-content active" id="searchTab">
+        <div class="controls">
+            <h3 style="margin-bottom: 10px;">🔍 Find Trending Videos</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">
+                Enter a keyword and timeframe. Claude AI will filter videos using your <a href="#" onclick="openThingsILikeSettings(); return false;" style="color: var(--accent-cyan);">Things I Like</a> preferences.
+            </p>
+
+            <div class="control-row">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label>Keyword or Phrase <span style="color: var(--error);">*</span></label>
+                    <input type="text" id="keyword" placeholder="e.g., ai tools, productivity hacks, content creation" required>
+                </div>
+                <div class="form-group">
+                    <label>Timeframe</label>
+                    <select id="timeframe">
+                        <option value="24h">Last 24 Hours</option>
+                        <option value="7d" selected>Last 7 Days</option>
+                        <option value="30d">Last 30 Days</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Max Videos</label>
+                    <select id="maxVideos">
+                        <option value="100">100 videos (~200 quota)</option>
+                        <option value="200">200 videos (~400 quota)</option>
+                        <option value="300" selected>300 videos (~600 quota)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn btn-primary" onclick="runSimpleScan()" style="flex: 1;">🔍 Find Trends</button>
+                <button class="btn btn-secondary" onclick="openThingsILikeSettings()">⚙️ Configure Preferences</button>
+            </div>
+
+            <div style="margin-top: 15px; padding: 12px; background: rgba(0, 212, 255, 0.1); border-left: 4px solid var(--accent-cyan); border-radius: 6px; font-size: 13px; color: var(--text-primary);">
+                <strong style="color: var(--accent-cyan);">How it works:</strong> Searches top videos for your keyword → Claude AI filters using your preferences → Shows Quick Wins, Emerging Topics & Breakouts
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-header">
+                <span class="progress-title">Scanning for trending videos...</span>
+                <button class="cancel-btn" onclick="cancelScan()">Cancel</button>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-log" id="progressLog"></div>
+        </div>
+    </div>
+
+    <!-- Tab 2: Discover Topics -->
+    <div class="tab-content" id="discoverTab">
+        <div style="background: var(--bg-secondary); padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="background: rgba(0, 212, 255, 0.1); padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--accent-cyan);">
+                <h3 style="margin: 0 0 10px 0; font-size: 16px;">💡 Discover Trending Topics</h3>
+                <p style="margin: 0 0 15px 0; font-size: 14px; color: var(--text-secondary);">
+                    Use Perplexity AI to find what's currently trending in your areas of interest. Get keyword ideas to search for!
+                </p>
+                <button class="btn btn-primary" onclick="discoverTrendingTopics()" id="discoverBtn">🔍 Find Trending Topics</button>
+                <span id="discoverLoading" style="display: none; margin-left: 10px; color: var(--text-secondary);">
+                    <span style="display: inline-block;">⏳</span> Searching Perplexity...
+                </span>
+            </div>
+
+            <div id="trendingTopicsContainer" style="display: none;">
+                <div style="background: var(--bg-secondary); padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid var(--border-color); cursor: pointer;" onclick="toggleSection('trendingTopicsListMain', 'trendingToggleMain')">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0 0 5px 0; font-size: 14px; color: var(--text-secondary);">
+                                📊 Based on your interests: <span id="interestsUsed" style="color: var(--accent-cyan);"></span>
+                            </h4>
+                            <p style="margin: 0; font-size: 12px; color: var(--text-muted);" id="usageInfo"></p>
+                        </div>
+                        <span id="trendingToggleMain" style="font-size: 20px; color: var(--accent-cyan); user-select: none;">▼</span>
+                    </div>
+                </div>
+                <div id="trendingTopicsListMain">
+                    <div id="trendingTopicsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 3: Favorites -->
+    <div class="tab-content" id="favoritesTab">
+        <div style="background: var(--bg-secondary); padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <h2 style="margin: 0 0 20px 0; color: var(--text-primary); display: flex; align-items: center; gap: 10px;">
+                ❤️ Favorites
+            </h2>
+
+            <div class="tabs" style="margin-bottom: 20px;">
+                <button class="tab active" onclick="switchFavoritesTab('topics')">⭐ Topics</button>
+                <button class="tab" onclick="switchFavoritesTab('videos')">🎥 Videos</button>
+            </div>
+
+            <!-- Favorite Topics Sub-Tab -->
+            <div class="tab-content active" id="favoriteTopicsTab">
+                <div id="favoriteTopicsList">
+                    <p style="text-align: center; color: var(--text-muted); padding: 40px;">No favorite topics yet. Star topics from the Discover section!</p>
+                </div>
+            </div>
+
+            <!-- Favorite Videos Sub-Tab -->
+            <div class="tab-content" id="favoriteVideosTab">
+                <div class="video-grid" id="favoritesGridMain"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 4: Results (Hidden by default, shown after search) -->
+    <div class="tab-content" id="resultsTab" style="display: none;">
+        <div class="results-container" id="resultsContainer">
+            <div class="results-header">
+                <div>
+                    <h2>Results</h2>
+                </div>
+                <button class="btn btn-secondary" onclick="clearResults()" style="padding: 8px 16px; font-size: 13px;">🗑️ Clear Results</button>
+            </div>
+            <div class="results-header">
+                <div class="results-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="totalVideos">0</div>
+                        <div class="stat-label">Total Found</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="trendingVideos">0</div>
+                        <div class="stat-label">Trending</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="quotaUsed">0</div>
+                        <div class="stat-label">Quota Used</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Sub-Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('videos')">📹 All Videos</button>
+                <button class="tab" onclick="switchTab('quickwins')" id="quickwinsTabBtn" style="display: none;">⚡ Quick Wins</button>
+                <button class="tab" onclick="switchTab('emerging')" id="emergingTabBtn" style="display: none;">🔥 Emerging Topics</button>
+                <button class="tab" onclick="switchTab('breakouts')" id="breakoutsTabBtn" style="display: none;">🚀 Breakouts</button>
+                <button class="tab" onclick="switchTab('filtered')" id="filteredTabBtn" style="display: none;">🚫 Filtered Out (Debug)</button>
+                <button class="tab" onclick="switchTab('favorites')">⭐ Favorites</button>
+            </div>
+
+            <!-- All Videos -->
+            <div class="tab-content active" id="videosTab">
+                <div style="background: rgba(19, 19, 26, 0.7); padding: 12px 15px; border-radius: 8px; margin-bottom: 15px; cursor: pointer; border: 1px solid var(--border-color);" onclick="toggleSection('videoGrid', 'videoToggle')">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="margin: 0; font-size: 14px; color: var(--text-primary);">📹 Video Results</h4>
+                        <span id="videoToggle" style="font-size: 20px; color: var(--accent-cyan); user-select: none;">▼</span>
+                    </div>
+                </div>
+                <div class="video-grid" id="videoGrid"></div>
+            </div>
+
+            <!-- Quick Wins -->
+            <div class="tab-content" id="quickwinsTab">
+                <div style="background: rgba(19, 19, 26, 0.7); padding: 12px 15px; border-radius: 8px; margin-bottom: 15px; cursor: pointer; border: 1px solid var(--border-color);" onclick="toggleSection('quickwinsGrid', 'quickwinsToggle')">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="margin: 0; font-size: 14px; color: var(--text-primary);">⚡ Quick Wins</h4>
+                        <span id="quickwinsToggle" style="font-size: 20px; color: var(--accent-cyan); user-select: none;">▼</span>
+                    </div>
+                </div>
+                <div class="video-grid" id="quickwinsGrid"></div>
+            </div>
+
+            <!-- Emerging Topics -->
+            <div class="tab-content" id="emergingTab">
+                <div style="background: rgba(19, 19, 26, 0.7); padding: 12px 15px; border-radius: 8px; margin-bottom: 15px; cursor: pointer; border: 1px solid var(--border-color);" onclick="toggleSection('emergingTopics', 'emergingToggle')">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="margin: 0; font-size: 14px; color: var(--text-primary);">🔥 Emerging Topics</h4>
+                        <span id="emergingToggle" style="font-size: 20px; color: var(--accent-cyan); user-select: none;">▼</span>
+                    </div>
+                </div>
+                <div class="trend-topics" id="emergingTopics"></div>
+            </div>
+
+            <!-- Breakouts -->
+            <div class="tab-content" id="breakoutsTab">
+                <div style="background: rgba(19, 19, 26, 0.7); padding: 12px 15px; border-radius: 8px; margin-bottom: 15px; cursor: pointer; border: 1px solid var(--border-color);" onclick="toggleSection('breakoutsGrid', 'breakoutsToggle')">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="margin: 0; font-size: 14px; color: var(--text-primary);">🚀 Breakouts</h4>
+                        <span id="breakoutsToggle" style="font-size: 20px; color: var(--accent-cyan); user-select: none;">▼</span>
+                    </div>
+                </div>
+                <div class="video-grid" id="breakoutsGrid"></div>
+            </div>
+
+            <!-- Filtered Out (Debug) -->
+            <div class="tab-content" id="filteredTab">
+                <div style="background: rgba(255, 170, 0, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--warning);">
+                    <strong>🔍 Debug Mode:</strong> These videos were analyzed by Claude AI but filtered out based on your preferences. Review them to see if the filtering is working correctly.
+                </div>
+                <div class="video-grid" id="filteredGrid"></div>
+            </div>
+
+            <!-- Favorites -->
+            <div class="tab-content" id="favoritesResultsTab">
+                <div class="video-grid" id="favoritesGrid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Things I Like Settings Modal -->
+<div id="settingsModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">🎯 Things I Like - Preferences</h3>
+            <button class="close-btn" onclick="closeSettingsModal()">&times;</button>
+        </div>
+
+        <div class="settings-section">
+            <h4>Keywords / Topics I Like to Make Content About</h4>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;">Add keywords for topics you want to discover trending videos about. These will be used for targeted searches.</p>
+            <div class="keyword-list" id="keywordList"></div>
+            <div class="keyword-input-row">
+                <input type="text" id="newKeyword" placeholder="e.g., AI tools, SEO hacks, productivity tips" onkeypress="if(event.key==='Enter') addKeyword()">
+                <button class="add-keyword-btn" onclick="addKeyword()">+ Add</button>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h4>Content Style Preference</h4>
+            <select id="modalContentStyle" style="width: 100%;">
+                <option value="any">Any Style</option>
+                <option value="tutorials">Tutorials/How-To</option>
+                <option value="reviews">Reviews/Comparisons</option>
+                <option value="news">News/Updates</option>
+                <option value="listicles">Top 10 Lists</option>
+                <option value="case_studies">Case Studies</option>
+            </select>
+        </div>
+
+        <div class="settings-section">
+            <h4>Target Audience Level</h4>
+            <select id="modalAudienceLevel" style="width: 100%;">
+                <option value="any">Any Level</option>
+                <option value="beginners">Beginners</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+        </div>
+
+        <div class="settings-section">
+            <h4>Notes (Optional)</h4>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;">Add any additional context about your content interests.</p>
+            <textarea id="modalNotes" placeholder="e.g., I focus on beginner-friendly tech tutorials for small businesses..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeSettingsModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveSettings()">💾 Save Preferences</button>
+        </div>
+    </div>
+</div>
+{%- endblock -%}
+
+{%- block extra_js -%}
+<script src="{{ url_for('static', filename='js/trends.js') }}"></script>
+<script>
+// Main tab switching function (for top-level tabs)
+function switchMainTab(tabName) {
+    // Hide all main tab contents
+    document.querySelectorAll('#searchTab, #discoverTab, #favoritesTab, #resultsTab').forEach(tab => {
+        tab.classList.remove('active');
+        tab.style.display = 'none';
+    });
+
+    // Remove active class from all main tab buttons
+    document.querySelectorAll('.tabs > .tab').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // Show selected tab
+    const selectedTab = document.getElementById(tabName + 'Tab');
+    if (selectedTab) {
+        selectedTab.classList.add('active');
+        selectedTab.style.display = 'block';
+    }
+
+    // Activate corresponding button
+    const buttons = document.querySelectorAll('.tabs > .tab');
+    if (tabName === 'search') buttons[0].classList.add('active');
+    else if (tabName === 'discover') buttons[1].classList.add('active');
+    else if (tabName === 'favorites') buttons[2].classList.add('active');
+    else if (tabName === 'results') buttons[3].classList.add('active');
+}
+
+// Override displayResults to show results tab
+const originalDisplayResults = displayResults;
+displayResults = function(result) {
+    originalDisplayResults(result);
+
+    // Show and switch to results tab
+    document.getElementById('resultsTabBtn').style.display = 'block';
+    document.getElementById('resultsTab').style.display = 'block';
+    switchMainTab('results');
+};
+</script>
+{%- endblock -%}

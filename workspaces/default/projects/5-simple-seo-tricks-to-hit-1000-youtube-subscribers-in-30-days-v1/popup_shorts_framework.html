@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shorts Optimization Framework</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 900px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Shorts Optimization Framework</h1><div class='container'><div class='column'><h2>Step 1: Optimal Duration & Structure</h2><ul><li>Target length: 50-60 seconds (averages 1.7M views)</li><li>First 3 seconds: Hook with question/bold statement</li><li>Seconds 3-50: Deliver core value/content</li><li>Final 10 seconds: Specific call-to-action</li></ul></div><div class='column'><h2>Step 2: Discovery Engine Setup</h2><ul><li>Leverage 5.91% engagement rate (higher than TikTok/Instagram)</li><li>Target new viewers (99.8% of views from non-subscribers)</li><li>Post 2-3 Shorts daily during growth phase</li><li>Use batch creation for consistency</li></ul></div></div><h2>Step 3: Content Structure Example</h2><table><thead><tr><th>Section</th><th>Implementation</th></tr></thead><tbody><tr><td>Hook (0-3s)</td><td>'This YouTube trick got me 1,000 subscribers in 30 days'</td></tr><tr><td>Value (3-50s)</td><td>Quick, actionable tip with immediate implementation value</td></tr><tr><td>CTA (50-60s)</td><td>Specific benefit-focused call to action</td></tr></tbody></table><div class='dos'><h2>💡 Pro Tips</h2><ul><li>Focus on discovery potential over subscriber content</li><li>Maintain consistent posting schedule</li><li>Track engagement metrics in YouTube Studio</li><li>Create content in batches for efficiency</li></ul></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

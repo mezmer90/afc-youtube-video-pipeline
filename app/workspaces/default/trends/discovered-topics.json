@@ -1,0 +1,1178 @@
+{
+  "timestamp": "2025-10-21T10:28:07.149856",
+  "interests": [
+    "AI tools and automation",
+    "ChatGPT and other AI news for business owners",
+    "Google and Meta advertising",
+    "Productivity and workflow tools",
+    "SaaS deals and software",
+    "Prompt engineering techniques",
+    "Business automation",
+    "YouTube growth strategies",
+    "Tech news and launches",
+    "Marketing automation tools"
+  ],
+  "topics": [
+    {
+      "keyword": "OpenAI & Broadcom Custom AI Chips Partnership",
+      "why_trending": "OpenAI announced a multibillion-dollar partnership with Broadcom to design custom accelerator hardware for future data centers, with a roadmap running through 2029[3][4]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=jg8f0M-1uu8",
+        "https://techcrunch.com/2025/10/14/openai-and-broadcom-partner-on-ai-hardware/"
+      ],
+      "seo_keywords": [
+        "OpenAI Broadcom partnership",
+        "custom AI chips",
+        "AI accelerator hardware",
+        "AI data centers 2025",
+        "OpenAI infrastructure"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "OpenAI announced a multibillion-dollar partnership with Broadcom to design custom accelerator hardware for future data centers, with a roadmap running through 2029[3][4]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "Cline CLI Multi-Agent System",
+      "why_trending": "Cline Core CLI emerged as a powerful multi-agent framework for AI automation, generating significant discussion in the developer community[4]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=E3uOlnPa144"
+      ],
+      "seo_keywords": [
+        "Cline CLI",
+        "multi-agent AI",
+        "AI development tools",
+        "agent frameworks",
+        "AI automation coding"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Cline Core CLI emerged as a powerful multi-agent framework for AI automation, generating significant discussion in the developer community[4]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "Claude Haiku 4.5 Release",
+      "why_trending": "Anthropic launched Claude Haiku 4.5, the latest version of their fast and efficient AI model[4]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=E3uOlnPa144"
+      ],
+      "seo_keywords": [
+        "Claude Haiku 4.5",
+        "Anthropic AI",
+        "lightweight AI models",
+        "Claude API",
+        "conversational AI"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Anthropic launched Claude Haiku 4.5, the latest version of their fast and efficient AI model[4]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "NVIDIA DGX Spark",
+      "why_trending": "NVIDIA unveiled the DGX Spark system priced at $4,000, making enterprise AI hardware more accessible[4]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=E3uOlnPa144"
+      ],
+      "seo_keywords": [
+        "NVIDIA DGX Spark",
+        "AI hardware 2025",
+        "affordable AI computing",
+        "NVIDIA GPU",
+        "enterprise AI"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "NVIDIA unveiled the DGX Spark system priced at $4,000, making enterprise AI hardware more accessible[4]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "Microsoft MAI-Image-1 Text-to-Image",
+      "why_trending": "Microsoft released MAI-Image-1, a new text-to-image generation model competing with existing AI image generators[4]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=E3uOlnPa144"
+      ],
+      "seo_keywords": [
+        "Microsoft MAI-Image-1",
+        "text to image AI",
+        "AI image generation",
+        "Microsoft AI tools",
+        "generative AI art"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Microsoft released MAI-Image-1, a new text-to-image generation model competing with existing AI image generators[4]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "Google NotebookLM Updates",
+      "why_trending": "Google enhanced NotebookLM with new features for AI-powered note-taking and research automation[4]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=E3uOlnPa144"
+      ],
+      "seo_keywords": [
+        "Google NotebookLM",
+        "AI note-taking",
+        "research automation",
+        "Google AI tools",
+        "productivity AI"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Google enhanced NotebookLM with new features for AI-powered note-taking and research automation[4]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "AI Code Assistants Surge",
+      "why_trending": "AI code assistants saw explosive growth with 4,100% increase in interest, transforming software development workflows[7]",
+      "when_date": "October 2025",
+      "links": [
+        "https://explodingtopics.com/blog/trending-topics"
+      ],
+      "seo_keywords": [
+        "AI code assistant",
+        "coding automation",
+        "AI programming tools",
+        "developer productivity",
+        "automated coding"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "AI code assistants saw explosive growth with 4,100% increase in interest, transforming software development workflows[7]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "YouTube Automation with Faceless Channels",
+      "why_trending": "Faceless YouTube automation reached new heights with AI voiceovers and advanced editing tools enabling passive income streams[1][2]",
+      "when_date": "August-October 2025",
+      "links": [
+        "https://www.nexlev.io/best-faceless-youtube-automation-niches-for-august-2025",
+        "https://www.mailmodo.com/guides/youtube-automation-examples/"
+      ],
+      "seo_keywords": [
+        "YouTube automation",
+        "faceless YouTube channels",
+        "AI voiceover",
+        "passive income YouTube",
+        "content automation"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Faceless YouTube automation reached new heights with AI voiceovers and advanced editing tools enabling passive income streams[1][2]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "Google Mixboard and Creative AI Collaboration Tools",
+      "why_trending": "Google launched Mixboard alongside other creative AI platforms like Adobe Firefly Boards and Midjourney, transforming digital collaboration for marketing teams[3]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=jg8f0M-1uu8",
+        "https://growthrocks.com/blog/mixboard/"
+      ],
+      "seo_keywords": [
+        "Google Mixboard",
+        "AI collaboration tools",
+        "creative AI platforms",
+        "digital mood boards",
+        "AI marketing tools"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Google launched Mixboard alongside other creative AI platforms like Adobe Firefly Boards and Midjourney, transforming digital collaboration for marketing teams[3]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "Apple M5 Chip for AI Processing",
+      "why_trending": "Apple unveiled the M5 chip described as a \"monster\" for AI processing capabilities, advancing on-device AI performance[4]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=E3uOlnPa144"
+      ],
+      "seo_keywords": [
+        "Apple M5 chip",
+        "AI processing chip",
+        "Apple silicon",
+        "on-device AI",
+        "Mac AI performance"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Apple unveiled the M5 chip described as a \"monster\" for AI processing capabilities, advancing on-device AI performance[4]",
+      "source_interest": "AI tools and automation"
+    },
+    {
+      "keyword": "Sendwin Cloud Browser Multi-Account Management",
+      "why_trending": "Featured as top productivity tool for 2025 with zero-trust isolation and native multi-login capabilities, gaining attention for managing multiple accounts securely",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=2HlXsQ_ccB8",
+        "https://blog.send.win/"
+      ],
+      "seo_keywords": [
+        "cloud browser 2025",
+        "multi-account management",
+        "secure browsing tools",
+        "proxy session binding",
+        "productivity browser"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Featured as top productivity tool for 2025 with zero-trust isolation and native multi-login capabilities, gaining attention for managing multiple accounts securely",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "Top AI Productivity Apps October 2025",
+      "why_trending": "Major AI productivity apps compilation showing AI saving professionals 52 minutes daily and automating 30% of complex tasks",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.aiapps.com/blog/ai-apps-boost-productivity/"
+      ],
+      "seo_keywords": [
+        "AI productivity apps",
+        "workflow automation 2025",
+        "AI task management",
+        "generative AI tools",
+        "productivity automation"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Major AI productivity apps compilation showing AI saving professionals 52 minutes daily and automating 30% of complex tasks",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "Bluebird Pomodoro Timer App Review",
+      "why_trending": "Gained popularity with 4.8/5 stars rating featuring non-pausable focus timer and distraction blocker using Apple's FamilyActivityPicker API",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.aiapps.com/blog/ai-apps-boost-productivity/"
+      ],
+      "seo_keywords": [
+        "Pomodoro technique app",
+        "focus timer 2025",
+        "distraction blocker",
+        "time management app",
+        "procrastination solution"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Gained popularity with 4.8/5 stars rating featuring non-pausable focus timer and distraction blocker using Apple's FamilyActivityPicker API",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "Best 25 Productivity Tools and Sites 2025",
+      "why_trending": "Comprehensive roundup of essential productivity tools including ClickUp, Asana, Notion, Obsidian, Zapier, and Make with tailored stacks for different professions",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=2HlXsQ_ccB8"
+      ],
+      "seo_keywords": [
+        "productivity tools 2025",
+        "best productivity apps",
+        "project management software",
+        "automation platforms",
+        "workflow optimization"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Comprehensive roundup of essential productivity tools including ClickUp, Asana, Notion, Obsidian, Zapier, and Make with tailored stacks for different professions",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "Granola AI Meeting Notes and Scribe AI",
+      "why_trending": "AI-powered tools for automating meeting notes and workflow documentation gaining traction among professionals",
+      "when_date": "February 2025 (trending into October)",
+      "links": [
+        "https://www.youtube.com/watch?v=gqqvI1oJdZs"
+      ],
+      "seo_keywords": [
+        "AI meeting notes",
+        "Granola AI",
+        "Scribe AI",
+        "automated documentation",
+        "meeting productivity"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "AI-powered tools for automating meeting notes and workflow documentation gaining traction among professionals",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "Keep Productive App Reviews 2025",
+      "why_trending": "Francesco D'Alessio's channel featuring deep-dive reviews of Notion, Todoist, and ClickUp with practical comparison guides",
+      "when_date": "2025",
+      "links": [
+        "https://wperp.com/68126/top-youtube-channels-to-improve-productivity/"
+      ],
+      "seo_keywords": [
+        "productivity app reviews",
+        "Notion vs Todoist",
+        "task management comparison",
+        "productivity software guide",
+        "app workflow setup"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Francesco D'Alessio's channel featuring deep-dive reviews of Notion, Todoist, and ClickUp with practical comparison guides",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "AI Voice Productivity Tools - Willow and IdeaShell",
+      "why_trending": "Voice-based productivity apps trending with Willow offering Mac dictation and IdeaShell turning voice notes into actionable tasks",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.aiapps.com/blog/ai-apps-boost-productivity/"
+      ],
+      "seo_keywords": [
+        "voice productivity apps",
+        "AI dictation software",
+        "voice note apps",
+        "hands-free productivity",
+        "Mac productivity tools"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Voice-based productivity apps trending with Willow offering Mac dictation and IdeaShell turning voice notes into actionable tasks",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "Raycast Mobile iPhone Productivity",
+      "why_trending": "Desktop productivity workflows extended to iPhone with AI-driven tools for mobile professionals",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.aiapps.com/blog/ai-apps-boost-productivity/"
+      ],
+      "seo_keywords": [
+        "iPhone productivity apps",
+        "mobile workflow tools",
+        "Raycast mobile",
+        "AI mobile productivity",
+        "cross-platform productivity"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Desktop productivity workflows extended to iPhone with AI-driven tools for mobile professionals",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "Notion and Craft Workspace Comparison",
+      "why_trending": "AI-powered workspace tools competing for content creators with enhanced organization and creation features",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.aiapps.com/blog/ai-apps-boost-productivity/",
+        "https://www.youtube.com/watch?v=gqqvI1oJdZs"
+      ],
+      "seo_keywords": [
+        "Notion alternatives 2025",
+        "Craft app review",
+        "content creation tools",
+        "workspace organization",
+        "AI writing assistants"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "AI-powered workspace tools competing for content creators with enhanced organization and creation features",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "Relay vs Zapier Automation Platforms",
+      "why_trending": "Next-generation automation tools comparison as professionals seek alternatives to traditional automation platforms",
+      "when_date": "2025",
+      "links": [
+        "https://www.youtube.com/watch?v=gqqvI1oJdZs",
+        "https://www.youtube.com/watch?v=2HlXsQ_ccB8"
+      ],
+      "seo_keywords": [
+        "workflow automation tools",
+        "Zapier alternatives",
+        "Relay automation",
+        "no-code automation",
+        "business process automation"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Next-generation automation tools comparison as professionals seek alternatives to traditional automation platforms",
+      "source_interest": "Productivity and workflow tools"
+    },
+    {
+      "keyword": "Black Friday SaaS Deals 2025 - Complete Guide",
+      "why_trending": "Major SaaS companies announced early Black Friday deals starting October-November 2025, with discounts up to 90% on lifetime and annual plans from EngageBay, Agency Handy, Internxt, and others[2][9]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.engagebay.com/blog/black-friday-saas-deals-2025/",
+        "https://www.bolddesk.com/blogs/saas-black-friday-deals"
+      ],
+      "seo_keywords": [
+        "black friday saas deals",
+        "saas discounts 2025",
+        "software deals november",
+        "lifetime saas deals",
+        "saas black friday"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Major SaaS companies announced early Black Friday deals starting October-November 2025, with discounts up to 90% on lifetime and annual plans from EngageBay, Agency Handy, Internxt, and others[2][9]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "Best SaaS Lifetime Deals October 2025",
+      "why_trending": "Over 576 active SaaS lifetime deals released across multiple platforms including exclusive offers from Pabbly Connect, Nexuscale, Feedspace, and AI-powered tools[1][3]",
+      "when_date": "October 2025",
+      "links": [
+        "https://saaspirate.com",
+        "https://msbdigital.com/saas-deals-and-discounts/"
+      ],
+      "seo_keywords": [
+        "saas lifetime deals",
+        "lifetime software deals",
+        "saas october 2025",
+        "appsumo deals",
+        "lifetime access software"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Over 576 active SaaS lifetime deals released across multiple platforms including exclusive offers from Pabbly Connect, Nexuscale, Feedspace, and AI-powered tools[1][3]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "EngageBay Black Friday 2025 - 20% Off for Life",
+      "why_trending": "EngageBay launched a massive Black Friday promotion offering 20% lifetime discount on all plans plus 50,000 free email credits and free HubSpot migration, valid November 14 - December 5, 2025[2]",
+      "when_date": "October 2025 (announced)",
+      "links": [
+        "https://www.engagebay.com/blog/black-friday-saas-deals-2025/",
+        "https://www.bolddesk.com/blogs/saas-black-friday-deals"
+      ],
+      "seo_keywords": [
+        "engagebay discount",
+        "crm black friday",
+        "marketing automation deals",
+        "hubspot alternative",
+        "email marketing deals"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "EngageBay launched a massive Black Friday promotion offering 20% lifetime discount on all plans plus 50,000 free email credits and free HubSpot migration, valid November 14 - December 5, 2025[2]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "Agency Handy 70% Off Deal Review",
+      "why_trending": "Agency Handy announced up to 70% off on yearly plans and 30% off monthly plans for Black Friday 2025, targeting agency owners and freelancers[2]",
+      "when_date": "October 2025 (announced for November 20 - December 1)",
+      "links": [
+        "https://www.engagebay.com/blog/black-friday-saas-deals-2025/",
+        "https://www.agencyhandy.com/black-friday-saas-deal/"
+      ],
+      "seo_keywords": [
+        "agency handy discount",
+        "agency management software",
+        "client portal software",
+        "freelancer tools",
+        "project management deals"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Agency Handy announced up to 70% off on yearly plans and 30% off monthly plans for Black Friday 2025, targeting agency owners and freelancers[2]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "AI SaaS Tools with Lifetime Deals - October 2025",
+      "why_trending": "Multiple AI-powered SaaS tools launched lifetime deals including Amallo (chat with AI models), Dialora (AI voice agents), Bika.ai (no-code AI automation), and Prosp (LinkedIn outreach)[1]",
+      "when_date": "October 2025",
+      "links": [
+        "https://saaspirate.com",
+        "https://msbdigital.com/saas-deals-and-discounts/"
+      ],
+      "seo_keywords": [
+        "ai saas tools",
+        "ai software deals",
+        "ai automation tools",
+        "ai lifetime deals",
+        "ai business software"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Multiple AI-powered SaaS tools launched lifetime deals including Amallo (chat with AI models), Dialora (AI voice agents), Bika.ai (no-code AI automation), and Prosp (LinkedIn outreach)[1]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "Internxt 90% Discount - Lifetime Cloud Storage Deal",
+      "why_trending": "Internxt, a privacy-first cloud storage platform, announced a massive 90% discount on lifetime and annual plans valid from November 3 - January 3, 2025[2]",
+      "when_date": "October 2025 (announced)",
+      "links": [
+        "https://www.engagebay.com/blog/black-friday-saas-deals-2025/"
+      ],
+      "seo_keywords": [
+        "internxt discount",
+        "cloud storage deals",
+        "encrypted cloud storage",
+        "lifetime cloud storage",
+        "privacy cloud storage"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Internxt, a privacy-first cloud storage platform, announced a massive 90% discount on lifetime and annual plans valid from November 3 - January 3, 2025[2]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "Onethread Lifetime Deal at 70% Off",
+      "why_trending": "Onethread project management platform released a lifetime deal with 70% discount, offering centralized workspace for projects, sprints, and timesheets with no renewal costs[2]",
+      "when_date": "October 2025 (valid November 25 - December 3)",
+      "links": [
+        "https://www.engagebay.com/blog/black-friday-saas-deals-2025/"
+      ],
+      "seo_keywords": [
+        "onethread lifetime deal",
+        "project management lifetime",
+        "team collaboration software",
+        "lifetime saas deals",
+        "project management discount"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Onethread project management platform released a lifetime deal with 70% discount, offering centralized workspace for projects, sprints, and timesheets with no renewal costs[2]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "Top 15 White Label SaaS Platforms October 2025",
+      "why_trending": "Comprehensive guide released covering the best white label SaaS platforms available for reselling in October 2025, helping businesses build their brand and expand revenue streams[5]",
+      "when_date": "October 2025",
+      "links": [
+        "https://insighto.ai/blog/white-label-saas/"
+      ],
+      "seo_keywords": [
+        "white label saas",
+        "reseller saas platforms",
+        "saas reselling",
+        "white label software",
+        "saas business opportunity"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Comprehensive guide released covering the best white label SaaS platforms available for reselling in October 2025, helping businesses build their brand and expand revenue streams[5]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "Saleshandy 30% Off - Email Outreach Tool Deal",
+      "why_trending": "Saleshandy email outreach platform announced 30% off annual plans with code MMBF30, valid November 24 - December 6, 2025, for automated cold email sequences and advanced tracking[2]",
+      "when_date": "October 2025 (announced)",
+      "links": [
+        "https://www.engagebay.com/blog/black-friday-saas-deals-2025/"
+      ],
+      "seo_keywords": [
+        "saleshandy discount",
+        "email outreach tools",
+        "cold email software",
+        "sales automation deals",
+        "email tracking software"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Saleshandy email outreach platform announced 30% off annual plans with code MMBF30, valid November 24 - December 6, 2025, for automated cold email sequences and advanced tracking[2]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "B2B SaaS Investment Guide - October 2025 Top Stocks",
+      "why_trending": "Analysis released identifying the 10 best B2B SaaS companies for investment in October 2025, focusing on proven execution and competitive moats[7]",
+      "when_date": "October 2025",
+      "links": [
+        "https://blog.valuesense.io/10-best-b2b-saas-for-october-2025/"
+      ],
+      "seo_keywords": [
+        "b2b saas stocks",
+        "saas investment 2025",
+        "saas companies investment",
+        "tech stocks october",
+        "saas portfolio strategy"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Analysis released identifying the 10 best B2B SaaS companies for investment in October 2025, focusing on proven execution and competitive moats[7]",
+      "source_interest": "SaaS deals and software"
+    },
+    {
+      "keyword": "Advanced AI Prompt Techniques 2025",
+      "why_trending": "Comprehensive video covering 10 battle-tested prompt frameworks released as a complete guide for getting better AI results",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=uoYrp0KeRBw"
+      ],
+      "seo_keywords": [
+        "AI prompt techniques",
+        "ChatGPT prompting",
+        "advanced prompting",
+        "AI frameworks 2025",
+        "prompt engineering"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Comprehensive video covering 10 battle-tested prompt frameworks released as a complete guide for getting better AI results",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "CRISP-E Framework for Prompts",
+      "why_trending": "Featured as a key technique for turning basic prompts into professional-level outputs",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=uoYrp0KeRBw"
+      ],
+      "seo_keywords": [
+        "CRISP-E framework",
+        "prompt structure",
+        "AI prompt formula",
+        "ChatGPT techniques",
+        "professional prompting"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Featured as a key technique for turning basic prompts into professional-level outputs",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "Context Multiplier System",
+      "why_trending": "Highlighted as the technique that separates amateur from professional AI users for boosting accuracy",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=uoYrp0KeRBw"
+      ],
+      "seo_keywords": [
+        "context multiplier",
+        "AI accuracy",
+        "prompt depth",
+        "advanced prompting",
+        "context engineering"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Highlighted as the technique that separates amateur from professional AI users for boosting accuracy",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "Chain-of-Thought Prompting",
+      "why_trending": "Trending technique for unlocking strategic AI reasoning and better problem-solving",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=uoYrp0KeRBw"
+      ],
+      "seo_keywords": [
+        "chain-of-thought",
+        "AI reasoning",
+        "step-by-step prompting",
+        "strategic AI",
+        "problem-solving prompts"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Trending technique for unlocking strategic AI reasoning and better problem-solving",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "Expert Panel Technique for AI",
+      "why_trending": "Featured method for using multi-expert AI perspectives to get more comprehensive responses",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=uoYrp0KeRBw"
+      ],
+      "seo_keywords": [
+        "expert panel AI",
+        "multi-expert prompting",
+        "AI perspectives",
+        "collaborative AI",
+        "panel technique"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Featured method for using multi-expert AI perspectives to get more comprehensive responses",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "Prompt Doctor Method",
+      "why_trending": "Highlighted as a system for diagnosing and fixing weak prompts, acting as a personal prompt engineering tutor",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=uoYrp0KeRBw"
+      ],
+      "seo_keywords": [
+        "prompt doctor",
+        "fix prompts",
+        "prompt analysis",
+        "prompt debugging",
+        "prompt improvement"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Highlighted as a system for diagnosing and fixing weak prompts, acting as a personal prompt engineering tutor",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "Self-Criticism Techniques for AI",
+      "why_trending": "Featured in comprehensive study analyzing 1,500+ papers as one of the most effective prompting methods",
+      "when_date": "June 2025 (Still trending)",
+      "links": [
+        "https://www.youtube.com/watch?v=eKuFqQKYRrA"
+      ],
+      "seo_keywords": [
+        "self-criticism AI",
+        "AI feedback loop",
+        "prompt refinement",
+        "iterative prompting",
+        "AI self-check"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Featured in comprehensive study analyzing 1,500+ papers as one of the most effective prompting methods",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "AI Prompt Injection and Red Teaming",
+      "why_trending": "Discussed as crucial security topic with real jailbreak tactics and defense strategies for AI products",
+      "when_date": "June 2025 (Still trending)",
+      "links": [
+        "https://www.youtube.com/watch?v=eKuFqQKYRrA"
+      ],
+      "seo_keywords": [
+        "prompt injection",
+        "AI red teaming",
+        "AI security",
+        "jailbreak prompts",
+        "AI vulnerabilities"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Discussed as crucial security topic with real jailbreak tactics and defense strategies for AI products",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "Persona Prompt Technique",
+      "why_trending": "Featured as game-changing method for transforming generic AI responses into expert-level answers",
+      "when_date": "September 2025 (Recent)",
+      "links": [
+        "https://www.youtube.com/watch?v=epcWl_LnRes"
+      ],
+      "seo_keywords": [
+        "persona prompting",
+        "AI personas",
+        "role-based prompting",
+        "expert AI responses",
+        "persona technique"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Featured as game-changing method for transforming generic AI responses into expert-level answers",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "Why Role Prompting No Longer Works",
+      "why_trending": "Discussed in comprehensive prompt engineering study as outdated technique with alternatives provided",
+      "when_date": "June 2025 (Still trending)",
+      "links": [
+        "https://www.youtube.com/watch?v=eKuFqQKYRrA"
+      ],
+      "seo_keywords": [
+        "role prompting",
+        "outdated prompting",
+        "prompt engineering evolution",
+        "AI prompting 2025",
+        "effective prompting"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Discussed in comprehensive prompt engineering study as outdated technique with alternatives provided",
+      "source_interest": "Prompt engineering techniques"
+    },
+    {
+      "keyword": "OpenAI and Broadcom AI Hardware Partnership",
+      "why_trending": "OpenAI announced a multibillion-dollar partnership with Broadcom to design custom AI accelerator hardware for future data centers, with a roadmap extending through 2029[8]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=jg8f0M-1uu8",
+        "https://techcrunch.com/2025/10/14/openai-and-broadcom-partner-on-ai-hardware/"
+      ],
+      "seo_keywords": [
+        "OpenAI Broadcom partnership",
+        "AI hardware 2025",
+        "custom AI accelerators",
+        "data center technology",
+        "AI chip development"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "OpenAI announced a multibillion-dollar partnership with Broadcom to design custom AI accelerator hardware for future data centers, with a roadmap extending through 2029[8]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "YouTube UI Redesign and New Video Player",
+      "why_trending": "YouTube rolled out a major redesign featuring a new transparent video player, updated icons, threaded comments section, and improved mobile interface globally on October 13[3]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.tomsguide.com/entertainment/streaming/youtube-rolls-out-a-redesigned-video-player-and-people-arent-happy-heres-whats-different",
+        "https://www.youtube.com/watch?v=_m0I2rNEQ90"
+      ],
+      "seo_keywords": [
+        "YouTube redesign 2025",
+        "new YouTube interface",
+        "YouTube video player update",
+        "YouTube UI changes",
+        "threaded comments YouTube"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "YouTube rolled out a major redesign featuring a new transparent video player, updated icons, threaded comments section, and improved mobile interface globally on October 13[3]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "OpenAI and AMD Multibillion-Dollar Alliance",
+      "why_trending": "OpenAI formed a major strategic alliance with AMD valued at multiple billions of dollars, reshaping the AI hardware landscape[1]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=_m0I2rNEQ90"
+      ],
+      "seo_keywords": [
+        "OpenAI AMD partnership",
+        "AI chip alliance",
+        "AMD AI technology",
+        "OpenAI hardware strategy",
+        "AI computing partnership"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "OpenAI formed a major strategic alliance with AMD valued at multiple billions of dollars, reshaping the AI hardware landscape[1]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "iPhone 17 Pro Series Accessories Launch",
+      "why_trending": "New master photography grip and phone cases launched specifically designed for the iPhone 17 Pro series, featuring enhanced mobile photography capabilities[2]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=u6KJt_VS-eM"
+      ],
+      "seo_keywords": [
+        "iPhone 17 Pro accessories",
+        "iPhone 17 photography grip",
+        "iPhone 17 Pro cases",
+        "mobile photography 2025",
+        "iPhone Pro series 2025"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "New master photography grip and phone cases launched specifically designed for the iPhone 17 Pro series, featuring enhanced mobile photography capabilities[2]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "Xiaomi Smart Band 10 Glimmer Edition Release",
+      "why_trending": "Xiaomi launched the Smart Band 10 Glimmer Edition with new features and design as part of their October 2025 gadget lineup[2]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=u6KJt_VS-eM"
+      ],
+      "seo_keywords": [
+        "Xiaomi Smart Band 10",
+        "Glimmer Edition wearable",
+        "fitness tracker 2025",
+        "Xiaomi wearables",
+        "smart band October 2025"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Xiaomi launched the Smart Band 10 Glimmer Edition with new features and design as part of their October 2025 gadget lineup[2]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "Realme GT 8 Pro with Ricoh Optical Technology",
+      "why_trending": "Realme unveiled the GT 8 Pro smartphone featuring advanced Ricoh optics, marking a significant camera technology collaboration[1]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=_m0I2rNEQ90"
+      ],
+      "seo_keywords": [
+        "Realme GT 8 Pro",
+        "Ricoh optics smartphone",
+        "Realme camera technology",
+        "GT 8 Pro launch",
+        "smartphone photography 2025"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Realme unveiled the GT 8 Pro smartphone featuring advanced Ricoh optics, marking a significant camera technology collaboration[1]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "AI Industry Bubble Concerns",
+      "why_trending": "Growing concerns and discussions emerged about a potential artificial intelligence investment bubble in the tech industry[1]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=_m0I2rNEQ90"
+      ],
+      "seo_keywords": [
+        "AI bubble 2025",
+        "artificial intelligence investment",
+        "AI market concerns",
+        "tech bubble warning",
+        "AI industry analysis"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Growing concerns and discussions emerged about a potential artificial intelligence investment bubble in the tech industry[1]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "Digital Collaboration and AI Creativity Tools",
+      "why_trending": "Major updates to digital collaboration platforms including Miro, Figma, Boardmix, Adobe Firefly Boards, Google Mixboard, and Midjourney's generative AI tools transformed creative team workflows[8]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=jg8f0M-1uu8",
+        "https://growthrocks.com/blog/mixboard/"
+      ],
+      "seo_keywords": [
+        "digital collaboration 2025",
+        "AI creativity tools",
+        "Figma updates",
+        "Adobe Firefly Boards",
+        "Google Mixboard"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Major updates to digital collaboration platforms including Miro, Figma, Boardmix, Adobe Firefly Boards, Google Mixboard, and Midjourney's generative AI tools transformed creative team workflows[8]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "Black Shark Smartphone Cooling Technology",
+      "why_trending": "Black Shark released new smartphone cooler technology as part of October's mobile gaming accessory launches[2]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=u6KJt_VS-eM"
+      ],
+      "seo_keywords": [
+        "Black Shark cooler",
+        "smartphone cooling 2025",
+        "mobile gaming accessories",
+        "phone cooler technology",
+        "gaming smartphone tech"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Black Shark released new smartphone cooler technology as part of October's mobile gaming accessory launches[2]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "Japan and China Space Missions",
+      "why_trending": "Major space missions launched by Japan and China in October 2025, marking significant developments in international space exploration[1]",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=_m0I2rNEQ90"
+      ],
+      "seo_keywords": [
+        "space missions October 2025",
+        "Japan space launch",
+        "China space program",
+        "space exploration 2025",
+        "Asian space missions"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Major space missions launched by Japan and China in October 2025, marking significant developments in international space exploration[1]",
+      "source_interest": "Tech news and launches"
+    },
+    {
+      "keyword": "YouTube Shorts Algorithm Update for October 2025",
+      "why_trending": "YouTube updated its Shorts algorithm with new ranking factors and optimization strategies specifically for growing channels through short-form content in October 2025.",
+      "when_date": "October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=ONQR9nVaA6g",
+        "https://vavoza.com/blow-up-trending-youtube-content-idea-in-october-2025-vz5/"
+      ],
+      "seo_keywords": [
+        "YouTube Shorts algorithm",
+        "October 2025 algorithm",
+        "Shorts optimization",
+        "viral Shorts strategy",
+        "YouTube algorithm update"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "YouTube updated its Shorts algorithm with new ranking factors and optimization strategies specifically for growing channels through short-form content in October 2025.",
+      "source_interest": "YouTube growth strategies"
+    },
+    {
+      "keyword": "Multi-Language Audio Dubbing Expansion",
+      "why_trending": "YouTube expanded its multi-language dubbing feature beyond the two-year pilot phase, allowing more creators to dub content into multiple languages for global reach and increased monetization opportunities.",
+      "when_date": "2025",
+      "links": [
+        "https://www.podcastvideos.com/articles/youtube-trends-2025-creator-strategies/"
+      ],
+      "seo_keywords": [
+        "YouTube dubbing",
+        "multi-language content",
+        "global audience growth",
+        "content localization",
+        "international YouTube strategy"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "YouTube expanded its multi-language dubbing feature beyond the two-year pilot phase, allowing more creators to dub content into multiple languages for global reach and increased monetization opportunities.",
+      "source_interest": "YouTube growth strategies"
+    },
+    {
+      "keyword": "Stricter Monetization Rules for AI and Repetitive Content",
+      "why_trending": "YouTube updated Partner Program policies in mid-2025 with increased scrutiny on mass-produced or repetitive content, particularly those heavily relying on reused clips or generic AI tools, while still allowing original AI-enhanced content.",
+      "when_date": "Mid-2025",
+      "links": [
+        "https://www.podcastvideos.com/articles/youtube-trends-2025-creator-strategies/"
+      ],
+      "seo_keywords": [
+        "YouTube monetization 2025",
+        "Partner Program rules",
+        "AI content policies",
+        "YouTube algorithm requirements",
+        "original content strategy"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "YouTube updated Partner Program policies in mid-2025 with increased scrutiny on mass-produced or repetitive content, particularly those heavily relying on reused clips or generic AI tools, while still allowing original AI-enhanced content.",
+      "source_interest": "YouTube growth strategies"
+    },
+    {
+      "keyword": "Long-Form Content Renaissance Strategy",
+      "why_trending": "YouTube's algorithm began heavily rewarding long-form videos (20-60+ minutes) with deeper storytelling and niche focus, resulting in higher retention rates, more loyal audiences, and stronger monetization compared to short-form content.",
+      "when_date": "2025",
+      "links": [
+        "https://www.podcastvideos.com/articles/youtube-trends-2025-creator-strategies/",
+        "https://www.steelcroissant.com/blog/crafting-the-ultimate-youtube-content-strategy-for-2025"
+      ],
+      "seo_keywords": [
+        "long-form YouTube content",
+        "video retention strategy",
+        "storytelling on YouTube",
+        "YouTube monetization strategy",
+        "evergreen content creation"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "YouTube's algorithm began heavily rewarding long-form videos (20-60+ minutes) with deeper storytelling and niche focus, resulting in higher retention rates, more loyal audiences, and stronger monetization compared to short-form content.",
+      "source_interest": "YouTube growth strategies"
+    },
+    {
+      "keyword": "AI Video Generation with Veo 3 for Shorts",
+      "why_trending": "Google integrated Veo 3, its advanced AI video generation tool, into YouTube Shorts, enabling creators to generate and enhance short-form content quickly while maintaining ethical use and originality standards.",
+      "when_date": "2025",
+      "links": [
+        "https://www.podcastvideos.com/articles/youtube-trends-2025-creator-strategies/"
+      ],
+      "seo_keywords": [
+        "Veo 3 YouTube",
+        "AI video generation",
+        "YouTube Shorts creation",
+        "AI content tools",
+        "automated video production"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Google integrated Veo 3, its advanced AI video generation tool, into YouTube Shorts, enabling creators to generate and enhance short-form content quickly while maintaining ethical use and originality standards.",
+      "source_interest": "YouTube growth strategies"
+    },
+    {
+      "keyword": "Mid-Roll Ad Placement Optimization",
+      "why_trending": "Starting May 2025, YouTube reduced interruptive mid-roll ads by placing them at natural pauses instead of breaking sentences or action, with new feedback tools in YouTube Studio helping creators optimize ad placements for better viewer experience and revenue.",
+      "when_date": "May 2025",
+      "links": [
+        "https://www.podcastvideos.com/articles/youtube-trends-2025-creator-strategies/"
+      ],
+      "seo_keywords": [
+        "YouTube ad optimization",
+        "mid-roll ad strategy",
+        "video monetization tips",
+        "YouTube revenue increase",
+        "ad placement settings"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Starting May 2025, YouTube reduced interruptive mid-roll ads by placing them at natural pauses instead of breaking sentences or action, with new feedback tools in YouTube Studio helping creators optimize ad placements for better viewer experience and revenue.",
+      "source_interest": "YouTube growth strategies"
+    },
+    {
+      "keyword": "Influencer Collaboration and Partnership Strategies",
+      "why_trending": "Collaborations between creators and influencers became a major growth strategy in 2025, with B2B brands increasingly discovering the benefits of YouTube partnerships to expand reach, tap into new audiences, and diversify content offerings.",
+      "when_date": "2025",
+      "links": [
+        "https://www.steelcroissant.com/blog/crafting-the-ultimate-youtube-content-strategy-for-2025"
+      ],
+      "seo_keywords": [
+        "YouTube collaborations",
+        "influencer partnerships",
+        "channel growth tactics",
+        "cross-promotion strategy",
+        "B2B YouTube marketing"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Collaborations between creators and influencers became a major growth strategy in 2025, with B2B brands increasingly discovering the benefits of YouTube partnerships to expand reach, tap into new audiences, and diversify content offerings.",
+      "source_interest": "YouTube growth strategies"
+    },
+    {
+      "keyword": "Localized Thumbnails for Multi-Language Content",
+      "why_trending": "YouTube began testing language-specific thumbnail versions to accompany dubbed content, improving localization effectiveness and click-through rates for international audiences across different markets.",
+      "when_date": "2025",
+      "links": [
+        "https://www.podcastvideos.com/articles/youtube-trends-2025-creator-strategies/"
+      ],
+      "seo_keywords": [
+        "localized thumbnails",
+        "YouTube thumbnails 2025",
+        "international content strategy",
+        "thumbnail optimization",
+        "global video marketing"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "YouTube began testing language-specific thumbnail versions to accompany dubbed content, improving localization effectiveness and click-through rates for international audiences across different markets.",
+      "source_interest": "YouTube growth strategies"
+    },
+    {
+      "keyword": "Trending Topics and Timely Content Strategy",
+      "why_trending": "Creators found success by monitoring and creating content around trending topics, current events, and popular discussions within their niche, capitalizing on active search behavior to increase channel visibility and attract new subscribers.",
+      "when_date": "2025",
+      "links": [
+        "https://www.steelcroissant.com/blog/crafting-the-ultimate-youtube-content-strategy-for-2025"
+      ],
+      "seo_keywords": [
+        "YouTube trending topics",
+        "viral content strategy",
+        "timely video content",
+        "niche trends monitoring",
+        "YouTube visibility tactics"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "Creators found success by monitoring and creating content around trending topics, current events, and popular discussions within their niche, capitalizing on active search behavior to increase channel visibility and attract new subscribers.",
+      "source_interest": "YouTube growth strategies"
+    },
+    {
+      "keyword": "Interest and Intent-Based Audience Targeting",
+      "why_trending": "YouTube shifted from demographic-only audience segmentation to emphasizing interest and intent-based targeting, with the platform explicitly stating its algorithm focuses on viewers rather than videos, requiring creators to understand specific audience interests.",
+      "when_date": "2025",
+      "links": [
+        "https://www.searchenginejournal.com/youtube-marketing-strategies/481139/",
+        "https://fourthwall.com/blog/13-strategies-to-help-grow-your-youtube-channel"
+      ],
+      "seo_keywords": [
+        "YouTube audience targeting",
+        "interest-based marketing",
+        "viewer intent strategy",
+        "YouTube algorithm 2025",
+        "audience segmentation tactics"
+      ],
+      "confidence": "high",
+      "source": "perplexity_ai",
+      "description": "YouTube shifted from demographic-only audience segmentation to emphasizing interest and intent-based targeting, with the platform explicitly stating its algorithm focuses on viewers rather than videos, requiring creators to understand specific audience interests.",
+      "source_interest": "YouTube growth strategies"
+    }
+  ],
+  "total_searches": 10,
+  "successful_searches": 10,
+  "total_topics_found": 60,
+  "duplicates_removed": 0
+}

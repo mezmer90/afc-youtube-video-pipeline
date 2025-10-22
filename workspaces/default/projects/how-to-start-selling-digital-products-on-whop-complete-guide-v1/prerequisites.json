@@ -1,0 +1,175 @@
+{
+  "prerequisites": [
+    {
+      "category": "Tools/Accounts",
+      "title": "Whop seller account",
+      "description": "Active Whop account with seller access for demonstrating the platform",
+      "linked_section": "ACCOUNT SETUP WALKTHROUGH",
+      "timestamp": "[04:45]",
+      "required": true
+    },
+    {
+      "category": "Tools/Accounts",
+      "title": "Stripe account",
+      "description": "Connected Stripe account for payment processing demonstration",
+      "linked_section": "ACCOUNT SETUP WALKTHROUGH",
+      "timestamp": "[04:45]",
+      "required": true
+    },
+    {
+      "category": "Tools/Accounts",
+      "title": "Google account",
+      "description": "For quick sign-up demonstration using Google sign-in",
+      "linked_section": "ACCOUNT SETUP WALKTHROUGH",
+      "timestamp": "[04:45]",
+      "required": false
+    },
+    {
+      "category": "Tools/Accounts",
+      "title": "Discord server",
+      "description": "Pre-configured Discord server named 'Content Creators' for integration demo",
+      "linked_section": "DISCORD INTEGRATION SETUP",
+      "timestamp": "[11:45]",
+      "required": true
+    },
+    {
+      "category": "Tools/Accounts",
+      "title": "Canva account",
+      "description": "For creating product cover images (mentioned as design help option)",
+      "linked_section": "CREATING YOUR FIRST PRODUCT",
+      "timestamp": "[07:45]",
+      "required": false
+    },
+    {
+      "category": "URLs",
+      "title": "whop.com",
+      "description": "Main Whop homepage to be displayed at video start",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "URLs",
+      "title": "stripe.com",
+      "description": "Stripe website tab ready for reference",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Government ID (driver's license or passport)",
+      "description": "Required for Whop identity verification during account setup",
+      "linked_section": "ACCOUNT SETUP WALKTHROUGH",
+      "timestamp": "[04:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Product cover image",
+      "description": "Eye-catching and professional cover image for the demo product",
+      "linked_section": "CREATING YOUR FIRST PRODUCT",
+      "timestamp": "[07:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Channel intro animation",
+      "description": "AI Freedom Club intro animation video file",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Settings",
+      "title": "Discord Premium Member role",
+      "description": "Pre-created role in Discord server with access to private channels",
+      "linked_section": "DISCORD INTEGRATION SETUP",
+      "timestamp": "[11:45]",
+      "required": true
+    },
+    {
+      "category": "Settings",
+      "title": "Discord welcome channel",
+      "description": "Premium-members-only welcome channel with pinned message",
+      "linked_section": "DISCORD INTEGRATION SETUP",
+      "timestamp": "[11:45]",
+      "required": false
+    },
+    {
+      "category": "Settings",
+      "title": "Screen recording software configured",
+      "description": "Set to capture full browser window for demonstrations",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Settings",
+      "title": "Fresh browser session",
+      "description": "Clean browser session for account signup demonstration",
+      "linked_section": "ACCOUNT SETUP WALKTHROUGH",
+      "timestamp": "[04:45]",
+      "required": true
+    },
+    {
+      "category": "Settings",
+      "title": "Discord logged in",
+      "description": "Active Discord login in browser for integration setup",
+      "linked_section": "DISCORD INTEGRATION SETUP",
+      "timestamp": "[11:45]",
+      "required": true
+    },
+    {
+      "category": "Other",
+      "title": "Bank account details",
+      "description": "Routing and account numbers for payout setup demonstration",
+      "linked_section": "ACCOUNT SETUP WALKTHROUGH",
+      "timestamp": "[04:45]",
+      "required": true
+    },
+    {
+      "category": "Other",
+      "title": "Tax ID or Social Security number",
+      "description": "Required for Stripe account creation if creating new account",
+      "linked_section": "ACCOUNT SETUP WALKTHROUGH",
+      "timestamp": "[04:45]",
+      "required": true
+    },
+    {
+      "category": "Other",
+      "title": "Product details planned",
+      "description": "Pre-written product name, price ($29/month), and description for demo",
+      "linked_section": "CREATING YOUR FIRST PRODUCT",
+      "timestamp": "[07:45]",
+      "required": true
+    },
+    {
+      "category": "Other",
+      "title": "Sample FAQ questions",
+      "description": "Prepared FAQ content for product landing page",
+      "linked_section": "CREATING YOUR FIRST PRODUCT",
+      "timestamp": "[07:45]",
+      "required": true
+    },
+    {
+      "category": "Other",
+      "title": "Pricing calculator or spreadsheet",
+      "description": "Fee calculation examples for different price points ($50, $100)",
+      "linked_section": "PRICING BREAKDOWN",
+      "timestamp": "[02:45]",
+      "required": true
+    },
+    {
+      "category": "Other",
+      "title": "Competitor pricing comparison table",
+      "description": "Comparison showing Teachable, Kajabi, Gumroad, Patreon pricing",
+      "linked_section": "PRICING BREAKDOWN",
+      "timestamp": "[02:45]",
+      "required": false
+    }
+  ],
+  "extracted_at": "2025-10-12T14:12:45.048395",
+  "project_id": "how-to-start-selling-digital-products-on-whop-complete-guide-v1",
+  "project_title": "How to Start Selling Digital Products on Whop (Complete Guide)"
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sora vs Competitors</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 900px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Sora vs Competitors</h1><table><thead><tr><th>Feature</th><th>Sora</th><th>Runway</th><th>Pika</th></tr></thead><tbody><tr><td>Video Duration</td><td>Up to 60 seconds</td><td>4-16 seconds</td><td>Similar to Runway</td></tr><tr><td>Resolution</td><td>Up to 1080p</td><td>HD</td><td>HD</td></tr><tr><td>Pricing</td><td>Not yet available</td><td>$12-76/month</td><td>$8-58/month</td></tr><tr><td>Availability</td><td>Limited testing</td><td>✅ Public access</td><td>✅ Public access</td></tr><tr><td>Text-to-Video</td><td>⚠️ Requires specific prompting</td><td>✅ Proven reliable</td><td>✅ Production ready</td></tr><tr><td>Physics Simulation</td><td>⚠️ Inconsistent results</td><td>Basic physics</td><td>Basic physics</td></tr><tr><td>Character Consistency</td><td>⚠️ Unreliable across scenes</td><td>Limited</td><td>Limited</td></tr></tbody></table><h2>Key Takeaways</h2><div class='container'><div class='column'><h3>Sora Advantages</h3><ul><li>✅ Longer video duration potential</li><li>✅ Advanced physics simulation (when working)</li><li>✅ Higher resolution output</li></ul></div><div class='column'><h3>Current Limitations</h3><ul><li>❌ Not publicly available</li><li>❌ Unpredictable results</li><li>❌ Steep learning curve expected</li><li>❌ Inconsistent character maintenance</li></ul></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

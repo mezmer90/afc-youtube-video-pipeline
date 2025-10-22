@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Layer Refinement Process</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 750px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Multi-Layer Refinement Process</h1><div class='container'><div class='column'><h2>Step-by-Step Guide</h2><ul><li><strong>Step 1: Base Content</strong><br>Start with a basic prompt to generate the initial content. Example:<br><em>"Write a professional email about our software product launch."</em></li><li><strong>Step 2: Add Personality</strong><br>Refine the existing content by adding personal context and emotion. Example:<br><em>"Rewrite it as if you're a startup founder who's genuinely excited but exhausted. Make it more personal and less corporate."</em></li><li><strong>Step 3: Deepen Connection</strong><br>Layer in personal stories and vulnerability to create authentic connection. Example:<br><em>"Add a brief personal story about why this product matters to you, and include one small vulnerability or challenge faced during development."</em></li></ul></div><div class='column'><h2>Key Points</h2><ul><li>✅ Each layer progressively humanizes the content</li><li>✅ Keep refining until the voice matches your style</li><li>✅ Focus on removing AI stiffness with each iteration</li><li>✅ Add personal elements gradually</li><li>💡 Continue refinement until the content feels authentic and connects with readers</li></ul><div class='dos'><h2>When to Stop Refining</h2><ul><li>Content matches your natural voice</li><li>Message feels authentic and personal</li><li>Corporate language is eliminated</li><li>Story elements flow naturally</li></ul></div></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

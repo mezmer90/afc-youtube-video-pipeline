@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shorts Hashtag Formula</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 700px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Shorts Hashtag Formula</h1><table><thead><tr><th>Component</th><th>Specification</th></tr></thead><tbody><tr><td>Formula Structure</td><td>1 broad + 1 niche-specific + 1 trending hashtag</td></tr><tr><td>Optimal Timing</td><td>First 60 minutes crucial for algorithm</td></tr><tr><td>Example Combination</td><td>#productivity (broad)<br>#timemanagement2025 (niche)<br>#workfromhome (trending)</td></tr><tr><td>Research Method</td><td>Compare view counts on YouTube search<br>(e.g., #productivity: 2.3B views vs<br>#productivitytips2025: 50M views)</td></tr><tr><td>SEO Enhancement</td><td>Add timestamps/chapters even for short content:<br>0:00 Intro<br>0:15 Main tip<br>0:45 Call to action</td></tr><tr><td>Engagement Strategy</td><td>Respond to all comments within first hour</td></tr><tr><td>Performance Impact</td><td>70% faster subscriber growth vs regular videos</td></tr></tbody></table><h2>Best Practices</h2><ul><li>✅ Research hashtag competition before posting</li><li>✅ Use combination of broad and niche tags</li><li>✅ Monitor trending hashtags in your category</li><li>✅ Add timestamps for SEO boost</li><li>✅ Engage actively in first hour post-upload</li></ul>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

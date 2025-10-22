@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Optimization Checklist</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>SEO Optimization Checklist</h1><div class='container'><div class='column dos'><h2>✅ Do This</h2><ul><li>Place primary keyword in first 50 characters of title</li><li>Use specific, action-oriented titles (e.g., '5 YouTube SEO Tricks to Get 1000 Subscribers Fast 2025')</li><li>Write first 150 characters of description with clear value proposition</li><li>Include main keyword naturally in description</li><li>Use 10-15 highly relevant tags</li><li>Design thumbnail before creating video</li><li>Use high contrast and minimal text in thumbnails</li><li>Include emotional expressions in thumbnails</li><li>Use YouTube's autocomplete for tag research</li><li>Write descriptions for humans, not algorithms</li></ul></div><div class='column donts'><h2>❌ Don't Do This</h2><ul><li>Use generic titles (e.g., 'YouTube Tips for Beginners')</li><li>Stuff keywords unnaturally</li><li>Hide important information after 'show more' in description</li><li>Use more than 15 tags just to fill space</li><li>Add random, unrelated tags</li><li>Create thumbnails as an afterthought</li><li>Overcrowd thumbnails with text</li><li>Ignore mobile title truncation</li><li>Focus on keyword volume over relevance</li><li>Write robotic, keyword-stuffed descriptions</li></ul></div></div><h2>💡 Pro Tips</h2><ul><li>Use tools like TubeBuddy and VidIQ for tag research</li><li>Think of thumbnails as movie posters - they should tell a story</li><li>Front-load important information for mobile viewers</li><li>Focus on user intent and semantic search</li><li>Update content with current year for recency signals</li></ul>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

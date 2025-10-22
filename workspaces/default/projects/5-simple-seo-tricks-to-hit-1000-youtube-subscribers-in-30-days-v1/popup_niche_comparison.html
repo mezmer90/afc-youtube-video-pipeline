@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niche Performance Comparison</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 1000px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Niche Performance Comparison</h1><table><thead><tr><th>Niche Category</th><th>Average Views</th><th>Competition Level</th></tr></thead><tbody><tr><td>Food & Drink Shorts</td><td>989,000</td><td>✅ Moderate</td></tr><tr><td>Home Improvement & DIY</td><td>921,000</td><td>✅ Moderate</td></tr><tr><td>Gaming</td><td>Unknown</td><td>❌ Very High (469k uploads/6mo)</td></tr></tbody></table><h2>Niche Selection Framework</h2><div class='container'><div class='column dos'><h2>Key Factors to Consider</h2><ul><li>✅ Personal expertise level</li><li>✅ Search demand (via Google Trends)</li><li>✅ Competition analysis</li><li>✅ Growth potential</li><li>✅ Content sustainability</li></ul></div><div class='column donts'><h2>Warning Signs</h2><ul><li>❌ Oversaturated niches</li><li>❌ Declining search trends</li><li>❌ Limited content possibilities</li><li>❌ No unique angle</li><li>❌ Outside your expertise</li></ul></div></div><h2>Research Tools</h2><ul><li>🔍 Google Trends - Track interest over time</li><li>🎥 YouTube Search - Analyze autocomplete suggestions</li><li>📊 Competition Analysis - Review existing content quality</li></ul>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

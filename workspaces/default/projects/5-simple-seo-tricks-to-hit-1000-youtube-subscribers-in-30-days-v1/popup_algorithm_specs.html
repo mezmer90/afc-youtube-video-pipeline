@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2025 Algorithm Factors</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 850px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>2025 Algorithm Factors</h1><table><thead><tr><th>Factor</th><th>Details</th></tr></thead><tbody><tr><td>Viewer Retention</td><td><ul><li>First 5 seconds are critical for preventing drop-offs</li><li>Early viewer retention heavily weighted</li><li>Pattern interrupts needed every 3-5 seconds</li><li>Mobile optimization crucial (95% of Shorts viewed on mobile)</li></ul></td></tr><tr><td>Engagement Signals</td><td><ul><li>Likes</li><li>Comments</li><li>Shares</li><li>Saves</li><li>Strategic timing for engagement requests (after value delivery)</li></ul></td></tr><tr><td>Watch Time</td><td><ul><li>Individual video watch time</li><li>Total channel watch time</li><li>Quick initial traction prioritized</li></ul></td></tr><tr><td>Processing Power</td><td>80 billion viewer signals processed</td></tr><tr><td>Peak Posting Times</td><td>6-10 PM weekdays (typical optimal window)</td></tr><tr><td>Optimization Strategy</td><td><ul><li>Use Shorts for audience acquisition</li><li>Funnel viewers to longer content</li><li>Maintain consistent posting schedule</li><li>Focus on early-video retention</li></ul></td></tr></tbody></table><h2>Key Implementation Tips</h2><div class="container"><div class="column dos"><ul><li>✅ Start with pattern interrupts</li><li>✅ Tease valuable content upfront</li><li>✅ Use quick visual changes</li><li>✅ Request engagement after value delivery</li></ul></div><div class="column donts"><ul><li>❌ Ask for engagement too early</li><li>❌ Allow slow opening sequences</li><li>❌ Ignore mobile viewing experience</li><li>❌ Post during low-activity hours</li></ul></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

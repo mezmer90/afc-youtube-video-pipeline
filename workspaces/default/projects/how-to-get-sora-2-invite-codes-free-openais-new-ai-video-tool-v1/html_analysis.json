@@ -1,0 +1,38 @@
+{
+  "requires_presentation": true,
+  "video_type": "tutorial",
+  "popout_sections": [],
+  "slide_structure": [
+    {
+      "type": "title",
+      "title": "How to Get Sora 2 Invite Codes FREE (OpenAI's New AI Video Tool)",
+      "content_source": "title"
+    },
+    {
+      "type": "content",
+      "title": "WHAT IS SORA 2? (3 minutes)",
+      "content_source": "WHAT IS SORA 2? (3 minutes)"
+    },
+    {
+      "type": "content",
+      "title": "WHY THIS MATTERS FOR YOUR BUSINESS (2 minutes)",
+      "content_source": "WHY THIS MATTERS FOR YOUR BUSINESS (2 minutes)"
+    },
+    {
+      "type": "content",
+      "title": "THE ACCESS PROBLEM (AND SOLUTION) (2.5 minutes)",
+      "content_source": "THE ACCESS PROBLEM (AND SOLUTION) (2.5 minutes)"
+    },
+    {
+      "type": "content",
+      "title": "METHOD 1: OFFICIAL WAITLIST (OPTIMIZED) (2.5 minutes)",
+      "content_source": "METHOD 1: OFFICIAL WAITLIST (OPTIMIZED) (2.5 minutes)"
+    },
+    {
+      "type": "cta",
+      "title": "Call to Action",
+      "content_source": "conclusion"
+    }
+  ],
+  "reasoning": "Rule-based analysis"
+}

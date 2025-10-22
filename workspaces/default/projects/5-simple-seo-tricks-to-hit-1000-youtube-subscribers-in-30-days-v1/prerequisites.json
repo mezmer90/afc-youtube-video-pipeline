@@ -1,0 +1,167 @@
+{
+  "prerequisites": [
+    {
+      "category": "Tools/Accounts",
+      "title": "YouTube Studio account access",
+      "description": "Required to demonstrate analytics dashboard, upload process, and settings configuration",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Tools/Accounts",
+      "title": "YouTube Analytics dashboard with subscriber data",
+      "description": "Need access to channel analytics showing growth charts and subscriber counts",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "VidIQ research chart image",
+      "description": "Chart showing how many videos creators need to reach 1K subscribers",
+      "linked_section": "THE REALITY CHECK - Why Most Creators Fail",
+      "timestamp": "[00:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "YouTube Shorts statistics visual",
+      "description": "Chart showing 70 billion daily views and growth data",
+      "linked_section": "THE REALITY CHECK - Why Most Creators Fail",
+      "timestamp": "[00:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Case study screenshots",
+      "description": "Before/after subscriber counts from successful channels",
+      "linked_section": "THE REALITY CHECK - Why Most Creators Fail",
+      "timestamp": "[00:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "YouTube Studio analytics with traffic sources",
+      "description": "Analytics showing 99.8% views from new viewers breakdown",
+      "linked_section": "TRICK #1 - Master the YouTube Shorts Discovery Engine",
+      "timestamp": "[02:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Example successful Shorts for reference",
+      "description": "Sample Shorts that follow the 50-60 second formula with 200%+ view duration",
+      "linked_section": "TRICK #1 - Master the YouTube Shorts Discovery Engine",
+      "timestamp": "[02:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Niche comparison chart",
+      "description": "Chart showing different YouTube niches and their average view counts (Food & Drink: 989k, Home Improvement: 921k, etc.)",
+      "linked_section": "TRICK #2 - Strategic Niche Selection for Maximum Growth",
+      "timestamp": "[06:45]",
+      "required": true
+    },
+    {
+      "category": "URLs",
+      "title": "Google Trends website access",
+      "description": "For demonstrating niche keyword research and trend analysis",
+      "linked_section": "TRICK #2 - Strategic Niche Selection for Maximum Growth",
+      "timestamp": "[06:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "YouTube Studio retention graphs",
+      "description": "Analytics showing good vs bad retention examples with viewer drop-off data",
+      "linked_section": "TRICK #3 - The 2025 Algorithm Optimization Strategy",
+      "timestamp": "[09:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Engagement examples screenshots",
+      "description": "Examples of strategic engagement requests and timing",
+      "linked_section": "TRICK #3 - The 2025 Algorithm Optimization Strategy",
+      "timestamp": "[09:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Title optimization examples",
+      "description": "Examples of good vs bad titles for comparison",
+      "linked_section": "TRICK #4 - SEO Optimization That Actually Works",
+      "timestamp": "[13:15]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Thumbnail examples",
+      "description": "Examples of effective thumbnail designs for reference",
+      "linked_section": "TRICK #4 - SEO Optimization That Actually Works",
+      "timestamp": "[13:15]",
+      "required": true
+    },
+    {
+      "category": "Tools/Accounts",
+      "title": "TubeBuddy or VidIQ account",
+      "description": "For demonstrating tag research and optimization tools",
+      "linked_section": "TRICK #4 - SEO Optimization That Actually Works",
+      "timestamp": "[13:15]",
+      "required": false
+    },
+    {
+      "category": "Files",
+      "title": "Call-to-action placement examples",
+      "description": "Examples of effective CTA timing and visual elements",
+      "linked_section": "TRICK #5 - Conversion Optimization",
+      "timestamp": "[16:15]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "End screen examples",
+      "description": "Examples of effective end screens with subscribe buttons and video thumbnails",
+      "linked_section": "TRICK #5 - Conversion Optimization",
+      "timestamp": "[16:15]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Subscribe watermark image (150x150 pixels)",
+      "description": "Custom subscribe watermark for channel branding setup",
+      "linked_section": "TRICK #5 - Conversion Optimization",
+      "timestamp": "[16:15]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "30-day action plan checklist graphic",
+      "description": "Visual checklist breaking down the weekly implementation strategy",
+      "linked_section": "PUTTING IT ALL TOGETHER - Your 30-Day Action Plan",
+      "timestamp": "[18:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Free strategy checklist PDF",
+      "description": "Downloadable checklist mentioned for video description",
+      "linked_section": "OUTRO",
+      "timestamp": "[19:45]",
+      "required": true
+    },
+    {
+      "category": "URLs",
+      "title": "Tool links for video description",
+      "description": "Links to YouTube Studio, TubeBuddy, VidIQ, and other mentioned tools",
+      "linked_section": "OUTRO",
+      "timestamp": "[19:45]",
+      "required": true
+    }
+  ],
+  "extracted_at": "2025-10-21T02:26:40.055042",
+  "project_id": "5-simple-seo-tricks-to-hit-1000-youtube-subscribers-in-30-days-v1",
+  "project_title": "5 Simple SEO Tricks to Hit 1000 YouTube Subscribers in 30 Days"
+}

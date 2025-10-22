@@ -1,0 +1,7 @@
+{
+  "api_key": "sk-gamma-QNB9ReHsFnT3VeZhgkyWswEaJfqmlxSsj9XMjiQPTQ",
+  "subscription": "pro",
+  "image_model": "flux-1-pro",
+  "export_pdf": true,
+  "export_pptx": true
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithm Optimization Checklist</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 850px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Algorithm Optimization Checklist</h1><div class='container'><div class='column'><div class='dos'><h2>✅ Optimization Must-Dos</h2><ul><li><strong>Viewer Retention</strong><ul><li>Hook viewers in first 5 seconds</li><li>Start with compelling question</li><li>Tease value immediately</li><li>Aim for 80% retention in first 15 seconds</li></ul></li><li><strong>Engagement Optimization</strong><ul><li>Focus on early engagement velocity</li><li>Target first-hour engagement</li><li>Encourage comments and shares</li><li>Prioritize save actions</li></ul></li><li><strong>Watch Time Strategy</strong><ul><li>Create binge-worthy content</li><li>Optimize end screens</li><li>Show two related videos</li><li>Include subscribe button</li></ul></li><li><strong>TV Screen Optimization</strong><ul><li>Use larger text</li><li>Create clear visuals</li><li>Design for distance viewing</li></ul></li></ul></div></div><div class='column'><div class='donts'><h2>❌ Common Mistakes</h2><ul><li><strong>Retention Killers</strong><ul><li>Slow intros</li><li>No clear value proposition</li><li>Dropping below 40% retention early</li><li>Generic openings</li></ul></li><li><strong>Engagement Errors</strong><ul><li>Waiting for organic engagement</li><li>No clear call-to-action</li><li>Ignoring comment velocity</li><li>Poor end screen setup</li></ul></li><li><strong>Watch Time Mistakes</strong><ul><li>No related content strategy</li><li>Missing end screens</li><li>Poor thumbnail selection</li><li>Weak viewing sessions</li></ul></li><li><strong>Format Issues</strong><ul><li>Small, unreadable text</li><li>Cluttered visuals</li><li>Poor contrast</li></ul></li></ul></div></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

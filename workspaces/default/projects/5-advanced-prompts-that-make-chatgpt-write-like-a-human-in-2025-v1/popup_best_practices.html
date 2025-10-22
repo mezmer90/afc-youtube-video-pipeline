@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Practices Checklist</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 700px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Best Practices Checklist</h1><div class='container'><div class='column dos'><h2>✅ Essential Tips</h2><ul><li><strong>Set Custom Instructions</strong><br>Configure default persona and writing style in ChatGPT settings for consistent voice across conversations</li><li><strong>Create Prompt Library</strong><br>Save and organize templates of effective prompts for quick access and modification</li><li><strong>Review and Refine</strong><br>Add human touch to AI-generated content through careful editing and adjustment</li><li><strong>Focus on Value</strong><br>Prioritize creating genuine, helpful content that serves your audience</li></ul></div><div class='column donts'><h2>⚠️ Important Reminders</h2><ul><li><strong>Default Settings</strong><br>Don't start conversations without configuring your custom instructions</li><li><strong>Organization</strong><br>Avoid working without a structured prompt library system</li><li><strong>Quality Control</strong><br>Never skip the final human review and refinement step</li><li><strong>Authenticity</strong><br>Don't try to deceive users about AI-generated content</li></ul></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+{
+  "topics": [
+    {
+      "confidence": "medium",
+      "description": "No-Code AI App Builders (Firebase Studio, Google Opal, Gemini Canvas) - These tools enable creating full applications in minutes without coding knowledge, with Firebase Studio and Google Opal being prominently featured in mid-October AI news updates[2][4]. They represent the democratization of AI development, making it highly shareable content. Confidence: High",
+      "keyword": "No-Code AI App Builders (Firebase Studio, Google Opal, Gemini Canvas) - These tools enable creating ",
+      "source": "perplexity_ai",
+      "source_interest": "AI tools and automation",
+      "added_at": "2025-10-20T07:40:21.439229"
+    },
+    {
+      "confidence": "high",
+      "description": "New paradigm shift allowing users to create entire AI automation workflows from simple text prompts, with major platforms like n8n integrating these features. OpenAI announced AgentKit and Agent Builder at Dev Day, enabling direct workflow instantiation through AI models",
+      "keyword": "Vibe Automation and Text-to-Workflow AI",
+      "links": [
+        "https://www.youtube.com/watch?v=l0loW5WtUFU"
+      ],
+      "seo_keywords": [
+        "vibe automation",
+        "text-to-workflow",
+        "n8n automation",
+        "OpenAI AgentKit",
+        "AI workflow builder",
+        "prompt-based automation",
+        "no-code AI automation"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "AI tools and automation",
+      "when_date": "October 9, 2025 - Major discussion and demo of the technology shift",
+      "why_trending": "New paradigm shift allowing users to create entire AI automation workflows from simple text prompts, with major platforms like n8n integrating these features. OpenAI announced AgentKit and Agent Builder at Dev Day, enabling direct workflow instantiation through AI models",
+      "added_at": "2025-10-20T07:54:08.526981"
+    },
+    {
+      "confidence": "medium",
+      "description": "Digital transformation of creative workflows with platforms like Adobe Firefly Boards, Google Mixboard, and Midjourney's generative AI tools replacing traditional physical mood boards[4]",
+      "keyword": "AI Creative Collaboration Tools Evolution",
+      "links": [
+        "https://growthrocks.com/blog/mixboard/"
+      ],
+      "seo_keywords": [
+        "AI collaboration tools",
+        "Mixboard Google",
+        "Adobe Firefly Boards",
+        "Midjourney generative AI",
+        "digital mood boards",
+        "AI design tools",
+        "creative AI platforms"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "AI tools and automation",
+      "when_date": "Week of October 15, 2025 - Coverage of ongoing platform developments[4]",
+      "why_trending": "Digital transformation of creative workflows with platforms like Adobe Firefly Boards, Google Mixboard, and Midjourney's generative AI tools replacing traditional physical mood boards[4]",
+      "added_at": "2025-10-20T08:05:13.752860"
+    },
+    {
+      "confidence": "medium",
+      "description": "Tutorial showing how to create prehistoric history videos using AI tools like Whisk AI for faceless YouTube channels",
+      "keyword": "Creating Viral AI History Videos with AI Automation",
+      "links": [
+        "https://www.youtube.com/watch?v=wfR8Bdl95Pc"
+      ],
+      "seo_keywords": [
+        "AI history videos",
+        "YouTube automation",
+        "faceless channel",
+        "prehistoric videos",
+        "AI video creation",
+        "viral history content",
+        "automated YouTube"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "AI tools and automation",
+      "when_date": "October 14, 2025 - Tutorial video published",
+      "why_trending": "Tutorial showing how to create prehistoric history videos using AI tools like Whisk AI for faceless YouTube channels",
+      "added_at": "2025-10-20T11:38:05.810530"
+    },
+    {
+      "confidence": "medium",
+      "description": "Improved version of video generation model from Alibaba gaining attention for AI-powered video creation",
+      "keyword": "WAN 2.5 Open-Source Video Generation Tool",
+      "links": [
+        "https://www.youtube.com/watch?v=Gm6ronTgAeo"
+      ],
+      "seo_keywords": [
+        "WAN 2.5",
+        "AI video generation",
+        "Alibaba AI tools",
+        "open-source video model",
+        "automated video creation",
+        "AI content generation",
+        "video AI tools"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "AI tools and automation",
+      "when_date": "October 13, 2025 - Live Q&A session testing the tool",
+      "why_trending": "Improved version of video generation model from Alibaba gaining attention for AI-powered video creation",
+      "added_at": "2025-10-20T11:38:08.945223"
+    },
+    {
+      "confidence": "high",
+      "description": "OpenAI announced a major partnership with Walmart allowing users to browse products, plan meals, and make purchases directly through ChatGPT, marking a significant shift toward AI-driven commerce[1]",
+      "keyword": "Walmart ChatGPT e-commerce partnership",
+      "links": [
+        "https://techcrunch.com/2025/10/17/chatgpt-everything-to-know-about-the-ai-chatbot/"
+      ],
+      "seo_keywords": [
+        "ChatGPT Walmart integration",
+        "AI shopping assistant",
+        "ChatGPT e-commerce",
+        "AI retail automation",
+        "ChatGPT business tools",
+        "conversational commerce AI",
+        "OpenAI retail partnership"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "ChatGPT and other AI news for business owners",
+      "when_date": "October 2025 - Partnership announced with third-party seller support expected later this fall[1]",
+      "why_trending": "OpenAI announced a major partnership with Walmart allowing users to browse products, plan meals, and make purchases directly through ChatGPT, marking a significant shift toward AI-driven commerce[1]",
+      "added_at": "2025-10-20T11:38:11.637068"
+    },
+    {
+      "confidence": "high",
+      "description": "Sam Altman announced ChatGPT surpassed 800 million weekly active users, representing over 10% of the world's adult population and demonstrating rapid enterprise and consumer adoption[1][3]",
+      "keyword": "ChatGPT 800 million users milestone",
+      "links": [
+        "https://techcrunch.com/2025/10/17/chatgpt-everything-to-know-about-the-ai-chatbot/",
+        "https://www.businessinsider.com/chatgpt-openai-user-stats-messages-per-day-tech-ai-2025-10"
+      ],
+      "seo_keywords": [
+        "ChatGPT user growth",
+        "AI adoption statistics",
+        "ChatGPT market share",
+        "business AI tools 2025",
+        "ChatGPT enterprise growth",
+        "AI chatbot statistics",
+        "OpenAI metrics"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "ChatGPT and other AI news for business owners",
+      "when_date": "October 2025 - Milestone announced by OpenAI CEO[1]",
+      "why_trending": "Sam Altman announced ChatGPT surpassed 800 million weekly active users, representing over 10% of the world's adult population and demonstrating rapid enterprise and consumer adoption[1][3]",
+      "added_at": "2025-10-20T11:38:13.981352"
+    },
+    {
+      "confidence": "high",
+      "description": "Analysis revealed ChatGPT's mobile app is experiencing slowing download growth and declining daily active user engagement, with U.S. users spending 22.5% less time in the app since July - a critical metric for businesses evaluating AI tool adoption[2]",
+      "keyword": "ChatGPT mobile app declining engagement",
+      "links": [
+        "https://techcrunch.com/2025/10/17/chatgpts-mobile-app-is-seeing-slowing-download-growth-and-daily-use-analysis-shows/"
+      ],
+      "seo_keywords": [
+        "ChatGPT engagement decline",
+        "AI app usage trends",
+        "ChatGPT vs competitors",
+        "business AI tool performance",
+        "ChatGPT growth plateau",
+        "AI adoption challenges",
+        "GPT-5 user feedback"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "ChatGPT and other AI news for business owners",
+      "when_date": "October 17, 2025 - Analysis published showing October on pace for 8.1% decline in month-over-month downloads[2]",
+      "why_trending": "Analysis revealed ChatGPT's mobile app is experiencing slowing download growth and declining daily active user engagement, with U.S. users spending 22.5% less time in the app since July - a critical metric for businesses evaluating AI tool adoption[2]",
+      "added_at": "2025-10-20T11:38:16.416856"
+    },
+    {
+      "confidence": "medium",
+      "description": "OpenAI launched capability for developers to build interactive apps directly inside ChatGPT, with major partners like Booking.com, Spotify, Figma, and Zillow already onboard, opening new business integration opportunities[1]",
+      "keyword": "Building apps inside ChatGPT with Apps SDK",
+      "links": [
+        "https://techcrunch.com/2025/10/17/chatgpt-everything-to-know-about-the-ai-chatbot/"
+      ],
+      "seo_keywords": [
+        "ChatGPT Apps SDK",
+        "build apps in ChatGPT",
+        "ChatGPT developer tools",
+        "AI app integration",
+        "ChatGPT business applications",
+        "conversational app development",
+        "OpenAI SDK"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "ChatGPT and other AI news for business owners",
+      "when_date": "October 2025 - Apps SDK preview rolled out with early partner integrations[1]",
+      "why_trending": "OpenAI launched capability for developers to build interactive apps directly inside ChatGPT, with major partners like Booking.com, Spotify, Figma, and Zillow already onboard, opening new business integration opportunities[1]",
+      "added_at": "2025-10-20T11:38:19.096905"
+    },
+    {
+      "confidence": "medium",
+      "description": "OpenAI revealed ChatGPT processes at least 2.5 billion messages daily, with 70% of queries unrelated to work, providing insights into how businesses and consumers are utilizing AI at scale[3]",
+      "keyword": "ChatGPT 2.5 billion messages per day",
+      "links": [
+        "https://www.businessinsider.com/chatgpt-openai-user-stats-messages-per-day-tech-ai-2025-10"
+      ],
+      "seo_keywords": [
+        "ChatGPT usage statistics",
+        "AI message volume",
+        "ChatGPT business use cases",
+        "AI productivity metrics",
+        "ChatGPT work queries",
+        "enterprise AI adoption",
+        "ChatGPT scale"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "ChatGPT and other AI news for business owners",
+      "when_date": "October 2025 - Statistics updated following 800 million user milestone announcement[3]",
+      "why_trending": "OpenAI revealed ChatGPT processes at least 2.5 billion messages daily, with 70% of queries unrelated to work, providing insights into how businesses and consumers are utilizing AI at scale[3]",
+      "added_at": "2025-10-20T11:38:21.565076"
+    },
+    {
+      "confidence": "medium",
+      "description": "Meta Reels Trending Ads and Threads Advertising",
+      "keyword": "Meta Reels Trending Ads and Threads Advertising",
+      "links": [],
+      "seo_keywords": [],
+      "source": "perplexity_ai",
+      "source_interest": "Google and Meta advertising",
+      "when_date": "Recent",
+      "why_trending": "Currently trending",
+      "added_at": "2025-10-20T11:38:33.666062"
+    },
+    {
+      "confidence": "medium",
+      "description": "Monthly roundup of essential AI productivity tools including ChatGPT Vision/DALL\u00b7E 3, Runway ML, Notion AI, HeyGen, and automation tools like Bardeen and Zapier[2]",
+      "keyword": "Top AI Tools for October 2025",
+      "links": [
+        "https://www.youtube.com/watch?v=MhVrDk5RuhM"
+      ],
+      "seo_keywords": [
+        "AI tools October 2025",
+        "best AI productivity tools",
+        "AI automation tools",
+        "ChatGPT Vision",
+        "Runway ML",
+        "content creation AI"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "Productivity and workflow tools",
+      "when_date": "October 12, 2025 - Published as part of October 2025 monthly AI tool recommendations",
+      "why_trending": "Monthly roundup of essential AI productivity tools including ChatGPT Vision/DALL\u00b7E 3, Runway ML, Notion AI, HeyGen, and automation tools like Bardeen and Zapier[2]",
+      "added_at": "2025-10-20T11:39:16.041455"
+    },
+    {
+      "confidence": "medium",
+      "description": "Major platform update introducing AI-powered dashboards, native Slack automation, customizable view icons, and task type suggestions using AI[3]",
+      "keyword": "ClickUp 3.62 New Features and Integrations",
+      "links": [
+        "https://ones.com/blog/weekly-pm-tools-roundup-what-changed-in-oct-5-11-2025/"
+      ],
+      "seo_keywords": [
+        "ClickUp updates 2025",
+        "ClickUp AI features",
+        "Slack ClickUp integration",
+        "project management automation",
+        "AI dashboards"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "Productivity and workflow tools",
+      "when_date": "October 7, 2025 - ClickUp version 3.62 release with AI and automation enhancements",
+      "why_trending": "Major platform update introducing AI-powered dashboards, native Slack automation, customizable view icons, and task type suggestions using AI[3]",
+      "added_at": "2025-10-20T11:39:19.124547"
+    },
+    {
+      "confidence": "medium",
+      "description": "\"The ABSOLUTE BEST AI Prompt Techniques in 2025\" covering 10 prompt frameworks including CRISP-E Framework, Context Multiplier System, and Chain-of-Thought prompting[1]",
+      "keyword": "\"The ABSOLUTE BEST AI Prompt Techniques in 2025\" covering 10 prompt frameworks including CRISP-E Fra",
+      "links": [],
+      "seo_keywords": [],
+      "source": "perplexity_ai",
+      "source_interest": "Prompt engineering techniques",
+      "when_date": "Recent",
+      "why_trending": "Currently trending",
+      "added_at": "2025-10-20T11:39:36.388596"
+    },
+    {
+      "confidence": "high",
+      "description": "YouTube video covering 25 essential productivity tools with Sendwin cloud browser as the top pick for multi-account management and zero-trust isolation[1]",
+      "keyword": "Best Productivity Tools and Sites for 2025 with Cloud Browser Solutions",
+      "links": [
+        "https://www.youtube.com/watch?v=2HlXsQ_ccB8"
+      ],
+      "seo_keywords": [
+        "productivity tools 2025",
+        "cloud browser",
+        "multi-login management",
+        "task automation",
+        "remote work tools"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "Productivity and workflow tools",
+      "when_date": "October 2025",
+      "why_trending": "YouTube video covering 25 essential productivity tools with Sendwin cloud browser as the top pick for multi-account management and zero-trust isolation[1]",
+      "added_at": "2025-10-21T09:41:52.461993"
+    },
+    {
+      "confidence": "high",
+      "description": "Emerged as the top trending AI topic in October with massive search interest and 2400% growth rate, leading the AI space this month[3]",
+      "keyword": "Ominimo AI",
+      "links": [
+        "https://explodingtopics.com/ai-topics"
+      ],
+      "seo_keywords": [
+        "Ominimo AI tool",
+        "trending AI October 2025",
+        "AI automation platform",
+        "emerging AI technology",
+        "AI growth tools"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "AI tools and automation",
+      "when_date": "October 2025",
+      "why_trending": "Emerged as the top trending AI topic in October with massive search interest and 2400% growth rate, leading the AI space this month[3]",
+      "added_at": "2025-10-21T09:41:56.971486"
+    },
+    {
+      "confidence": "high",
+      "description": "Google introduced a new \"AI Max\" campaign type combining advanced machine learning with expanded creative automation for bidding, targeting, and ad management[5]",
+      "keyword": "Google AI Max Campaign Type Launch",
+      "links": [
+        "https://groas.ai/post/googles-ai-max-update-a-deep-dive-on-the-october-2025-changes-and-what-it-means-for-autonomy"
+      ],
+      "seo_keywords": [
+        "Google AI Max",
+        "automated campaigns 2025",
+        "AI advertising",
+        "Google Ads automation",
+        "machine learning campaigns"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "Google and Meta advertising",
+      "when_date": "October 2025",
+      "why_trending": "Google introduced a new \"AI Max\" campaign type combining advanced machine learning with expanded creative automation for bidding, targeting, and ad management[5]",
+      "added_at": "2025-10-21T10:44:13.536341"
+    },
+    {
+      "confidence": "high",
+      "description": "Google began testing a new AI mode feature that enhances search interactions with open-ended and exploratory questions, showing +8800% growth in interest[3]",
+      "keyword": "Google AI Mode Search Feature",
+      "links": [
+        "https://explodingtopics.com/ai-topics"
+      ],
+      "seo_keywords": [
+        "Google AI mode",
+        "AI search enhancement",
+        "conversational AI search",
+        "Google AI features",
+        "advanced search AI"
+      ],
+      "source": "perplexity_ai",
+      "source_interest": "AI tools and automation",
+      "when_date": "October 2025",
+      "why_trending": "Google began testing a new AI mode feature that enhances search interactions with open-ended and exploratory questions, showing +8800% growth in interest[3]",
+      "added_at": "2025-10-21T11:55:45.144517"
+    }
+  ]
+}

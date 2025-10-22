@@ -1,0 +1,672 @@
+{%- extends "base.html" -%}
+
+{%- block title -%}Topics{%- endblock -%}
+
+{%- block page_title -%}Topics Management{%- endblock -%}
+
+{%- block extra_css -%}
+<style>
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: rgba(19, 19, 26, 0.7);
+        border: 1px solid rgba(0, 212, 255, 0.2);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+    }
+
+    .filter-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .filter-tab {
+        padding: 1rem 1.5rem;
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .filter-tab:hover {
+        color: var(--accent-cyan);
+    }
+
+    .filter-tab.active {
+        color: var(--accent-cyan);
+        border-bottom-color: var(--accent-cyan);
+    }
+
+    .topics-list {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .topic-card {
+        background: rgba(19, 19, 26, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .topic-card:hover {
+        border-color: var(--accent-cyan);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .topic-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 1rem;
+    }
+
+    .topic-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .topic-meta {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .topic-description {
+        color: var(--text-secondary);
+        margin: 1rem 0;
+        line-height: 1.6;
+    }
+
+    .topic-cluster {
+        color: var(--accent-purple);
+        cursor: pointer;
+        margin-bottom: 1rem;
+    }
+
+    .topic-cluster:hover {
+        text-decoration: underline;
+    }
+
+    .topic-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-muted);
+    }
+
+    .topic-source {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    .loading {
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-secondary);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    /* Spinner */
+    .spinner {
+        border: 3px solid var(--bg-tertiary);
+        border-top: 3px solid var(--accent-cyan);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Error State */
+    .error-state {
+        text-align: center;
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .error-icon {
+        font-size: 3rem;
+        opacity: 0.3;
+    }
+
+    .error-message {
+        color: #ff6b6b;
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .error-details {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+
+    /* Pagination */
+    .pagination-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .pagination-info {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+
+    .pagination-controls {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .pagination-btn {
+        padding: 0.5rem 1rem;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+    }
+
+    .pagination-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .pagination-btn.active {
+        background: var(--accent-cyan);
+        color: var(--bg-primary);
+        border-color: var(--accent-cyan);
+    }
+</style>
+{%- endblock -%}
+
+{%- block content -%}
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>Topics Management</h1>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                Manage all video topics across clusters
+            </p>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats" id="stats">
+        <div class="stat-card">
+            <div class="stat-value" id="totalTopics">-</div>
+            <div class="stat-label">Total Topics</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="pendingTopics">-</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="approvedTopics">-</div>
+            <div class="stat-label">Approved (Projects)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="archivedTopics">-</div>
+            <div class="stat-label">Archived</div>
+        </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <button class="filter-tab active" data-status="all" onclick="filterByStatus('all')">
+            All Topics
+        </button>
+        <button class="filter-tab" data-status="pending" onclick="filterByStatus('pending')">
+            Pending
+        </button>
+        <button class="filter-tab" data-status="approved" onclick="filterByStatus('approved')">
+            Approved
+        </button>
+        <button class="filter-tab" data-status="archived" onclick="filterByStatus('archived')">
+            Archived
+        </button>
+    </div>
+
+    <!-- Topics List -->
+    <div class="topics-list" id="topicsList">
+        <div class="loading">
+            <div class="spinner"></div>
+            <div>Loading topics...</div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div id="paginationContainer" class="pagination-container" style="display: none;">
+        <div class="pagination-info" id="paginationInfo">
+            Showing 1-20 of 100 topics
+        </div>
+        <div class="pagination-controls" id="paginationControls">
+            <!-- Pagination buttons will be inserted here -->
+        </div>
+    </div>
+</div>
+{%- endblock -%}
+
+{%- block extra_js -%}
+<script>
+    let topics = [];
+    let currentStatus = 'all';
+    let currentPage = 1;
+    let paginationData = null;
+
+    // Load topics on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        loadTopics();
+    });
+
+    async function loadTopics(page = 1) {
+        const topicsList = document.getElementById('topicsList');
+        topicsList.innerHTML = `
+            <div class="loading">
+                <div class="spinner"></div>
+                <div>Loading topics...</div>
+            </div>
+        `;
+
+        try {
+            let url = currentStatus === 'all'
+                ? `/api/topics?page=${page}&per_page=20`
+                : `/api/topics?status=${currentStatus}&page=${page}&per_page=20`;
+
+            // Create timeout promise
+            const timeoutPromise = new Promise((_, reject) =>
+                setTimeout(() => reject(new Error('Request timed out')), 30000)
+            );
+
+            // Race between fetch and timeout
+            const fetchPromise = fetch(url);
+            const response = await Promise.race([fetchPromise, timeoutPromise]);
+            const data = await response.json();
+
+            if (data.success) {
+                topics = data.topics;
+                paginationData = data.pagination;
+                currentPage = page;
+                updateStatistics(data.statistics);
+                renderTopics();
+                renderPagination();
+            } else {
+                showError('Failed to load topics', data.error || 'Unknown error', page);
+            }
+        } catch (error) {
+            console.error('Error loading topics:', error);
+            if (error.message === 'Request timed out') {
+                showError('Request timed out', 'The server took too long to respond. Please try again.', page);
+            } else {
+                showError('Connection error', 'Could not connect to the server. Please check your internet connection and try again.', page);
+            }
+        }
+    }
+
+    function updateStatistics(stats) {
+        document.getElementById('totalTopics').textContent = stats.total_topics;
+        document.getElementById('pendingTopics').textContent = stats.status_distribution.pending;
+        document.getElementById('approvedTopics').textContent = stats.status_distribution.approved;
+        document.getElementById('archivedTopics').textContent = stats.status_distribution.archived;
+    }
+
+    function filterByStatus(status) {
+        currentStatus = status;
+
+        // Update active tab
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.querySelector(`[data-status="${status}"]`).classList.add('active');
+
+        loadTopics();
+    }
+
+    function renderTopics() {
+        const topicsList = document.getElementById('topicsList');
+
+        if (topics.length === 0) {
+            topicsList.innerHTML = '<div class="empty-state">No topics found</div>';
+            return;
+        }
+
+        topicsList.innerHTML = topics.map(topic => `
+            <div class="topic-card">
+                <div class="topic-header">
+                    <div style="flex: 1;">
+                        <div class="topic-title">${topic.title}</div>
+                        <div class="topic-cluster" onclick="openCluster('${topic.cluster_id}')">
+                            📊 ${topic.cluster_name}
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="badge badge-${getStatusClass(topic.status)}">${topic.status.toUpperCase()}</span>
+                    </div>
+                </div>
+
+                <div class="topic-meta">
+                    <span class="topic-source">
+                        ${topic.source === 'ai_generated' ? '🤖 AI Generated' : '✏️ Manual'}
+                    </span>
+                    <span class="topic-source">•</span>
+                    <span class="topic-source">
+                        Created ${new Date(topic.created_at).toLocaleDateString()}
+                    </span>
+                    ${topic.approved_at ? `
+                        <span class="topic-source">•</span>
+                        <span class="topic-source">
+                            Approved ${new Date(topic.approved_at).toLocaleDateString()}
+                        </span>
+                    ` : ''}
+                </div>
+
+                ${topic.description ? `<div class="topic-description">${topic.description}</div>` : ''}
+
+                <div class="topic-actions">
+                    ${topic.status === 'pending' ? `
+                        <button class="btn btn-success btn-small" onclick="approveTopic('${topic.id}')">
+                            ✅ Approve & Create Project
+                        </button>
+                        <button class="btn btn-warning btn-small" onclick="archiveTopic('${topic.id}')">
+                            📦 Archive
+                        </button>
+                    ` : ''}
+                    ${topic.status === 'approved' && topic.project_id ? `
+                        <button class="btn btn-primary btn-small" onclick="openProject('${topic.project_id}')">
+                            🎬 Open Project
+                        </button>
+                    ` : ''}
+                    ${topic.status === 'archived' ? `
+                        <button class="btn btn-error btn-small" onclick="deleteTopic('${topic.id}')">
+                            🗑️ Delete Permanently
+                        </button>
+                    ` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function getStatusClass(status) {
+        switch(status) {
+            case 'pending': return 'medium';
+            case 'approved': return 'low';
+            case 'archived': return 'high';
+            default: return 'status';
+        }
+    }
+
+    async function approveTopic(topicId) {
+        if (!confirm('Approve this topic and create a project?')) return;
+
+        showLoading();
+
+        try {
+            const response = await fetch(`/api/topics/${topicId}/approve`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast('Project created!', 'success');
+                // Redirect to project
+                setTimeout(() => {
+                    window.location.href = `/project/${data.project_id}`;
+                }, 1000);
+            } else {
+                showToast('Failed to approve topic', 'error');
+                hideLoading();
+            }
+        } catch (error) {
+            console.error('Error approving topic:', error);
+            showToast('Error approving topic', 'error');
+            hideLoading();
+        }
+    }
+
+    async function archiveTopic(topicId) {
+        if (!confirm('Archive this topic?')) return;
+
+        try {
+            const response = await fetch(`/api/topics/${topicId}/archive`, {
+                method: 'POST'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast('Topic archived', 'success');
+                await loadTopics(); // Reload
+            } else {
+                showToast('Failed to archive topic', 'error');
+            }
+        } catch (error) {
+            console.error('Error archiving topic:', error);
+            showToast('Error archiving topic', 'error');
+        }
+    }
+
+    async function deleteTopic(topicId) {
+        if (!confirm('Permanently delete this topic? This cannot be undone.')) return;
+
+        try {
+            const response = await fetch(`/api/topics/${topicId}`, {
+                method: 'DELETE'
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                showToast('Topic deleted', 'success');
+                await loadTopics(); // Reload
+            } else {
+                showToast('Failed to delete topic', 'error');
+            }
+        } catch (error) {
+            console.error('Error deleting topic:', error);
+            showToast('Error deleting topic', 'error');
+        }
+    }
+
+    function openCluster(clusterId) {
+        window.location.href = `/cluster/${clusterId}`;
+    }
+
+    function openProject(projectId) {
+        window.location.href = `/project/${projectId}`;
+    }
+
+    function showLoading() {
+        document.getElementById('topicsList').innerHTML = `
+            <div class="loading">
+                <div class="spinner"></div>
+                <div>Processing...</div>
+            </div>
+        `;
+    }
+
+    function hideLoading() {
+        renderTopics();
+    }
+
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: ${type === 'success' ? 'var(--success)' : 'var(--error)'};
+            color: var(--bg-primary);
+            border-radius: var(--radius-sm);
+            z-index: 10000;
+            animation: slideInUp 0.3s ease;
+        `;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+    function showError(title, details, retryPage = 1) {
+        const topicsList = document.getElementById('topicsList');
+        topicsList.innerHTML = `
+            <div class="error-state">
+                <div class="error-icon">⚠️</div>
+                <div>
+                    <div class="error-message">${title}</div>
+                    <div class="error-details">${details}</div>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="loadTopics(${retryPage})">
+                        🔄 Retry
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.reload()">
+                        ↻ Refresh Page
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderPagination() {
+        const container = document.getElementById('paginationContainer');
+        const info = document.getElementById('paginationInfo');
+        const controls = document.getElementById('paginationControls');
+
+        if (!paginationData || paginationData.total === 0) {
+            container.style.display = 'none';
+            return;
+        }
+
+        container.style.display = 'flex';
+
+        // Update info text
+        const start = ((paginationData.page - 1) * paginationData.per_page) + 1;
+        const end = Math.min(paginationData.page * paginationData.per_page, paginationData.total);
+        info.textContent = `Showing ${start}-${end} of ${paginationData.total} topics`;
+
+        // Generate pagination controls
+        let buttonsHTML = '';
+
+        // Previous button
+        buttonsHTML += `
+            <button class="pagination-btn" onclick="loadTopics(${paginationData.page - 1})"
+                    ${!paginationData.has_prev ? 'disabled' : ''}>
+                ← Previous
+            </button>
+        `;
+
+        // Page numbers
+        const totalPages = paginationData.total_pages;
+        const currentPage = paginationData.page;
+
+        // Show first page
+        if (currentPage > 3) {
+            buttonsHTML += `<button class="pagination-btn" onclick="loadTopics(1)">1</button>`;
+            if (currentPage > 4) {
+                buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+            }
+        }
+
+        // Show pages around current
+        for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) {
+            buttonsHTML += `
+                <button class="pagination-btn ${i === currentPage ? 'active' : ''}"
+                        onclick="loadTopics(${i})">
+                    ${i}
+                </button>
+            `;
+        }
+
+        // Show last page
+        if (currentPage < totalPages - 2) {
+            if (currentPage < totalPages - 3) {
+                buttonsHTML += `<span style="color: var(--text-secondary);">...</span>`;
+            }
+            buttonsHTML += `<button class="pagination-btn" onclick="loadTopics(${totalPages})">${totalPages}</button>`;
+        }
+
+        // Next button
+        buttonsHTML += `
+            <button class="pagination-btn" onclick="loadTopics(${paginationData.page + 1})"
+                    ${!paginationData.has_next ? 'disabled' : ''}>
+                Next →
+            </button>
+        `;
+
+        controls.innerHTML = buttonsHTML;
+    }
+</script>
+{%- endblock -%}

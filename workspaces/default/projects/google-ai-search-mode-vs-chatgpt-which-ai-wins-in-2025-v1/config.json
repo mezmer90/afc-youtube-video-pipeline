@@ -1,0 +1,37 @@
+{
+  "id": "google-ai-search-mode-vs-chatgpt-which-ai-wins-in-2025-v1",
+  "slug": "google-ai-search-mode-vs-chatgpt-which-ai-wins-in-2025",
+  "title": "Google AI Search Mode vs ChatGPT: Which AI Wins in 2025?",
+  "cluster_name": "Google AI Mode vs ChatGPT Comparison",
+  "status": "research",
+  "stage": "failed",
+  "created_date": "2025-10-21",
+  "last_modified": "2025-10-21",
+  "estimated_duration": "15-20 minutes",
+  "video_type": "comparison",
+  "priority": "HIGH",
+  "requires_presentation": true,
+  "version": 1,
+  "keywords": [
+    "Google AI Mode vs ChatGPT",
+    "ChatGPT vs Google",
+    "ChatGPT Vs Google Gemini",
+    "Will ChatGPT Ever Replace Google",
+    "AI vs Search",
+    "ChatGPT will replace GOOGLE",
+    "The AI Search War",
+    "ChatGPT vs Google Has Officially Begun"
+  ],
+  "files": {
+    "research": null,
+    "script": null,
+    "sidebar_html": null,
+    "presentation_html": null,
+    "metadata": null
+  },
+  "dependencies": {
+    "research_hash": null,
+    "script_outdated": false,
+    "html_outdated": false
+  }
+}

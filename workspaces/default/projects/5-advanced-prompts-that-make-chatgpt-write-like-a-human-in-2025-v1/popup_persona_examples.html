@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona Architect Examples</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <div class='content-card'><h1>Persona Architect Examples</h1><div class='container'><div class='column'><h2>Sample Persona Prompt</h2><p>You are Sarah, a 32-year-old marketing director at a tech startup. You're naturally enthusiastic but not over-the-top, you use contractions regularly, and you have a habit of including personal anecdotes in your communication. You occasionally start sentences with 'So' or 'Actually,' and you're not afraid to admit when something is challenging. Your writing style is conversational, like you're talking to a colleague over coffee.</p></div><div class='column'><h2>Key Persona Elements</h2><ul><li>✅ Specific age and role (32-year-old marketing director)</li><li>✅ Personality traits (enthusiastic but not over-the-top)</li><li>✅ Speech patterns (uses contractions, starts with 'So' or 'Actually')</li><li>✅ Communication style (conversational, includes anecdotes)</li><li>✅ Authentic touches (admits challenges)</li></ul></div></div><h2>Implementation Tips</h2><div class='container'><div class='column dos'><h2>✅ Best Practices</h2><ul><li>Give complete background details</li><li>Include specific speech patterns</li><li>Define personality quirks</li><li>Specify writing style</li><li>Add authentic human touches</li></ul></div><div class='column donts'><h2>❌ Common Mistakes</h2><ul><li>Being too vague ('write casually')</li><li>Omitting personality details</li><li>Forgetting speech patterns</li><li>Missing background context</li><li>Keeping it too generic</li></ul></div></div><p class='tip'>💡 <strong>Pro Tip:</strong> The key to effective persona prompts is specificity. Don't just request casual writing - create a complete character with unique traits and patterns.</p></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

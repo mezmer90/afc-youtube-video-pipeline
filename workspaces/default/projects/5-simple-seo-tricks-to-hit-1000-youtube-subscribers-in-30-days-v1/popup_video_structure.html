@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Structure Patterns</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 900px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Video Structure Patterns</h1><table><thead><tr><th>❌ Unsuccessful Patterns</th><th>✅ Successful Patterns</th></tr></thead><tbody><tr><td>Generic, vague introductions<br>("Today I'm going to teach you about SEO")</td><td>Result-focused hooks<br>("By the end of this video, you'll have 5 specific strategies that can double your subscribers")</td></tr><tr><td>Long, unbroken segments without engagement points</td><td>Strategic 'retention anchors' every 2-3 minutes<br>("The real game-changer is coming up")</td></tr><tr><td>Long, static shots without variation</td><td>Quick cuts every 3-5 seconds to maintain engagement</td></tr><tr><td>Monotonous presentation style</td><td>Pattern interrupts with position changes and visual variety</td></tr><tr><td>Videos shorter than 8 minutes or longer than 15 minutes</td><td>Sweet spot of 8-15 minutes for optimal algorithm performance</td></tr><tr><td>Weak first 15 seconds</td><td>Strong opening 15 seconds (critical for recommendations)</td></tr><tr><td>Single-location filming</td><td>Multiple scene changes and visual elements</td></tr><tr><td>No clear promises or outcomes</td><td>Specific, measurable benefits stated upfront</td></tr></tbody></table>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

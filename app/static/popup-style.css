@@ -1,0 +1,200 @@
+/* ========================================
+   POPUP WINDOW STYLES (SHARED)
+   Version: 1.0
+   Purpose: Token-optimized shared styles for all popup reference windows
+   ======================================== */
+
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Popup Body - Fullscreen with Sophisticated Background Pattern */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Layered Background Pattern:
+     1. Radial glows (cyan & purple corners)
+     2. Grid lines (40px spacing)
+     3. Base gradient */
+  background:
+    radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(123, 47, 247, 0.05) 0%, transparent 50%),
+    repeating-linear-gradient(0deg, rgba(0, 212, 255, 0.03) 0px, transparent 1px, transparent 40px, rgba(0, 212, 255, 0.03) 41px),
+    repeating-linear-gradient(90deg, rgba(0, 212, 255, 0.03) 0px, transparent 1px, transparent 40px, rgba(0, 212, 255, 0.03) 41px),
+    linear-gradient(135deg, #0a0a0f 0%, #1a1a24 100%);
+
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 2rem;
+  position: relative;
+}
+
+/* Dot Matrix Overlay (30px spacing) */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.02) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+/* Content Card - Glass-Morphic Design */
+.content-card {
+  max-width: 900px; /* Default, can be overridden inline */
+  width: 100%;
+  background: rgba(19, 19, 26, 0.95);
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(0, 212, 255, 0.2);
+  backdrop-filter: blur(20px);
+}
+
+/* Headings */
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+}
+
+/* Paragraph Text */
+p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #aaa;
+  margin-bottom: 1rem;
+}
+
+/* Tables (for comparison popups) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+thead {
+  background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+}
+
+th {
+  padding: 1.5rem;
+  text-align: left;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+td {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 1.2rem;
+}
+
+tbody tr:hover {
+  background: rgba(0, 212, 255, 0.1);
+}
+
+/* Instructions Box (for config popup) */
+.instructions {
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.instructions strong {
+  color: #00d4ff;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Grid Container (for side-by-side layouts like Do's/Don'ts) */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin: 2rem 0;
+}
+
+.column {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 2.5rem;
+  border-radius: 16px;
+}
+
+/* Do's & Don'ts Specific Styling */
+.dos {
+  border: 3px solid #00ff88;
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+}
+
+.donts {
+  border: 3px solid #ff3366;
+  box-shadow: 0 0 30px rgba(255, 51, 102, 0.2);
+}
+
+/* Lists */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 1rem 0;
+  font-size: 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+
+  .content-card {
+    padding: 2rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  th, td {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shorts Optimization Formula</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 900px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Shorts Optimization Formula</h1><div class='container'><div class='column'><h2>Core Requirements</h2><ul><li>📏 Length: 50-60 seconds optimal</li><li>👀 Target View Duration: >200%</li><li>📊 Posting Frequency: 2-3 Shorts per day minimum</li></ul></div><div class='column'><h2>Expected Results</h2><ul><li>🎯 99.8% new viewer traffic</li><li>📈 Average 1.7M views (for optimal length)</li><li>🔄 Multiple repeat views</li></ul></div></div><h2>Step-by-Step Implementation</h2><ul><li><strong>Step 1: Duration Optimization</strong><br>Create Shorts between 50-60 seconds for maximum reach potential</li><li><strong>Step 2: Engagement Focus</strong><br>Design content that encourages multiple views to achieve >200% view duration</li><li><strong>Step 3: Consistent Posting</strong><br>Maintain regular posting schedule of 2-3 Shorts daily minimum</li><li><strong>Step 4: Analytics Monitoring</strong><br>Track traffic sources in YouTube Studio to verify new viewer acquisition</li></ul><div class='container'><div class='column dos'><h2>✅ Best Practices</h2><ul><li>Post at regular intervals</li><li>Target new viewer acquisition</li><li>Maintain consistent length</li><li>Monitor view duration metrics</li></ul></div><div class='column donts'><h2>❌ Common Mistakes</h2><ul><li>Random posting schedule</li><li>Too short duration (<30s)</li><li>Targeting only subscribers</li><li>Ignoring analytics data</li></ul></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

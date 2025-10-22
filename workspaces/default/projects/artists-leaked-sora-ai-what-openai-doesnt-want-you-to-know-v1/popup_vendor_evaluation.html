@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Vendor Evaluation Criteria</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>AI Vendor Evaluation Criteria</h1><div class='container'><div class='column dos'><h2>✅ Key Evaluation Points</h2><ul><li>Transparency about training data and methods</li><li>Fair treatment of beta testers and contributors</li><li>Consistent track record of delivering on promises</li><li>Clear and equitable access policies</li><li>Ethical approach to data collection</li><li>Responsive customer support</li><li>Clear pricing and terms of service</li><li>Regular product updates and improvements</li></ul></div><div class='column donts'><h2>❌ Red Flags to Watch For</h2><ul><li>Lack of transparency about data sources</li><li>Poor treatment of community contributors</li><li>Pattern of overpromising in marketing</li><li>Artificial access restrictions ('access games')</li><li>Unclear compensation policies</li><li>History of sudden policy changes</li><li>Limited or inconsistent communication</li><li>Excessive hype without substance</li></ul></div></div><h2>💡 Pro Tips for Evaluation</h2><ul><li>Research the company's track record with previous releases</li><li>Check community feedback from beta testers and early adopters</li><li>Consider the impact on your clients and audience</li><li>Evaluate the risk of vendor lock-in</li><li>Assess the company's long-term sustainability</li></ul>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

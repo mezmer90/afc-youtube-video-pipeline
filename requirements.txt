@@ -1,0 +1,22 @@
+# YouTube Video Pipeline Engine - Python Dependencies
+
+# Web Framework (for Railway deployment)
+flask==3.0.0
+# flask-cors==4.0.0  # Uncomment if needed for CORS
+
+# API Client
+requests==2.31.0
+
+# Web Scraping & Automation
+playwright==1.40.0
+beautifulsoup4==4.12.2
+lxml==4.9.3
+
+# Progress Bars
+tqdm==4.66.1
+
+# Data Processing
+pandas==2.1.4
+
+# Utilities
+python-dotenv==1.0.0  # For .env file support (optional)

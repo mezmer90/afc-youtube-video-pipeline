@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Grievances</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Artist Grievances</h1><div class='container'><div class='column donts'><h2>Main Complaints</h2><ul><li>❌ <strong>No Compensation</strong><br>Artists were asked to spend significant time testing, creating content, and providing feedback without payment</li><li>❌ <strong>Art-Washing</strong><br>OpenAI allegedly used artists to appear artist-friendly while potentially training on work without permission</li><li>❌ <strong>Lack of Transparency</strong><br>Artists felt pressured to create promotional content without clear disclosure of tool limitations</li><li>❌ <strong>Technical Issues</strong><br>Tool described as 'buggy and unpredictable' with inconsistent results and difficulty replicating successful outputs</li></ul></div><div class='column dos'><h2>Community Response</h2><ul><li>✅ <strong>Testing Perspective</strong><br>'This is how beta testing works - if you don't like it, don't participate'</li><li>✅ <strong>Artist Perspective</strong><br>'Artists deserve to be paid for creating promotional value, this isn't just bug testing'</li><li>✅ <strong>Key Context</strong><br>Controversy reveals important insights about both the tool itself and the broader AI video market</li><li>✅ <strong>Time Investment</strong><br>Artists report spending hours attempting to generate usable results with inconsistent success rates</li></ul></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

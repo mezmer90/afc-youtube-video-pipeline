@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyword Research Process</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 800px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Keyword Research Process</h1><ol><li><h2>Start with YouTube Search 🔍</h2><p>Open YouTube's search bar and type broad topics like 'how to...' or your niche keywords (e.g., 'small business'). Pay attention to autocomplete suggestions - these represent actual search volume.</p></li><li><h2>Use Incognito Mode 🕵️</h2><p>Open an incognito window and add modifiers to your keywords (e.g., 'small business marketing 2025'). This helps identify less competitive variations of popular topics.</p></li><li><h2>Install TubeBuddy Extension 🛠️</h2><p>Get the free TubeBuddy Chrome extension to analyze competition levels:</p><ul><li>🟢 Green = Low competition (ideal targets)</li><li>🟡 Yellow = Moderate competition</li><li>🔴 Red = High competition (avoid initially)</li></ul></li><li><h2>Analyze Competition 📊</h2><p>Look for keywords where:</p><ul><li>Some videos have millions of views</li><li>Others have only thousands of views</li><li>TubeBuddy shows green or yellow competition scores</li><li>Search volume is reasonable</li></ul></li><li><h2>Document Your Findings 📝</h2><p>Create a Google Doc to track:</p><ul><li>Promising keywords</li><li>Competition levels</li><li>Search volume indicators</li><li>Content opportunities</li></ul></li></ol><div class='container'><div class='column dos'><h2>Required Tools ✅</h2><ul><li>YouTube search</li><li>Incognito browser window</li><li>TubeBuddy extension</li><li>Google Docs for tracking</li></ul></div><div class='column donts'><h2>Common Mistakes ❌</h2><ul><li>Relying only on expensive tools</li><li>Targeting high-competition keywords</li><li>Ignoring autocomplete suggestions</li><li>Not documenting findings</li></ul></div></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

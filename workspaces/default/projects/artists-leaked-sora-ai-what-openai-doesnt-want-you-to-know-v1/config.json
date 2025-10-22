@@ -1,0 +1,37 @@
+{
+  "id": "artists-leaked-sora-ai-what-openai-doesnt-want-you-to-know-v1",
+  "slug": "artists-leaked-sora-ai-what-openai-doesnt-want-you-to-know",
+  "title": "Artists Leaked Sora AI: What OpenAI Doesn't Want You to Know",
+  "cluster_name": "Artists vs OpenAI Conflict",
+  "status": "ready",
+  "stage": "ready_to_film",
+  "created_date": "2025-10-10",
+  "last_modified": "2025-10-17",
+  "estimated_duration": "18 minutes 45 seconds",
+  "video_type": "review",
+  "priority": "HIGH",
+  "requires_presentation": true,
+  "version": 1,
+  "keywords": [
+    "sora ai leaked artists protest",
+    "artists vs openai sora",
+    "openai sora artist compensation",
+    "sora ai ethics controversy",
+    "sora ai leaked artists protest",
+    "artists vs openai sora",
+    "openai sora artist compensation",
+    "sora ai ethics controversy"
+  ],
+  "files": {
+    "research": "E:\\claude-code\\ai-freedom-club-youtube\\workspaces\\default\\projects\\artists-leaked-sora-ai-what-openai-doesnt-want-you-to-know-v1\\research.md",
+    "script": "E:\\claude-code\\ai-freedom-club-youtube\\workspaces\\default\\projects\\artists-leaked-sora-ai-what-openai-doesnt-want-you-to-know-v1\\script.md",
+    "sidebar_html": "E:\\claude-code\\ai-freedom-club-youtube\\workspaces\\default\\projects\\artists-leaked-sora-ai-what-openai-doesnt-want-you-to-know-v1\\sidebar.html",
+    "presentation_html": "E:\\claude-code\\ai-freedom-club-youtube\\workspaces\\default\\projects\\artists-leaked-sora-ai-what-openai-doesnt-want-you-to-know-v1\\presentation.html",
+    "metadata": "E:\\claude-code\\ai-freedom-club-youtube\\workspaces\\default\\projects\\artists-leaked-sora-ai-what-openai-doesnt-want-you-to-know-v1\\metadata.json"
+  },
+  "dependencies": {
+    "research_hash": null,
+    "script_outdated": false,
+    "html_outdated": false
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "prerequisites": [
+    {
+      "category": "URLs",
+      "title": "openai.com/sora",
+      "description": "Sora 2 homepage - needed to show example videos, features, and waitlist signup process",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Sora 2 demo video examples",
+      "description": "Multiple impressive Sora 2 example videos downloaded and ready to play showing different styles and capabilities",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Channel intro animation",
+      "description": "Standard channel intro animation video file",
+      "linked_section": "INTRO",
+      "timestamp": "[00:00]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Comparison graphics - traditional vs AI video production",
+      "description": "Graphics showing cost and timeline comparisons between traditional video production and Sora 2 generation",
+      "linked_section": "WHAT IS SORA 2?",
+      "timestamp": "[00:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Community-created Sora video screenshots",
+      "description": "Screenshots of impressive videos created by the Sora community to showcase capabilities",
+      "linked_section": "WHAT IS SORA 2?",
+      "timestamp": "[00:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Multi-platform video format examples",
+      "description": "Examples showing same video concept in 16:9, 9:16, and 1:1 aspect ratios",
+      "linked_section": "WHY THIS MATTERS FOR YOUR BUSINESS",
+      "timestamp": "[03:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Time/cost savings comparison graphics",
+      "description": "Visual graphics demonstrating time and cost savings of AI video generation vs traditional methods",
+      "linked_section": "WHY THIS MATTERS FOR YOUR BUSINESS",
+      "timestamp": "[03:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Marketing agency use case screenshots",
+      "description": "Examples of how marketing agencies are using Sora 2",
+      "linked_section": "WHY THIS MATTERS FOR YOUR BUSINESS",
+      "timestamp": "[03:45]",
+      "required": false
+    },
+    {
+      "category": "Files",
+      "title": "Scam example screenshots",
+      "description": "Blurred/anonymized screenshots of scam listings (eBay, Fiverr, fake apps) to warn viewers",
+      "linked_section": "THE ACCESS PROBLEM (AND SOLUTION)",
+      "timestamp": "[05:45]",
+      "required": true
+    },
+    {
+      "category": "URLs",
+      "title": "OpenAI Terms of Service page",
+      "description": "OpenAI TOS page highlighting relevant sections about account sharing and violations",
+      "linked_section": "THE ACCESS PROBLEM (AND SOLUTION)",
+      "timestamp": "[05:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Community forum posts screenshots",
+      "description": "Screenshots of community posts discussing waitlist times and experiences",
+      "linked_section": "THE ACCESS PROBLEM (AND SOLUTION)",
+      "timestamp": "[05:45]",
+      "required": false
+    },
+    {
+      "category": "Tools/Accounts",
+      "title": "OpenAI account with professional email",
+      "description": "OpenAI account created with professional/business email address (not Gmail/Yahoo) for better priority",
+      "linked_section": "METHOD 1: OFFICIAL WAITLIST (OPTIMIZED)",
+      "timestamp": "[08:15]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Example waitlist use case text",
+      "description": "Prepared example text showing good vs bad descriptions for the 'How do you plan to use Sora?' section",
+      "linked_section": "METHOD 1: OFFICIAL WAITLIST (OPTIMIZED)",
+      "timestamp": "[08:15]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Waitlist confirmation email screenshot",
+      "description": "Example of the confirmation email received after waitlist submission",
+      "linked_section": "METHOD 1: OFFICIAL WAITLIST (OPTIMIZED)",
+      "timestamp": "[08:15]",
+      "required": true
+    },
+    {
+      "category": "URLs",
+      "title": "chatgpt.com",
+      "description": "ChatGPT homepage to show Plus subscription upgrade process",
+      "linked_section": "METHOD 2: CHATGPT PLUS PRIORITY ACCESS",
+      "timestamp": "[10:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "ChatGPT Plus wait time comparison graphic",
+      "description": "Timeline graphic comparing Plus subscriber wait times (2-6 weeks) vs free users (6-12 weeks)",
+      "linked_section": "METHOD 2: CHATGPT PLUS PRIORITY ACCESS",
+      "timestamp": "[10:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Community posts about Plus subscriber priority",
+      "description": "Screenshots of community discussions about ChatGPT Plus subscribers getting faster access",
+      "linked_section": "METHOD 2: CHATGPT PLUS PRIORITY ACCESS",
+      "timestamp": "[10:45]",
+      "required": false
+    },
+    {
+      "category": "URLs",
+      "title": "openai.com/research-access",
+      "description": "OpenAI Research Access application page for researchers and educators",
+      "linked_section": "METHOD 3: OPENAI RESEARCH PROGRAM",
+      "timestamp": "[12:15]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Research program application example",
+      "description": "Example of a strong research program application description",
+      "linked_section": "METHOD 3: OPENAI RESEARCH PROGRAM",
+      "timestamp": "[12:15]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Successful research project examples",
+      "description": "Examples of successful research program projects that received access",
+      "linked_section": "METHOD 3: OPENAI RESEARCH PROGRAM",
+      "timestamp": "[12:15]",
+      "required": false
+    },
+    {
+      "category": "URLs",
+      "title": "OpenAI for Nonprofits program page",
+      "description": "OpenAI nonprofit program page showing application process and requirements",
+      "linked_section": "METHOD 4: EDUCATIONAL & NONPROFIT ACCESS",
+      "timestamp": "[13:45]",
+      "required": true
+    },
+    {
+      "category": "URLs",
+      "title": "OpenAI for Education program page",
+      "description": "OpenAI education program page for educational institutions",
+      "linked_section": "METHOD 4: EDUCATIONAL & NONPROFIT ACCESS",
+      "timestamp": "[13:45]",
+      "required": true
+    },
+    {
+      "category": "Files",
+      "title": "Educational use case examples",
+      "description": "Examples of how educational institutions are using Sora 2",
+      "linked_section": "METHOD 4: EDUCATIONAL & NONPROFIT ACCESS",
+      "timestamp": "[13:45]",
+      "required": false
+    },
+    {
+      "category": "Files",
+      "title": "Nonprofit/education eligibility checklist",
+      "description": "Checklist showing application requirements and documentation needed",
+      "linked_section": "METHOD 4: EDUCATIONAL & NONPROFIT ACCESS",
+      "timestamp": "[13:45]",
+      "required": false
+    },
+    {
+      "category": "Settings",
+      "title": "Screen recording software configured",
+      "description": "Screen recording software set up and tested for capturing waitlist signup process and website navigation",
+      "linked_section": "METHOD 1: OFFICIAL WAITLIST (OPTIMIZED)",
+      "timestamp": "[08:15]",
+      "required": true
+    }
+  ],
+  "extracted_at": "2025-10-16T13:58:11.826959",
+  "project_id": "how-to-get-sora-2-invite-codes-free-openais-new-ai-video-tool-v1",
+  "project_title": "How to Get Sora 2 Invite Codes FREE (OpenAI's New AI Video Tool)"
+}

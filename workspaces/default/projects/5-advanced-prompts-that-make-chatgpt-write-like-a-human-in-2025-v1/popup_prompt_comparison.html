@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standard vs Advanced Prompt Outputs</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 900px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Standard vs Advanced Prompt Outputs</h1><table><thead><tr><th>❌ Standard Prompts</th><th>✅ Advanced Prompts</th></tr></thead><tbody><tr><td><ul><li>Generic, robotic language</li><li>Overly formal tone</li><li>Perfect but unnatural structure</li><li>No personality or brand voice</li><li>Easily flagged by AI detection</li><li>Basic prompt: "Write an email about our new software product launch"</li></ul></td><td><ul><li>Natural, conversational tone</li><li>Customized brand voice</li><li>Strategic structure</li><li>Authentic personality</li><li>Passes AI detection</li><li>Uses advanced techniques (covered in next sections)</li></ul></td></tr><tr><td class="donts"><strong>Results:</strong><br>• Gets ignored by audiences<br>• Flagged by AI detection tools<br>• May face search engine penalties<br>• Sounds obviously AI-generated</td><td class="dos"><strong>Results:</strong><br>• Engages target audience<br>• Passes AI detection<br>• Search engine friendly<br>• Sounds authentically human</td></tr></tbody></table><p><strong>⚡ Key Insight:</strong> ChatGPT's power lies not in basic prompts, but in how you prompt it. The right techniques can transform your results from robotic to remarkably human.</p>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30-Day Implementation Plan</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 850px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>30-Day Implementation Plan</h1><div class='container'><div class='column'><h2>Week 1: Foundation 🎯</h2><ul><li><strong>Keyword Research:</strong> Spend 2-3 days building comprehensive keyword list</li><li><strong>Channel Setup:</strong> Create thumbnail templates in Canva</li><li><strong>Optimization:</strong> Update existing video titles and descriptions</li></ul></div><div class='column'><h2>Week 2: Creation 🎥</h2><ul><li><strong>Video Production:</strong> Create 3-4 main videos</li><li><strong>Shorts Content:</strong> Produce 5-7 Shorts</li><li><strong>Focus:</strong> Target your top 10 keywords</li><li><strong>Expected:</strong> First 100 subscribers</li></ul></div></div><div class='container'><div class='column'><h2>Week 3: Momentum 📈</h2><ul><li><strong>Analytics Review:</strong> Identify top-performing content</li><li><strong>Content Focus:</strong> Create similar videos to winners</li><li><strong>Growth Target:</strong> Reach 500 subscribers</li></ul></div><div class='column'><h2>Week 4: Scale 🚀</h2><ul><li><strong>Strategy Refinement:</strong> Based on analytics data</li><li><strong>Future Planning:</strong> Prepare next month's content calendar</li><li><strong>Milestone Goal:</strong> 1000 subscribers by day 30</li></ul></div></div><div class='dos'><h2>💡 Pro Tips</h2><ul><li>Consistency beats perfection</li><li>Double down on what's working</li><li>Monitor analytics daily</li><li>Adjust strategy based on performance</li></ul></div>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

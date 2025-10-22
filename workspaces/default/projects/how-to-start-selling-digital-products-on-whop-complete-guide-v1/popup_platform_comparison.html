@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whop vs Competitors</title>
+  <link rel="stylesheet" href="/static/popup-style.css">
+  <style>
+    .content-card {
+      max-width: 900px;
+    }
+
+    /* Twemoji emoji sizing - inline with text */
+    img.emoji {
+      height: 1.2em;
+      width: 1.2em;
+      margin: 0 0.05em 0 0.1em;
+      vertical-align: -0.1em;
+      display: inline-block;
+    }
+
+    /* Larger emojis in headings */
+    h1 img.emoji, h2 img.emoji {
+      height: 1.1em;
+      width: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="content-card">
+    <h1>Whop vs Competitors</h1><table><thead><tr><th>Feature</th><th>Whop</th><th>Gumroad</th><th>Patreon</th><th>Teachable</th></tr></thead><tbody><tr><td>Pricing Model</td><td>✅ 5.9% per transaction</td><td>❌ 9% + $10/mo</td><td>❌ 5-12% + fees</td><td>❌ $39-199/mo</td></tr><tr><td>Built-in Marketplace</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td><td>❌ No</td></tr><tr><td>Discord Integration</td><td>✅ Automated</td><td>❌ Manual</td><td>✅ Basic</td><td>❌ None</td></tr><tr><td>Monthly Fee</td><td>✅ None</td><td>❌ Basic Plan</td><td>❌ None</td><td>❌ Required</td></tr><tr><td>Digital Product Types</td><td>✅ All types</td><td>✅ All types</td><td>❌ Limited</td><td>❌ Courses only</td></tr><tr><td>Automated Access</td><td>✅ Instant</td><td>✅ Basic</td><td>✅ Basic</td><td>✅ Yes</td></tr><tr><td>Community Features</td><td>✅ Advanced</td><td>❌ Basic</td><td>✅ Advanced</td><td>❌ Limited</td></tr><tr><td>Best For</td><td>Digital creators, community builders</td><td>Digital downloads</td><td>Content creators</td><td>Course creators</td></tr></tbody></table><h2>Key Advantages of Whop</h2><ul><li>✅ No monthly fees - pay only when you make sales</li><li>✅ Built-in marketplace for organic traffic</li><li>✅ Seamless Discord/Telegram integration</li><li>✅ Automated access management</li><li>✅ Multiple digital product types supported</li></ul>
+  </div>
+
+  <!-- Twemoji CDN for high-quality emoji rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <script>
+    // Parse emojis with Twemoji for consistent cross-platform rendering
+    window.addEventListener('DOMContentLoaded', () => {
+      twemoji.parse(document.body, {
+        folder: 'svg',
+        ext: '.svg'
+      });
+    });
+
+    // Save position and size when window closes (shared across all popups)
+    window.addEventListener('beforeunload', () => {
+      localStorage.setItem('popoutWindowPos', JSON.stringify({
+        x: window.screenX,
+        y: window.screenY,
+        width: window.outerWidth,
+        height: window.outerHeight
+      }));
+    });
+  </script>
+</body>
+</html>

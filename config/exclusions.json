@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "global_exclusions": {
+    "tools": [],
+    "topics": [
+      "mental health",
+      "medical advice",
+      "cryptocurrency trading",
+      "political opinions"
+    ],
+    "keywords": []
+  },
+  "project_specific": {}
+}
